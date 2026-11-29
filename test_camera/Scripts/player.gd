@@ -16,6 +16,10 @@ var tween: Tween
 @export var air_brake_accel: float = 25.0
 #Aceleración normal en el aire para moverte o girar
 @export var air_control_accel: float = 50.0
+# Inercia exclusiva al soltar el gancho (no afecta al plataformeo normal).
+# Solo una parte del impulso del balanceo se conserva al soltar.
+@export var grapple_release_scale: float = 0.9
+@export var grapple_release_drag: float = 6.0
 @export_range(0.0, 1.0, 0.05) var ghost_alpha: float = 0.35
 #@export_group("Balanceo")
 ## Aceleración horizontal que aplicas con izquierda/derecha mientras estás enganchado
@@ -59,6 +63,9 @@ var ghost_animation_player: AnimationPlayer = null
 var ghost_current_animation: StringName = &""
 var was_grappling: bool = false
 var just_released_grapple: bool = false
+# Inercia post-balanceo: se activa SOLO al soltar el gancho y muere al tocar suelo.
+var grapple_release_inertia: bool = false
+var grapple_release_velocity: Vector3 = Vector3.ZERO
 var saved_2d_z: float = 0.0
 # Mientras estás en el laberinto, los triggers controlan la cámara: E no hace nada
 var in_maze: bool = false
@@ -68,11 +75,20 @@ var in_maze: bool = false
 @export var mode_switch_stun_min: float = 1.0
 @export var shift_playback_speed: float = 2.0
 @export var gancho_rod_playback_speed: float = 2.0
-@export var swing_tilt_deg: float = 25.0
+# Desde este instante del clip GanchoRod la mano se queda arriba (no baja al final)
+@export var gancho_rod_freeze_tail_from: float = 2.13
+# La punta de la caña siempre por encima y por delante del personaje.
+@export_range(0.0, 60.0, 1.0) var rod_min_forward_deg: float = 10.0
+@export_range(0.0, 90.0, 1.0) var rod_max_forward_deg: float = 40.0
+@export var rod_stop_aim_from: float = 1.8
+@export var rod_aim_speed: float = 10.0
 var mode_switch_cooldown_left: float = 0.0
 var stunned_left: float = 0.0
 var rod_tip: Marker3D = null
 var rod_pivot: Node3D = null
+# Durante la cola del clip la caña queda totalmente quieta (sin slerp).
+var rod_tail_held: bool = false
+var rod_tail_quat: Quaternion = Quaternion.IDENTITY
 var shift_animation_player: AnimationPlayer = null
 
 
@@ -104,6 +120,8 @@ func _physics_process(delta: float) -> void:
 	_dialogue_active_last_frame = is_in_dialogue
 
 	if is_in_dialogue:
+		grapple_release_inertia = false
+		grapple_release_velocity = Vector3.ZERO
 		# Solo frenamos lo horizontal; la gravedad sigue para caer al suelo
 		velocity.x = move_toward(velocity.x, 0.0, move_speed)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed)
@@ -120,6 +138,8 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	changeMovementController()
+	if movement3DActivated:
+		grapple_release_inertia = false
 	
 	var grapple_node = get_node_or_null("GrapplingController")
 	var is_grappling: bool = grapple_node != null and grapple_node.launched
@@ -127,10 +147,28 @@ func _physics_process(delta: float) -> void:
 	#Detecta el momento al soltar el gancho
 	if was_grappling and not is_grappling:
 		just_released_grapple = true
+		# Capturamos la velocidad del balanceo antes de que movement2D la frene.
+		# Solo si el gancho llegó a balancear, en 2D. Ni el plataformeo ni el
+		# modo 3D ven este estado.
+		if not movement3DActivated and grapple_node != null and bool(grapple_node.get("swing_performed")):
+			# "Delante" lo marca el modelo, no la tangente del péndulo: al
+			# terminar el arco el balanceo ya vuelve hacia atrás.
+			var front := 1.0
+			if mesh != null:
+				front = 1.0 if -mesh.global_transform.basis.z.x >= 0.0 else -1.0
+			elif not is_zero_approx(float(facing)):
+				front = signf(float(facing))
+			# Inercia hacia delante, sin superar la velocidad de carrera.
+			var speed := minf(absf(velocity.x) * grapple_release_scale, base_speed * 0.9)
+			grapple_release_velocity = velocity
+			grapple_release_velocity.x = front * speed
+			grapple_release_inertia = speed > 0.1
 	
 	#Si toca el suelo, se acaba la inercia del gancho
 	if is_on_floor():
 		just_released_grapple = false
+		grapple_release_inertia = false
+		grapple_release_velocity = Vector3.ZERO
 	
 	was_grappling = is_grappling
 	
@@ -156,6 +194,9 @@ func _physics_process(delta: float) -> void:
 				if jumpCount > 0:
 					jumpCount -=1
 					velocity.y = jump_velocity
+					# Recuperamos el control aéreo, pero conservamos velocity.x:
+					# el impulso del gancho se hereda al salto.
+					grapple_release_inertia = false
 					jump_replay_pending = true
 	
 	if Input.is_action_just_pressed("Debug"):
@@ -184,27 +225,64 @@ func _physics_process(delta: float) -> void:
 	_update_swing_pose(delta, is_grappling)
 
 
-# Gira SOLAMENTE la caña (nunca el cuerpo) hacia donde tira la cuerda.
-# El pivote está entre el hueso de la mano y la malla de la caña.
+# Gira SOLAMENTE la caña (nunca el cuerpo) hacia la lámpara, sin dejar que
+# la punta pase por detrás del personaje. El pivote está entre la mano y la malla.
 func _update_swing_pose(delta: float, is_grappling: bool) -> void:
-	if rod_pivot == null:
+	if rod_pivot == null or rod_tip == null or mesh == null:
 		return
-	var target_angle := 0.0
-	if is_grappling and not movement3DActivated:
-		var gc := get_node_or_null("GrapplingController")
-		if gc != null and gc.launched:
-			var to_target: Vector3 = gc.target - rod_pivot.global_position
-			if to_target.length_squared() > 0.0001:
-				var lean := atan2(to_target.x, to_target.y) * 0.5
-				target_angle = -clamp(lean, -deg_to_rad(swing_tilt_deg), deg_to_rad(swing_tilt_deg))
-	# Eje Z del mundo expresado en el espacio del padre del pivote
 	var parent_node := rod_pivot.get_parent() as Node3D
 	if parent_node == null:
 		return
-	var parent_basis: Basis = parent_node.global_transform.basis
-	var axis: Vector3 = (parent_basis.inverse() * Vector3(0.0, 0.0, 1.0)).normalized()
+	# Eje Z del mundo expresado en el espacio del padre del pivote.
+	var axis: Vector3 = (parent_node.global_transform.basis.inverse() * Vector3(0.0, 0.0, 1.0)).normalized()
+
+	if not is_grappling or movement3DActivated:
+		rod_tail_held = false
+	elif rod_tail_held:
+		# Cola del clip: bloqueo exacto, sin slerp. La punta no se mueve ni un
+		# milímetro respecto al cuerpo, así la cuerda no se menea al final.
+		rod_pivot.quaternion = rod_tail_quat
+		return
+
+	var clip_pos := -1.0
+	if animation_player != null and animation_player.current_animation == &"player_anims/GanchoRod":
+		clip_pos = animation_player.current_animation_position
+	if is_grappling and not movement3DActivated and clip_pos >= gancho_rod_freeze_tail_from:
+		rod_tail_quat = rod_pivot.quaternion.normalized()
+		rod_tail_held = true
+		rod_pivot.quaternion = rod_tail_quat
+		return
+
+	var current_angle: float = _pivot_angle(axis)
+	var target_angle := 0.0
+	# Dejamos de apuntar antes del congelado para que la caña ya esté en su
+	# pose natural cuando se bloquea; así no hay desplazamiento final.
+	if is_grappling and not movement3DActivated and clip_pos < rod_stop_aim_from:
+		var gc := get_node_or_null("GrapplingController")
+		if gc != null and gc.launched:
+			var pivot_pos: Vector3 = rod_pivot.global_position
+			var cur := Vector2(rod_tip.global_position.x - pivot_pos.x, rod_tip.global_position.y - pivot_pos.y)
+			var want := Vector2(gc.target.x - pivot_pos.x, gc.target.y - pivot_pos.y)
+			if cur.length_squared() > 0.0001 and want.length_squared() > 0.0001:
+				# "Delante" lo marca el modelo, no la variable facing: durante el
+				# balanceo esa variable puede quedar desincronizada del mesh.
+				var front: float = 1.0 if -mesh.global_transform.basis.z.x >= 0.0 else -1.0
+				# Ángulo hacia la lámpara medido desde "arriba" y limitado al
+				# cuadrante delantero: nunca se gira la caña hacia atrás.
+				var aim: float = atan2(want.x * front, maxf(want.y, 0.0))
+				aim = clampf(aim, deg_to_rad(rod_min_forward_deg), deg_to_rad(rod_max_forward_deg))
+				var want_world := Vector2(sin(aim) * front, cos(aim))
+				target_angle = clampf(current_angle + cur.angle_to(want_world),
+					-deg_to_rad(rod_max_forward_deg), deg_to_rad(rod_max_forward_deg))
 	var target_q := Quaternion(axis, target_angle)
-	rod_pivot.quaternion = rod_pivot.quaternion.slerp(target_q, clampf(delta * 8.0, 0.0, 1.0))
+	rod_pivot.quaternion = rod_pivot.quaternion.slerp(target_q, clampf(delta * rod_aim_speed, 0.0, 1.0))
+
+
+# Ángulo actual del pivote alrededor del eje Z del mundo.
+func _pivot_angle(axis: Vector3) -> float:
+	var q: Quaternion = rod_pivot.quaternion
+	var half: float = acos(clampf(absf(q.w), -1.0, 1.0))
+	return 2.0 * half * signf(q.x * axis.x + q.y * axis.y + q.z * axis.z)
 
 
 # El yaw se calcula en mundo y se convierte a local con _player_yaw(),
@@ -244,7 +322,7 @@ func movement2D(delta: float) ->void:
 		#Sin control durante el balanceo: el gancho define la trayectoria
 		velocity.z = 0.0
 		return
-		
+	
 	#var input_dir := Input.get_axis("Left", "Right")
 	# Convertimos la entrada a eje X del mundo según la vista de la cámara 2D.
 	# En lvl 4 la cámara mira al revés, así que "derecha" es -X.
@@ -259,7 +337,24 @@ func movement2D(delta: float) ->void:
 			# En mundo: +X = -90°, -X = +90°.
 			var desired_yaw := -float(facing) * PI / 2.0
 			mesh.rotation.y = desired_yaw - _player_yaw()
+	
+	if grapple_release_inertia:
+		# Inercia exclusiva del gancho: el impulso restante se mantiene si no
+		# pulsas nada, pero izquierda/derecha recuperan el control en el aire.
+		grapple_release_velocity.x = move_toward(
+			grapple_release_velocity.x, 0.0, grapple_release_drag * delta)
+		if is_zero_approx(input_dir):
+			velocity.x = grapple_release_velocity.x
+		else:
+			var target_speed := world_input * (move_speed + dash_velocity)
+			var accel := air_control_accel
+			if signf(world_input) != signf(velocity.x):
+				accel = air_brake_accel
+			velocity.x = move_toward(velocity.x, target_speed, accel * delta)
+		velocity.z = 0.0
+		return
 		
+	if not is_zero_approx(input_dir):
 		if is_on_floor():
 			#En el suelo, el movimiento es instantáneo
 			velocity.x = world_input * (move_speed + dash_velocity)
@@ -449,7 +544,28 @@ func _setup_animations() -> void:
 				var p := String(clip.track_get_path(i))
 				if p.contains("Cube_061") and clip.track_get_type(i) == 3:
 					clip.remove_track(i)
-			clip.loop_mode = 1
+			# El clip conserva duración y pistas, pero desde 2.13s la mano/caña
+			# se quedan arriba: se quitan las claves del tramo final y se deja
+			# una clave final con la misma pose para que no haya movimiento.
+			for i in clip.get_track_count():
+				var key_count := clip.track_get_key_count(i)
+				if key_count == 0:
+					continue
+				var ref_k := -1
+				for k in key_count:
+					if clip.track_get_key_time(i, k) <= gancho_rod_freeze_tail_from:
+						ref_k = k
+					else:
+						break
+				if ref_k < 0:
+					ref_k = 0
+				var ref_value: Variant = clip.track_get_key_value(i, ref_k)
+				for k in range(key_count - 1, ref_k, -1):
+					clip.track_remove_key(i, k)
+				if clip.track_get_key_count(i) > 0 and clip.track_get_key_time(i, clip.track_get_key_count(i) - 1) < clip.length:
+					clip.track_insert_key(i, clip.length, ref_value)
+			# Si se repitiera, volvería a aparecer el movimiento de mano abajo.
+			clip.loop_mode = Animation.LOOP_NONE
 			lib.add_animation(&"GanchoRod", clip)
 		inst.free()
 
@@ -707,6 +823,7 @@ func accion_dash():
 	if stunned_left > 0.0:
 		return
 	if Input.is_action_just_pressed("Dash"):
+		grapple_release_inertia = false
 		dash_velocity = dash
 		if tween:
 			tween.stop()
