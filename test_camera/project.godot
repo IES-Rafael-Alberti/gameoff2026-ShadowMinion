@@ -34,6 +34,7 @@ directories/dtl_directory={
 "acertijo2": "res://acertijo2.dtl",
 "acertijo3": "res://acertijo3.dtl",
 "acertijo4": "res://acertijo4.dtl",
+"lvl1Door": "res://lvl1Door.dtl",
 "lvl5Arbol": "res://lvl5Arbol.dtl",
 "lvl5Ataud": "res://lvl5Ataud.dtl",
 "lvl5Cuadro": "res://lvl5Cuadro.dtl",
