@@ -53,7 +53,7 @@ var swept_angle_rad: float = 0.0 #ángulo total recorrido (rad)
 func _physics_process(delta: float) -> void:
 	#Desactiva el gancho si no hay jugador o si se activa el modo 3D
 	
-	if not player or player.movement3DActivated or player.is_in_dialogue:
+	if not player or player.movement3DActivated or player.is_in_dialogue or player.stunned_left > 0.0:
 		if launched:
 			retract()
 		return
@@ -258,10 +258,24 @@ func update_rope():
 		rope.visible = false
 		return
 	
+	# El hilo no sale hasta que la animación de la caña ha empezado de verdad.
+	# Así la caña ya está en la mano (y en su sitio) cuando aparece el cable,
+	# evitando que el hilo salga un instante desde detrás del personaje.
+	var anim_player := player.get("animation_player") as AnimationPlayer
+	if anim_player == null or not anim_player.is_playing() or anim_player.current_animation != &"player_anims/GanchoRod":
+		rope.visible = false
+		return
+	if anim_player.current_animation_position < 0.08:
+		rope.visible = false
+		return
+	
 	rope.visible = true
 	
-	#Mismo origen para posicionar, orientar y medir
-	var origin = player.global_position
+	# El cable sale de la punta de la caña, no del centro del jugador
+	var tip: Node3D = null
+	if player != null:
+		tip = player.get("rod_tip") as Node3D
+	var origin: Vector3 = tip.global_position if tip != null else player.global_position
 	
 	var to_target = target - origin
 	var dist = to_target.length()

@@ -49,6 +49,9 @@ func _screen_x_axis() -> float:
 
 var is_dead: bool = false
 var is_in_dialogue: bool = false
+var dialogue_idle_pending: bool = false
+var dialogue_idle_timer: Timer = null
+var _dialogue_active_last_frame: bool = false
 var current_animation: StringName = &""
 var jump_replay_pending: bool = false
 const CHARACTER_MODEL: PackedScene = preload("res://Assets/Anims/Neutral Idle.fbx")
@@ -59,6 +62,18 @@ var just_released_grapple: bool = false
 var saved_2d_z: float = 0.0
 # Mientras estás en el laberinto, los triggers controlan la cámara: E no hace nada
 var in_maze: bool = false
+
+# Cambio de dimensión: cooldown y aturdimiento con la animación Shift
+@export var mode_switch_cooldown: float = 3.0
+@export var mode_switch_stun_min: float = 1.0
+@export var shift_playback_speed: float = 2.0
+@export var gancho_rod_playback_speed: float = 2.0
+@export var swing_tilt_deg: float = 25.0
+var mode_switch_cooldown_left: float = 0.0
+var stunned_left: float = 0.0
+var rod_tip: Marker3D = null
+var rod_pivot: Node3D = null
+var shift_animation_player: AnimationPlayer = null
 
 
 @onready var camera_manager: Node = $"../CameraManager"
@@ -79,10 +94,29 @@ var fixedZ: float
 var debugMode = false
 
 func _physics_process(delta: float) -> void:
+	mode_switch_cooldown_left = maxf(0.0, mode_switch_cooldown_left - delta)
+	stunned_left = maxf(0.0, stunned_left - delta)
+	if stunned_left <= 0.0 and shift_animation_player != null and shift_animation_player.is_playing():
+		shift_animation_player.stop()
+	# Detectamos cambios de is_in_dialogue aunque vengan de otro script (p. ej. main.gd).
+	if is_in_dialogue != _dialogue_active_last_frame:
+		_set_dialogue_state(is_in_dialogue)
+	_dialogue_active_last_frame = is_in_dialogue
+
 	if is_in_dialogue:
-		#Si hay diálogo, se bloquea el movimiento
-		velocity = Vector3.ZERO
+		# Solo frenamos lo horizontal; la gravedad sigue para caer al suelo
+		velocity.x = move_toward(velocity.x, 0.0, move_speed)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed)
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		else:
+			velocity.y = minf(velocity.y, 0.0)
 		move_and_slide()
+		# Si no había animación sonando, no hay animation_finished que esperar
+		if dialogue_idle_pending and is_on_floor():
+			var anim: AnimationPlayer = ghost_animation_player if movement3DActivated else animation_player
+			if anim == null or not anim.is_playing():
+				_force_dialogue_idle()
 		return
 		
 	changeMovementController()
@@ -109,7 +143,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		jumpCount = 1 if movement3DActivated else 2
 	
-	if Input.is_action_just_pressed("Jump"):
+	if stunned_left <= 0.0 and Input.is_action_just_pressed("Jump"):
 		if debugMode:
 			velocity.y = jump_velocity
 			jump_replay_pending = true
@@ -147,12 +181,37 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	_update_animation(delta, is_grappling)
+	_update_swing_pose(delta, is_grappling)
+
+
+# Gira SOLAMENTE la caña (nunca el cuerpo) hacia donde tira la cuerda.
+# El pivote está entre el hueso de la mano y la malla de la caña.
+func _update_swing_pose(delta: float, is_grappling: bool) -> void:
+	if rod_pivot == null:
+		return
+	var target_angle := 0.0
+	if is_grappling and not movement3DActivated:
+		var gc := get_node_or_null("GrapplingController")
+		if gc != null and gc.launched:
+			var to_target: Vector3 = gc.target - rod_pivot.global_position
+			if to_target.length_squared() > 0.0001:
+				var lean := atan2(to_target.x, to_target.y) * 0.5
+				target_angle = -clamp(lean, -deg_to_rad(swing_tilt_deg), deg_to_rad(swing_tilt_deg))
+	# Eje Z del mundo expresado en el espacio del padre del pivote
+	var parent_node := rod_pivot.get_parent() as Node3D
+	if parent_node == null:
+		return
+	var parent_basis: Basis = parent_node.global_transform.basis
+	var axis: Vector3 = (parent_basis.inverse() * Vector3(0.0, 0.0, 1.0)).normalized()
+	var target_q := Quaternion(axis, target_angle)
+	rod_pivot.quaternion = rod_pivot.quaternion.slerp(target_q, clampf(delta * 8.0, 0.0, 1.0))
+
 
 # El yaw se calcula en mundo y se convierte a local con _player_yaw(),
 # así funciona aunque la raíz del nivel tenga otra rotación.
 # basic movement for 3D enviroment
 func movement3D() -> void:
-	var input_dir := Input.get_vector("Left", "Right", "Forward", "Back")
+	var input_dir := Vector2.ZERO if stunned_left > 0.0 else Input.get_vector("Left", "Right", "Forward", "Back")
 	# Volvemos al basis LOCAL: es el que hacía que W/A/S/D funcionara en lvl 2 y 3.
 	var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if move_dir:
@@ -172,7 +231,7 @@ func movement3D() -> void:
 		
 func movement2D(delta: float) ->void:
 	global_position.z = fixedZ
-	var input_dir := Input.get_axis("Left", "Right")
+	var input_dir := 0.0 if stunned_left > 0.0 else Input.get_axis("Left", "Right")
 	#var move_dir := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if not is_zero_approx(input_dir):
 		facing = 1 if input_dir > 0.0 else -1
@@ -229,7 +288,11 @@ func changeMovementController() -> void:
 	# Dentro del maze la cámara y el modo 3D los fijan los triggers
 	if in_maze:
 		return
-		
+
+	# Cooldown entre cambios de dimensión (3 s por defecto)
+	if mode_switch_cooldown_left > 0.0:
+		return
+
 	if not Input.is_action_just_pressed("ChangePerpective"):
 		return
 		
@@ -274,6 +337,18 @@ func changeMovementController() -> void:
 			
 	GlobalScript.set_3d_mode(movement3DActivated)
 
+	# Aturdimiento: Shift se reproduce sobre el cuerpo 2D, aunque el mesh se
+	# haya reparentado a la raíz de la escena al pasar a 3D.
+	mode_switch_cooldown_left = mode_switch_cooldown
+	current_animation = &""
+	if shift_animation_player != null and shift_animation_player.has_animation(&"player_anims/Shift"):
+		var speed := maxf(shift_playback_speed, 0.01)
+		shift_animation_player.play(&"player_anims/Shift", 0.0, speed)
+		var clip := shift_animation_player.get_animation(&"player_anims/Shift")
+		stunned_left = clip.length / speed
+	else:
+		stunned_left = mode_switch_stun_min
+
 func _ready() -> void:
 	
 	fixedZ = global_position.z
@@ -281,6 +356,16 @@ func _ready() -> void:
 	#Conectamos las señales de dialogic para congelar al jugador
 	Dialogic.timeline_started.connect(_on_dialogic_started)
 	Dialogic.timeline_ended.connect(_on_dialogic_ended)
+
+	# Temporizador para esperar a que acabe el ciclo de la animación en curso.
+	# Los clips en bucle (Running/Falling/Gancho) NO emiten animation_finished.
+	dialogue_idle_timer = Timer.new()
+	dialogue_idle_timer.name = "DialogueIdleTimer"
+	dialogue_idle_timer.one_shot = true
+	dialogue_idle_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(dialogue_idle_timer)
+	dialogue_idle_timer.timeout.connect(_on_dialogue_idle_timer_timeout)
+	_dialogue_active_last_frame = is_in_dialogue
 	
 	#Comprobamos si venimos de un cambio de nivel
 	if GlobalScript.use_next_spawn:
@@ -303,6 +388,8 @@ func _ready() -> void:
 	
 	_setup_animations()
 	_setup_ghost_model()
+	_setup_rod()
+	_setup_shift_player()
 	
 	# Seguro: si Falling termina antes de tocar suelo, se reinicia desde el frame 0.
 	if animation_player != null:
@@ -332,6 +419,135 @@ func _setup_animations() -> void:
 	# El salto se reproduce una sola vez; al terminar pasa a Falling
 	if lib.has_animation(&"Jumping"):
 		lib.get_animation(&"Jumping").loop_mode = 0
+
+	# GanchoRod: animación de la caña (es la correcta, no Gancho)
+	var rod_fbx := load("res://Assets/Anims/GanchoRod.fbx") as PackedScene
+	if rod_fbx != null:
+		var inst := rod_fbx.instantiate()
+		var src := _first_animation_player(inst)
+		if src != null and src.has_animation(&"Scene"):
+			var clip := src.get_animation(&"Scene").duplicate(true) as Animation
+			# Rutas relativas al esqueleto del jugador. La caña cuelga ahora de
+			# un pivote para poder girarla sin mover al personaje.
+			for i in clip.get_track_count():
+				var p := String(clip.track_get_path(i)).replace("Armature/", "")
+				p = p.replace("Skeleton3D/Cube_061/Cube_061", "Skeleton3D/Cube_061/RodPivot/Cube_061")
+				clip.track_set_path(i, NodePath(p))
+			# Congelamos la cadera en su posición inicial: el clip deja de
+			# arrastrar al personaje ("efecto viento") y solo anima los brazos.
+			for i in clip.get_track_count():
+				var p := String(clip.track_get_path(i))
+				if p.contains("mixamorig_Hips") and clip.track_get_type(i) == 1:
+					var base_pos := Vector3.ZERO
+					if clip.track_get_key_count(i) > 0:
+						base_pos = clip.track_get_key_value(i, 0) as Vector3
+					for k in clip.track_get_key_count(i):
+						clip.track_set_key_value(i, k, base_pos)
+			# La caña se escala a 0 en t=2.21: quitamos SOLO esa pista para
+			# que siga visible y se mueva con la mano durante el balanceo.
+			for i in range(clip.get_track_count() - 1, -1, -1):
+				var p := String(clip.track_get_path(i))
+				if p.contains("Cube_061") and clip.track_get_type(i) == 3:
+					clip.remove_track(i)
+			clip.loop_mode = 1
+			lib.add_animation(&"GanchoRod", clip)
+		inst.free()
+
+	# Shift: animación de "aturdido" al cambiar de dimensión
+	var shift_fbx := load("res://Assets/Anims/Shift.fbx") as PackedScene
+	if shift_fbx != null:
+		var inst2 := shift_fbx.instantiate()
+		var src2 := _first_animation_player(inst2)
+		if src2 != null and src2.has_animation(&"mixamo_com"):
+			var clip2 := src2.get_animation(&"mixamo_com").duplicate(true) as Animation
+			clip2.loop_mode = 0
+			lib.add_animation(&"Shift", clip2)
+		inst2.free()
+
+func _first_animation_player(node: Node) -> AnimationPlayer:
+	if node is AnimationPlayer:
+		return node
+	for c in node.get_children():
+		var found := _first_animation_player(c)
+		if found != null:
+			return found
+	return null
+
+
+func _first_skeleton(node: Node) -> Skeleton3D:
+	if node is Skeleton3D:
+		return node
+	for c in node.get_children():
+		var found := _first_skeleton(c)
+		if found != null:
+			return found
+	return null
+
+
+func _setup_rod() -> void:
+	if mesh == null or rod_tip != null:
+		return
+	var skeleton := _first_skeleton(mesh)
+	if skeleton == null:
+		return
+	var rod_scene := load("res://Assets/Anims/GanchoRod.fbx") as PackedScene
+	if rod_scene == null:
+		return
+	var inst := rod_scene.instantiate()
+	# Se usa la malla del propio FBX animado: trae la transformación correcta
+	# respecto al hueso mixamorig_RightForeArm. caña.fbx tiene un offset de ~-50
+	# en Z que, al reparentarlo, deja la caña girando lejos de la mano.
+	var rod_mesh := inst.get_node_or_null("Armature/Skeleton3D/Cube_061/Cube_061") as MeshInstance3D
+	if rod_mesh == null:
+		inst.free()
+		return
+	var attach := BoneAttachment3D.new()
+	attach.name = "Cube_061"
+	attach.bone_name = "mixamorig_RightForeArm"
+	skeleton.add_child(attach)
+	# Pivote entre el hueso y la malla: permite girar solo la caña.
+	var pivot := Node3D.new()
+	pivot.name = "RodPivot"
+	attach.add_child(pivot)
+	rod_mesh.owner = null
+	rod_mesh.reparent(pivot, false)
+	var marker := Marker3D.new()
+	marker.name = "RodTip"
+	rod_mesh.add_child(marker)
+	if rod_mesh.mesh != null:
+		var aabb := rod_mesh.mesh.get_aabb()
+		var cx := aabb.position.x + aabb.size.x * 0.5
+		var cy := aabb.position.y + aabb.size.y * 0.5
+		var end_a := Vector3(cx, cy, aabb.position.z)
+		var end_b := Vector3(cx, cy, aabb.position.z + aabb.size.z)
+		# La punta es el extremo más alejado del hueso al que va enganchada
+		marker.position = end_b if (rod_mesh.transform * end_b).length() > (rod_mesh.transform * end_a).length() else end_a
+	rod_tip = marker
+	rod_pivot = pivot
+	# La caña solo se ve mientras se reproduce la animación de gancho.
+	pivot.visible = false
+	var scene_owner := skeleton.owner
+	attach.owner = scene_owner
+	pivot.owner = scene_owner
+	rod_mesh.owner = scene_owner
+	marker.owner = scene_owner
+	inst.free()
+
+
+func _setup_shift_player() -> void:
+	if mesh == null or animation_player == null or shift_animation_player != null:
+		return
+	var model := mesh.get_node_or_null("Neutral Idle")
+	if model == null:
+		return
+	shift_animation_player = AnimationPlayer.new()
+	shift_animation_player.name = "ShiftAnimationPlayer"
+	mesh.add_child(shift_animation_player)
+	shift_animation_player.root_node = shift_animation_player.get_path_to(model)
+	var lib := animation_player.get_animation_library("player_anims")
+	if lib != null:
+		shift_animation_player.add_animation_library("player_anims", lib.duplicate(true))
+
 
 func _setup_ghost_model() -> void:
 	if mesh_ghost == null or animation_player == null:
@@ -401,21 +617,37 @@ func _make_ghost_transparent(node: Node, alpha: float) -> void:
 
 
 func _on_animation_finished(anim_name: StringName) -> void:
-	if is_dead or is_in_dialogue or is_on_floor():
+	if is_dead:
+		return
+	if is_in_dialogue:
+		if is_on_floor():
+			_force_dialogue_idle()
+		else:
+			_schedule_dialogue_idle()
+		return
+	if is_on_floor():
 		return
 	if anim_name == StringName("player_anims/Falling"):
 		animation_player.play(anim_name, 0.0)
 
 
 func _on_ghost_animation_finished(anim_name: StringName) -> void:
-	if is_dead or is_in_dialogue or is_on_floor() or ghost_animation_player == null:
+	if is_dead or ghost_animation_player == null:
+		return
+	if is_in_dialogue:
+		if is_on_floor():
+			_force_dialogue_idle()
+		else:
+			_schedule_dialogue_idle()
+		return
+	if is_on_floor():
 		return
 	if anim_name == StringName("player_anims/Falling"):
 		ghost_animation_player.play(anim_name, 0.0)
 
 
 func _update_animation(delta: float, is_grappling: bool) -> void:
-	if is_dead or is_in_dialogue:
+	if is_dead or is_in_dialogue or stunned_left > 0.0:
 		return
 	if animation_player == null:
 		return
@@ -429,7 +661,7 @@ func _update_animation(delta: float, is_grappling: bool) -> void:
 	var speed := Vector2(velocity.x, velocity.z).length()
 	var anim_name: StringName
 	if not movement3DActivated and is_grappling:
-		anim_name = &"Gancho"
+		anim_name = &"GanchoRod"
 	elif not is_on_floor() and (force_replay or velocity.y > 0.0):
 		# Subiendo: Jumping. En el doble salto velocity.y vuelve a ser positivo,
 		# así que este bloque se repite correctamente.
@@ -442,17 +674,23 @@ func _update_animation(delta: float, is_grappling: bool) -> void:
 	else:
 		anim_name = &"Neutral Idle"
 	
+	# La caña aparece solo durante la animación de gancho.
+	if rod_pivot != null:
+		rod_pivot.visible = (anim_name == &"GanchoRod")
+
 	var anim_id := StringName("player_anims/" + String(anim_name))
 	if not animation_player.has_animation(anim_id):
 		return
 	
 	if not movement3DActivated:
-		# Modo 2D: se anima el mesh que sigue al jugador
+		# Modo 2D: se anima el mesh que sigue al jugador.
+		# GanchoRod va más rápido para que el balanceo empiece antes.
+		var anim_speed := gancho_rod_playback_speed if anim_name == &"GanchoRod" else 1.0
 		if force_replay:
-			animation_player.play(anim_id, 0.0)
+			animation_player.play(anim_id, 0.0, anim_speed)
 			current_animation = anim_id
 		elif anim_id != current_animation:
-			animation_player.play(anim_id, 0.15)
+			animation_player.play(anim_id, 0.15, anim_speed)
 			current_animation = anim_id
 	else:
 		# Modo 3D: se anima el ghost. Aquí no existe el gancho.
@@ -466,6 +704,8 @@ func _update_animation(delta: float, is_grappling: bool) -> void:
 
 
 func accion_dash():
+	if stunned_left > 0.0:
+		return
 	if Input.is_action_just_pressed("Dash"):
 		dash_velocity = dash
 		if tween:
@@ -490,8 +730,12 @@ func die()->void:
 	# Espera un frame para que terminen las señales de este frame
 	await get_tree().process_frame
 	
-	#Recarga la escena
-	get_tree().call_deferred("reload_current_scene")
+	#Recarga la escena con fade a negro y fade de vuelta
+	FadeManager.transition(_reload_current_scene)
+
+
+func _reload_current_scene() -> void:
+	get_tree().reload_current_scene()
 
 #func _on_area_3d_body_entered(body: Node3D) -> void:
 	#if active3DCamera == outsideCamera:
@@ -507,13 +751,87 @@ func _getMovement3DActive():
 	return movement3DActivated
 	
 func _on_dialogic_started() -> void:
-	is_in_dialogue = true
-	# Detener la velocidad horizontal por si venía corriendo
-	velocity.x = 0
-	velocity.z = 0
+	_set_dialogue_state(true)
+
 
 func _on_dialogic_ended() -> void:
-	is_in_dialogue = false
+	_set_dialogue_state(false)
+
+
+# Punto único de entrada. También lo llama _physics_process si otro script
+# (main.gd, por ejemplo) escribe is_in_dialogue directamente.
+func _set_dialogue_state(active: bool) -> void:
+	if is_in_dialogue == active:
+		return
+
+	is_in_dialogue = active
+	if active:
+		dialogue_idle_pending = true
+		# Frenamos solo lo horizontal; velocity.y se conserva para caer al suelo.
+		velocity.x = 0
+		velocity.z = 0
+		_schedule_dialogue_idle()
+	else:
+		dialogue_idle_pending = false
+		current_animation = &""
+		ghost_current_animation = &""
+		if dialogue_idle_timer != null:
+			dialogue_idle_timer.stop()
+
+
+# Running/Falling/Gancho son loops y nunca emiten animation_finished.
+# Esperamos a que acabe el ciclo que ya estaba sonando y entonces pasamos a idle.
+func _schedule_dialogue_idle() -> void:
+	if not is_in_dialogue or not dialogue_idle_pending:
+		return
+	if dialogue_idle_timer == null:
+		_force_dialogue_idle()
+		return
+
+	dialogue_idle_timer.stop()
+
+	var anim: AnimationPlayer = ghost_animation_player if movement3DActivated else animation_player
+	if anim == null or not anim.is_playing() or anim.current_animation == StringName():
+		_force_dialogue_idle()
+		return
+
+	var clip: Animation = anim.get_animation(anim.current_animation)
+	if clip == null:
+		_force_dialogue_idle()
+		return
+
+	# Lo que queda del ciclo actual (mínimo un frame para no cortarlo).
+	var remaining := maxf(clip.length - anim.current_animation_position, 0.03)
+	dialogue_idle_timer.start(remaining)
+
+
+func _on_dialogue_idle_timer_timeout() -> void:
+	if not is_in_dialogue or not dialogue_idle_pending:
+		return
+	if not is_on_floor():
+		# Seguimos cayendo; al aterrizar se fuerza el idle en el próximo ciclo.
+		_schedule_dialogue_idle()
+		return
+	_force_dialogue_idle()
+
+
+func _force_dialogue_idle() -> void:
+	if not is_in_dialogue or not is_on_floor():
+		return
+
+	var idle_id := StringName("player_anims/Neutral Idle")
+	if not movement3DActivated:
+		if animation_player != null:
+			animation_player.play(idle_id, 0.15)
+			current_animation = idle_id
+	else:
+		if ghost_animation_player != null:
+			ghost_animation_player.play(idle_id, 0.15)
+			ghost_current_animation = idle_id
+
+	dialogue_idle_pending = false
+	if dialogue_idle_timer != null:
+		dialogue_idle_timer.stop()
 	
 
 func enter_maze_3d() -> void:

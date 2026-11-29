@@ -16,11 +16,11 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_f7f4c"]
 [ext_resource type="Script" uid="uid://c5aa1i2p0qu11" path="res://Scripts/estanteria_4.gd" id="5_q11op"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_beans"]
+[ext_resource type="Script" uid="uid://ol486wt0bgpp" path="res://Scripts/door_example.gd" id="6_ku0oq"]
 [ext_resource type="Script" uid="uid://duof8eli7dmat" path="res://estanteria_5.gd" id="7_jn2u7"]
-[ext_resource type="PackedScene" uid="uid://dmg20lagwh8ty" path="res://level_trigger.tscn" id="7_q11op"]
+[ext_resource type="PackedScene" uid="uid://dmg20lagwh8ty" path="res://Scenes/level_trigger.tscn" id="7_q11op"]
 [ext_resource type="Script" uid="uid://djjnnd714qq0o" path="res://ultima_plataforma.gd" id="7_t7v4x"]
 [ext_resource type="PackedScene" uid="uid://bfed5b06bmvck" path="res://Scenes/key_example.tscn" id="8_beans"]
-[ext_resource type="PackedScene" uid="uid://dh0py6s07qne3" path="res://Scenes/door_example.tscn" id="9_tmnqu"]
 [ext_resource type="PackedScene" uid="uid://ck43m43bci63f" path="res://Scenes/Interaction/InteractionArea.tscn" id="10_tmnqu"]
 [ext_resource type="Texture2D" uid="uid://g75k37v7so4d" path="res://Assets/Texturas/Lamparas/Cadena/4a49c6ae-ce76-45ad-8465-2ec0c614cb17.png" id="11_t0qu1"]
 [ext_resource type="Texture2D" uid="uid://cpi7cf8qg0lmo" path="res://Assets/Texturas/Lamparas/RS-03QZ-TF6669VB_00.jpg" id="12_gns5j"]
@@ -458,6 +458,49 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5avtk")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0mymv"]
+radius = 5.1996703
+
+[sub_resource type="Animation" id="Animation_rrg1h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.224374e-07, -2.859485, -0.36070102)]
+}
+
+[sub_resource type="Animation" id="Animation_hbk1o"]
+resource_name = "open_door"
+length = 1.5333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.224374e-07, -2.859485, -0.36070102), Vector3(-1.2243738e-07, 4.233299, -0.36070102)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tyk6w"]
+_data = {
+&"RESET": SubResource("Animation_rrg1h"),
+&"open_door": SubResource("Animation_hbk1o")
+}
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ku0oq"]
+data = PackedVector3Array(-1, -1, 1, -1, 1.0086, -0.9751, -1, 1.0086, 1, -1, -1, 1, -1, -1, -0.9751, -1, 1.0086, -0.9751, -1, -1, -0.9751, 1, 1.0086, -0.9751, -1, 1.0086, -0.9751, -1, -1, -0.9751, 1, -1, -0.9751, 1, 1.0086, -0.9751, 1, -1, -0.9751, 1, 1.0086, 1, 1, 1.0086, -0.9751, 1, -1, -0.9751, 1, -1, 1, 1, 1.0086, 1, 1, -1, 1, -1, 1.0086, 1, 1, 1.0086, 1, 1, -1, 1, -1, -1, 1, -1, 1.0086, 1, -1, -1, -0.9751, 1, -1, 1, 1, -1, -0.9751, -1, -1, -0.9751, -1, -1, 1, 1, -1, 1, 1, 1.0086, -0.9751, -1, 1.0086, 1, -1, 1.0086, -0.9751, 1, 1.0086, -0.9751, 1, 1.0086, 1, -1, 1.0086, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_s8bwk"]
 _surfaces = [{
@@ -1087,9 +1130,6 @@ background_mode = 2
 sky = SubResource("Sky_h2yge")
 glow_enabled = true
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_0mymv"]
-radius = 5.1996703
-
 [node name="lvl 2" type="Node3D" unique_id=1950091141]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
@@ -1128,9 +1168,26 @@ mesh = SubResource("ArrayMesh_22mx7")
 transform = Transform3D(-5.828185e-10, 0, 0.49999997, 0, 13.17523, 0, -0.0028571428, 0, -4.6833626e-09, -1.8805918e-07, 21.485085, -0.36497492)
 mesh = SubResource("ArrayMesh_65nl3")
 
-[node name="Puerta2" type="MeshInstance3D" parent="Paredes, suelo etc" unique_id=1713959243]
-transform = Transform3D(-1.7775964e-10, 0, 0.08026666, 0, 3.2411067, 0, -0.0008714286, 0, -7.5183576e-10, 0.0009319184, 8.917616, -0.36518657)
+[node name="Puerta_movible" type="StaticBody3D" parent="Paredes, suelo etc" unique_id=193793827]
+transform = Transform3D(0.06666664, 0, 8.881784e-16, 0, 1.3175229, 0, 2.220446e-16, 0, 0.014285714, -1.224374e-07, -2.859485, -0.36070102)
+
+[node name="Puerta2" type="MeshInstance3D" parent="Paredes, suelo etc/Puerta_movible" unique_id=1713959243]
+transform = Transform3D(-2.6663893e-09, 0, 1.203997, 0, 2.4599946, 0, -0.061, 0, -5.2628373e-08, 0.0009319184, 8.917616, -0.36518657)
 mesh = SubResource("ArrayMesh_y3bbn")
+script = ExtResource("6_ku0oq")
+
+[node name="InteractionArea" parent="Paredes, suelo etc/Puerta_movible/Puerta2" unique_id=1627042093 instance=ExtResource("10_tmnqu")]
+transform = Transform3D(16.393442, 0, 4.8373052e-14, 0, 0.4065039, 0, 0, 0, 0.8305646, -38.586243, 0.015066624, 1.6297835)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes, suelo etc/Puerta_movible/Puerta2/InteractionArea" unique_id=954967908]
+shape = SubResource("SphereShape3D_0mymv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Paredes, suelo etc/Puerta_movible/Puerta2" unique_id=474888013]
+libraries/ = SubResource("AnimationLibrary_tyk6w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes, suelo etc/Puerta_movible" unique_id=2016162007]
+transform = Transform3D(-2.666395e-09, 0, 1.2040001, 0, 2.46, 0, -0.061, 0, -5.2628508e-08, 0.013980609, 8.736243, -0.4510727)
+shape = SubResource("ConcavePolygonShape3D_ku0oq")
 
 [node name="ParedInferior2" type="MeshInstance3D" parent="Paredes, suelo etc" unique_id=231928021]
 transform = Transform3D(-5.828185e-10, 0, 0.50333333, 0, 13.17523, 0, -0.0028571428, 0, -4.714585e-09, -0.0033999998, -4.8699384, -0.36497778)
@@ -1354,10 +1411,10 @@ transform = Transform3D(100, 0, -4.5474735e-13, 0, 0.2151926, 0, 2.842171e-14, 0
 layers = 2
 mesh = SubResource("ArrayMesh_f506y")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Ganchos/Cadena2" unique_id=15739300 groups=["grappleable"]]
+[node name="CSGBox3D5" type="CSGBox3D" parent="Ganchos/Cadena2" unique_id=15739300 groups=["esconder_gancho_feo", "grappleable"]]
 transform = Transform3D(100, 0, 0, 0, 0.2151926, 0, 0, 0, 6.451613, -2.4013467e-08, -0.5579175, -0.035442844)
 
-[node name="LamparaB" type="MeshInstance3D" parent="Ganchos" unique_id=1981052531]
+[node name="LamparaB" type="MeshInstance3D" parent="Ganchos" unique_id=1981052531 groups=["grappleable"]]
 transform = Transform3D(0.6000001, 0, -1.7763568e-15, 0, 0.6000001, 0, 1.7763568e-15, 0, 0.6000001, -1.7231116e-06, 12.992701, -25.539099)
 mesh = SubResource("ArrayMesh_t0qu1")
 
@@ -1369,6 +1426,10 @@ visible = false
 transform = Transform3D(0.01, 0, 0, 0, 6, 0, 0, 0, 1, 0, 16.126152, -25.550598)
 material = SubResource("StandardMaterial3D_xtwns")
 
+[node name="CSGBox3D" type="CSGBox3D" parent="Ganchos/Cadena1" unique_id=786295248 groups=["esconder_gancho_feo"]]
+transform = Transform3D(100.00001, 0, -4.5474735e-13, 0, 0.16666667, 0, 0, 0, 1, 7.385144, -0.49070358, -0.024921417)
+size = Vector3(1.7521973, 1, 1.0209599)
+
 [node name="Cadena4" type="CSGBox3D" parent="Ganchos" unique_id=21407842 groups=["grappleable"]]
 transform = Transform3D(0.155, 0, 0, 0, 4.647, 0, 0, 0, 0.155, 0.25977102, -7.977128, -82.44964)
 material = SubResource("StandardMaterial3D_op28j")
@@ -1379,8 +1440,8 @@ transform = Transform3D(3.9354837, 0, 0, 0, 0.13126749, 0, 0, 0, 3.9354837, -0.9
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ganchos/Cadena4" unique_id=1559917373]
 libraries/ = SubResource("AnimationLibrary_vfry8")
 
-[node name="LamparaB2" type="MeshInstance3D" parent="Ganchos" unique_id=548427566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24070413, -10.507613, -82.458374)
+[node name="LamparaB2" type="MeshInstance3D" parent="Ganchos/Cadena4" unique_id=548427566]
+transform = Transform3D(6.4516125, 0, 0, 0, 0.21519259, 0, 0, 0, 6.4516125, -0.123012185, -0.5445416, -0.056396484)
 mesh = SubResource("ArrayMesh_tyk6w")
 
 [node name="Plataformas ajedrez" type="CSGCombiner3D" parent="." unique_id=676904575]
@@ -1515,15 +1576,6 @@ shadow_enabled = true
 
 [node name="key_example" parent="Monedas(llaves)" unique_id=758486595 groups=["only_in_3d_mode"] instance=ExtResource("8_beans")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.159931, 0.7303064, -2.4500566)
-
-[node name="door_example" parent="." unique_id=2118036215 instance=ExtResource("9_tmnqu")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3987696, 6.7782516, -43.810776)
-
-[node name="InteractionArea" parent="door_example" unique_id=1627042093 instance=ExtResource("10_tmnqu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5901794, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="door_example/InteractionArea" unique_id=954967908]
-shape = SubResource("SphereShape3D_0mymv")
 
 [node name="fall_hazard" parent="." unique_id=1040016836 instance=ExtResource("19_7gybj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2361467, -8.655119, -71.80441)

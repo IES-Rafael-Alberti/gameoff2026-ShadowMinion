@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="test camera"
-run/main_scene="uid://kmn35hkh80hj"
+run/main_scene="res://lvl_1.tscn"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 
@@ -23,10 +23,14 @@ GlobalScript="*uid://b40mr0xqrxpmv"
 InteractorManager="*uid://brgb5j6ot6ag4"
 Dialogic="*uid://ds2q0uclmolvu"
 MusicManager="*uid://bt4f6mbxpt6xr"
+FadeManager="*res://fade_manager.gd"
+SettingsManager="*res://settings_manager.gd"
 
 [dialogic]
 
 directories/dch_directory={
+"Caronte": "res://Caronte.dch",
+"Fisherman": "res://Fisherman.dch",
 "god": "res://god.dch"
 }
 directories/dtl_directory={
@@ -35,11 +39,22 @@ directories/dtl_directory={
 "acertijo3": "res://acertijo3.dtl",
 "acertijo4": "res://acertijo4.dtl",
 "lvl1Door": "res://lvl1Door.dtl",
+"beggining_2nd_lvl": "res://beggining_2nd_lvl.dtl",
+"falling": "res://falling.dtl",
+"first_grapple": "res://first_grapple.dtl",
+"lvl3_after_lever": "res://lvl3_after_lever.dtl",
+"lvl3_begging": "res://lvl3_begging.dtl",
+"lvl4_ending": "res://lvl4_ending.dtl",
 "lvl5Arbol": "res://lvl5Arbol.dtl",
 "lvl5Ataud": "res://lvl5Ataud.dtl",
 "lvl5Cuadro": "res://lvl5Cuadro.dtl",
 "lvl5PassRiver": "res://lvl5PassRiver.dtl",
 "lvl5ThreeDoors": "res://lvl5ThreeDoors.dtl",
+"lvl_2_door_closed": "res://lvl_2_door_closed.dtl",
+"lvl_2_door_open": "res://lvl_2_door_open.dtl",
+"lvl_3_after_cave": "res://lvl_3_after_cave.dtl",
+"lvl_3_after_going_cave": "res://lvl_3_after_going_cave.dtl",
+"lvl_4_beggining": "res://lvl_4_beggining.dtl",
 "timeline": "res://timeline.dtl"
 }
 layout/style_directory={}
@@ -93,6 +108,7 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/phan
 
 grappleable=""
 only_in_3d_mode=""
+esconder_gancho_feo=""
 
 [input]
 
