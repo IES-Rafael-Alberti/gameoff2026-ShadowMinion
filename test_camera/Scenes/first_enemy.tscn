@@ -6,6 +6,7 @@
 [ext_resource type="Animation" path="res://Assets/Anims/AnimsRes/crabidle.res" id="4_crabidle"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqyok"]
+size = Vector3(1, 0.74468994, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ts7x6"]
 size = Vector3(1.2877197, 0.9192505, 1.8388672)
@@ -36,6 +37,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9911367, 0)
 transform = Transform3D(0.26, 0, 0, 0, 0.26, 0, 0, 0, 0.26, 0.085571, 0.53096, -0.039729)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=625149773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12765503, 0)
 shape = SubResource("BoxShape3D_eqyok")
 
 [node name="Hurtbox" type="Area3D" parent="." unique_id=989431461]
