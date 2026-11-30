@@ -105,6 +105,7 @@ var shift_animation_player: AnimationPlayer = null
 var sfx_jump: AudioStreamPlayer3D
 var sfx_death: AudioStreamPlayer3D
 var sfx_step: AudioStreamPlayer3D
+var interact_prompt: Sprite3D = null
 var _step_timer: float = 0.0
 const STEP_INTERVAL: float = 0.42
 
@@ -496,6 +497,7 @@ func _ready() -> void:
 	_setup_rod()
 	_setup_shift_player()
 	_setup_sfx()
+	_setup_interact_prompt()
 	
 	# Seguro: si Falling termina antes de tocar suelo, se reinicia desde el frame 0.
 	if animation_player != null:
@@ -842,10 +844,39 @@ func accion_dash():
 		tween.tween_property(self, "dash_velocity", 0, 0.2).set_ease(Tween.EASE_OUT)
 
 
+func _setup_interact_prompt() -> void:
+	if interact_prompt != null:
+		return
+	var tex := load("res://Assets/R.png") as Texture2D
+	if tex == null:
+		return
+	interact_prompt = Sprite3D.new()
+	interact_prompt.name = "InteractPrompt"
+	interact_prompt.texture = tex
+	# Siempre mira a la cámara y se dibuja por encima del personaje/escenario.
+	interact_prompt.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	interact_prompt.no_depth_test = true
+	# 1 unidad de alto en el mundo, manteniendo la proporción del PNG.
+	interact_prompt.pixel_size = 1.0 / maxf(float(tex.get_height()), 1.0)
+	interact_prompt.position = Vector3(0.0, 1.6, 0.0)
+	interact_prompt.visible = false
+	add_child(interact_prompt)
+
+
+func _process(_delta: float) -> void:
+	if interact_prompt == null:
+		return
+	# InteractorManager solo mantiene las áreas que contienen de verdad al jugador.
+	var inside_area := InteractorManager.activeAreas.size() > 0
+	interact_prompt.visible = inside_area and not is_dead and not is_in_dialogue and InteractorManager.canInteract
+
+
 func _setup_sfx() -> void:
 	sfx_jump = _create_sfx_player("SFXJump", "res://Assets/SFX/Jump.mp3")
 	sfx_death = _create_sfx_player("SFXDeath", "res://Assets/SFX/Death.mp3")
 	sfx_step = _create_sfx_player("SFXStep", "res://Assets/SFX/FisherStep.mp3")
+	# Salto más flojo que el resto (0 dB es el volumen original).
+	sfx_jump.volume_db = -3.0
 
 
 func _create_sfx_player(node_name: String, path: String) -> AudioStreamPlayer3D:
@@ -894,6 +925,8 @@ func die(play_death_sfx: bool = true)->void:
 		return
 	is_dead = true
 	_stop_sfx(sfx_step)
+	if interact_prompt != null:
+		interact_prompt.visible = false
 	if play_death_sfx:
 		_play_sfx(sfx_death)
 	
