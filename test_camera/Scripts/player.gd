@@ -923,8 +923,9 @@ func _setup_sfx() -> void:
 	# El cambio de cámara aleja mucho el listener 3D: que suene siempre a
 	# volumen completo, sin atenuarse por distancia.
 	sfx_shift_start.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
-	# Salto más flojo que el resto (0 dB es el volumen original).
+	# Salto y StartShift más flojos (0 dB es el volumen original).
 	sfx_jump.volume_db = -3.0
+	sfx_shift_start.volume_db = -3.0
 
 
 func _setup_mode3d_music_timer() -> void:

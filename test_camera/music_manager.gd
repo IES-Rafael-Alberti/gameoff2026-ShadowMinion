@@ -18,6 +18,8 @@ func _ready() -> void:
 	mode3d_player = AudioStreamPlayer.new()
 	mode3d_player.name = "Mode3DMusic"
 	mode3d_player.bus = &"Music"
+	# ShiftForm más flojo (0 dB es el volumen original).
+	mode3d_player.volume_db = -4.0
 	var shift_stream := ResourceLoader.load(
 		mode3d_music_path, "AudioStreamMP3", ResourceLoader.CACHE_MODE_IGNORE
 	) as AudioStreamMP3
