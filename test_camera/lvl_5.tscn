@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://bclphp2q8ldul" path="res://Scripts/puzleAtaud.gd" id="19_hf0gh"]
 [ext_resource type="Script" uid="uid://m4xdp3t3jguh" path="res://Scripts/threeDoors.gd" id="20_hf0gh"]
 [ext_resource type="Script" uid="uid://bsvyxnisnn1ny" path="res://endLevel.gd" id="21_e42rp"]
+[ext_resource type="PackedScene" uid="uid://djipqb06xnwxk" path="res://Scenes/pause_menu.tscn" id="22_cnrlt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l7s6d"]
 render_priority = 0
@@ -215,8 +216,7 @@ script = ExtResource("1_43e0g")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1428436002]
 physics_interpolation_mode = 1
-transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 1, -0.19130567, 0.464, 26.077)
-top_level = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.19130795, 0.464, -26.077)
 projection = 1
 size = 8.0
 
@@ -239,8 +239,6 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_yfixo")
 camera_3d_resource = SubResource("Resource_rvxav")
 follow_offset = Vector3(0, 0, 9.025)
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="OutsideCamera" type="Node3D" parent="CameraManager" unique_id=1047536917 node_paths=PackedStringArray("follow_target")]
@@ -252,8 +250,6 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_yfixo")
 camera_3d_resource = SubResource("Resource_exqi3")
 follow_offset = Vector3(0, 10.005, 10.465)
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="InsideCamera" type="Node3D" parent="CameraManager" unique_id=1765328130]
@@ -836,6 +832,8 @@ metadata/_custom_type_script = "uid://dkpdv1vixkxij"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EndLevel/InteractionArea" unique_id=870258436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53595066, 0, 0)
 shape = SubResource("SphereShape3D_l7s6d")
+
+[node name="pause_menu" parent="." unique_id=291129629 instance=ExtResource("22_cnrlt")]
 
 [connection signal="body_entered" from="PassRiver/InteractionArea" to="PassRiver/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="PassRiver/InteractionArea" to="PassRiver/InteractionArea" method="_on_body_exited"]
