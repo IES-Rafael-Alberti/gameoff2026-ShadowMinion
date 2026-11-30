@@ -407,10 +407,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_rebfv")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oy6aj"]
+albedo_color = Color(0.45882353, 0.2784314, 0.15686275, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a43gq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xha53"]
-albedo_color = Color(0.19274402, 0.41214412, 0.44043878, 1)
+albedo_color = Color(0.5058824, 0.32941177, 0.1882353, 1)
 
 [sub_resource type="Animation" id="Animation_vu8nk"]
 length = 0.001
@@ -449,8 +452,11 @@ _data = {
 &"abrir_puerta": SubResource("Animation_2fq18")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_085gm"]
+albedo_color = Color(0.5387358, 0.3172195, 0.20901898, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vu8nk"]
-albedo_color = Color(0.6325629, 0.16446128, 0.3753801, 1)
+albedo_color = Color(0.46782207, 0.2919009, 0.18807119, 1)
 
 [sub_resource type="Animation" id="Animation_a43gq"]
 length = 0.001
@@ -737,6 +743,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_dvnkj")
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_663dk"]
+data = PackedVector3Array(-1, -0.7, 1, -1, 1, -1, -1, 1, 1, -1, -0.7, 1, -1, -0.7, -1, -1, 1, -1, -1, -0.7, -1, 1, 1, -1, -1, 1, -1, -1, -0.7, -1, 1, -0.7, -1, 1, 1, -1, 1, -0.7, -1, 1, 1, 1, 1, 1, -1, 1, -0.7, -1, 1, -0.7, 1, 1, 1, 1, 1, -0.7, 1, -1, 1, 1, 1, 1, 1, 1, -0.7, 1, -1, -0.7, 1, -1, 1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, 1, -1, -0.7, 1, 1, -0.7, 1, 1, -1, 1, -1, -1, 1, -1, -0.7, 1, 1, -1, -1, 1, -0.7, 1, 1, -0.7, -1, 1, -1, -1, 1, -1, 1, 1, -0.7, 1, -1, -1, -1, 1, -0.7, -1, -1, -0.7, -1, -1, -1, -1, 1, -1, -1, 1, -0.7, -1, -1, -1, 1, -1, -0.7, -1, -1, -0.7, 1, -1, -1, 1, -1, -1, -1, -1, -0.7, -1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m15yq"]
 resource_name = "MAderaParedInterior"
 cull_mode = 2
@@ -858,6 +867,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_nsgpm")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0aj8"]
+size = Vector3(74.82773, 9.055786, 16.81726)
+
 [node name="lvl 3" type="Node3D" unique_id=679953761]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
@@ -926,7 +938,7 @@ transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0.13860416, -2.38418
 use_collision = true
 
 [node name="Cadena" type="CSGBox3D" parent="ganchos" unique_id=110979112]
-transform = Transform3D(-4.3711385e-10, 0, 0.30000004, 0, 8.994, 0, -0.01, 0, -1.3113418e-08, 110.73247, 16.554243, -112.926285)
+transform = Transform3D(-4.3711382e-10, 0, 0.30000007, 0, 8.994, 0, -0.01, 0, -1.3113417e-08, 110.73247, 19.66645, -112.926285)
 material = SubResource("StandardMaterial3D_dvg45")
 
 [node name="LamparaB" type="MeshInstance3D" parent="ganchos/Cadena" unique_id=987923357]
@@ -936,15 +948,15 @@ mesh = SubResource("ArrayMesh_dvg45")
 [node name="CSGBox3D5" type="CSGBox3D" parent="ganchos/Cadena" unique_id=575222607]
 transform = Transform3D(0.30000022, 0, -8.881784e-15, 0, 0.01, 0, 3.0531133e-16, 0, 0.010000006, 0, -0.55544806, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena" unique_id=2005161813]
+[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena" unique_id=2005161813 groups=["esconder_gancho_feo"]]
 transform = Transform3D(0.9999708, 0, 7.401013e-11, 0, 1, 0, 3.2196468e-15, 0, 0.9999998, -6.241211, -0.53523195, 0.012756348)
 size = Vector3(180.18738, 0.123046875, 7.026581)
 
 [node name="Cadena2" type="CSGBox3D" parent="ganchos" unique_id=188893114]
-transform = Transform3D(-4.3711382e-10, 0, 0.30000007, 0, 8.994, 0, -0.01, 0, -1.3113417e-08, 94.68377, 17.268745, -112.926285)
+transform = Transform3D(-4.371138e-10, 0, 0.3000001, 0, 8.994, 0, -0.01, 0, -1.3113417e-08, 94.68377, 19.408497, -112.926285)
 material = SubResource("StandardMaterial3D_8jpos")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena2" unique_id=239822998]
+[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena2" unique_id=239822998 groups=["esconder_gancho_feo"]]
 transform = Transform3D(0.9999416, 0, 1.4836132e-10, 0, 1, 0, 6.1062266e-15, 0, 0.99999964, -12.480469, -0.55506253, -0.36761475)
 size = Vector3(180.18738, 0.123046875, 5.8692474)
 
@@ -956,10 +968,10 @@ mesh = SubResource("ArrayMesh_dvg45")
 transform = Transform3D(0.30000013, 0, -1.7763568e-15, 0, 0.01, 0, 5.551115e-17, 0, 0.0100000035, 0, -0.5664686, 0)
 
 [node name="Cadena3" type="CSGBox3D" parent="ganchos" unique_id=1694315000]
-transform = Transform3D(-4.3711382e-10, 0, 0.30000007, 0, 8.994, 0, -0.01, 0, -1.3113417e-08, 81.155106, 17.310543, -112.926285)
+transform = Transform3D(-4.371138e-10, 0, 0.3000001, 0, 8.994, 0, -0.01, 0, -1.3113417e-08, 81.155106, 20.130955, -112.926285)
 material = SubResource("StandardMaterial3D_tow18")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena3" unique_id=598175556]
+[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena3" unique_id=598175556 groups=["esconder_gancho_feo"]]
 transform = Transform3D(0.99988323, 0, 3.0081537e-10, 0, 1, 0, 1.2101431e-14, 0, 0.99999934, -24.958984, -0.5590143, -0.75717163)
 size = Vector3(180.18738, 0.123046875, 6.7217865)
 
@@ -971,7 +983,7 @@ mesh = SubResource("ArrayMesh_dvg45")
 transform = Transform3D(3.0000014, 0, -7.1054274e-14, 0, 0.10000001, 0, 2.220446e-15, 0, 0.10000004, 0, -0.5664686, 0)
 
 [node name="Cadena4" type="CSGBox3D" parent="ganchos" unique_id=1329168391]
-transform = Transform3D(-4.3711385e-10, 0, 0.30000004, 0, 8.994, 0, -0.01, 0, -1.3113418e-08, 53.83862, 16.860083, -112.92627)
+transform = Transform3D(-4.3711382e-10, 0, 0.30000007, 0, 8.994, 0, -0.01, 0, -1.3113417e-08, 53.83862, 18.902472, -112.92627)
 material = SubResource("StandardMaterial3D_1qnq0")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="ganchos/Cadena4" unique_id=1673989622]
@@ -981,9 +993,17 @@ transform = Transform3D(3.0000017, 0, -7.1054274e-14, 0, 0.10000001, 0, 2.220446
 transform = Transform3D(-4.371144e-06, 0, -100.00001, 0, 0.111185215, 0, 3.3333333, 0, -1.457048e-07, -3.6484375, -0.5469539, -0.22529602)
 mesh = SubResource("ArrayMesh_dvg45")
 
+[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena4" unique_id=1161141917 groups=["esconder_gancho_feo"]]
+transform = Transform3D(0.99976647, 0, 6.018581e-10, 0, 1, 0, 2.3980817e-14, 0, 0.99999887, -49.914063, -0.57110584, -0.29100037)
+size = Vector3(180.18738, 0.123046875, 6.7217865)
+
 [node name="Cadena5" type="CSGBox3D" parent="ganchos" unique_id=898954843 groups=["grappleable"]]
 transform = Transform3D(-4.3711387e-10, 0, 0.3, 0, 8.994, 0, -0.01, 0, -1.3113417e-08, -24.319368, 109.025925, -112.92627)
 material = SubResource("StandardMaterial3D_h7iwb")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena5" unique_id=1171365020 groups=["esconder_gancho_feo"]]
+transform = Transform3D(0.9995322, 0, 1.2047394e-09, 0, 1, 0, 4.8405724e-14, 0, 0.99999785, -32.561523, -0.5520983, -0.75984955)
+size = Vector3(180.18738, 0.123046875, 6.7217865)
 
 [node name="LamparaB2" type="MeshInstance3D" parent="ganchos/Cadena5" unique_id=992354988]
 transform = Transform3D(-4.371144e-06, 0, -100.00001, 0, 0.11118523, 0, 3.3333333, 0, -1.4570477e-07, 0.5341797, -0.54316425, 0.002494812)
@@ -996,20 +1016,28 @@ transform = Transform3D(0.3000001, 0, -1.7763568e-15, 0, 0.01, 0, 8.326673e-17, 
 transform = Transform3D(-4.3711387e-10, 0, 0.3, 0, 8.994, 0, -0.01, 0, -1.3113417e-08, -72.64101, 108.279594, -112.92627)
 material = SubResource("StandardMaterial3D_msb85")
 
-[node name="LamparaB2" type="MeshInstance3D" parent="ganchos" unique_id=1108411386]
-transform = Transform3D(1.0000001, 0, -4.2632564e-14, 0, 1, 0, 4.2632564e-14, 0, 1.0000001, -72.63037, 103.54907, -112.86641)
+[node name="CSGBox3D15" type="CSGBox3D" parent="ganchos/Cadena6" unique_id=2141481983 groups=["grappleable"]]
+transform = Transform3D(0.3000001, 0, -8.881784e-16, 0, 0.01, 0, 5.551115e-17, 0, 0.010000003, 0, -0.5554495, -3.0517578e-05)
+
+[node name="LamparaB2" type="MeshInstance3D" parent="ganchos/Cadena6" unique_id=1108411386]
+transform = Transform3D(-4.371144e-06, 0, -100.00001, 0, 0.11118523, 0, 3.3333333, 0, -1.4570477e-07, -5.9853516, -0.5259638, 0.035446167)
 mesh = SubResource("ArrayMesh_dvg45")
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="ganchos" unique_id=2141481983 groups=["grappleable"]]
-transform = Transform3D(-1.311342e-10, 0, 0.003000001, 0, 0.089940004, 0, -0.003000001, 0, -1.311342e-10, -72.641014, 103.28388, -112.92627)
+[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena6" unique_id=994905040 groups=["esconder_gancho_feo"]]
+transform = Transform3D(0.99906456, 0, 2.4084557e-09, 0, 1, 0, 9.7144515e-14, 0, 0.99999577, -65.106445, -0.5404234, -3.4557037)
+size = Vector3(180.18738, 0.123046875, 6.7217865)
 
 [node name="Cadena7" type="CSGBox3D" parent="ganchos" unique_id=390189241]
-transform = Transform3D(5.2352157e-06, -0.015247889, 0.29999954, -6.9187297e-07, 8.993988, 0.00050861295, -0.009999999, -0.00063025247, 0.00015702106, -3.2193336, 21.821949, -112.92627)
+transform = Transform3D(5.2352166e-06, -0.015247893, 0.29999954, -6.918731e-07, 8.99399, 0.00050861307, -0.009999999, -0.0006302526, 0.00015702109, -3.2193336, 25.141676, -112.92627)
 material = SubResource("StandardMaterial3D_7qqn2")
 
-[node name="LamparaB" type="MeshInstance3D" parent="ganchos" unique_id=689016722]
-transform = Transform3D(0.99999994, -1.1193782e-10, 5.5322857e-11, -3.3581346e-10, 1.0000001, 3.2794283e-13, 6.6791017e-13, 1.639724e-12, 1.0000001, -3.196778, 16.999212, -112.93475)
+[node name="LamparaB" type="MeshInstance3D" parent="ganchos/Cadena7" unique_id=689016722]
+transform = Transform3D(0.052352153, -0.0069187316, -100, -0.0001884968, 0.11118508, -7.791279e-06, 3.3333278, 0.0056512547, 0.0017446788, 0.8828125, -0.53622067, 0.047914505)
 mesh = SubResource("ArrayMesh_dvg45")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ganchos/Cadena7" unique_id=943395182 groups=["esconder_gancho_feo"]]
+transform = Transform3D(0.9995326, -0.06222707, 0.015706925, 7.7876436e-08, 0.9999985, -5.6548914e-05, -1.7440087e-05, 0.050827377, 0.9999963, -99.84277, -0.5718591, -3.9115648)
+size = Vector3(180.18738, 0.123046875, 6.7217865)
 
 [node name="CSGBox3D17" type="CSGBox3D" parent="ganchos" unique_id=1945893272]
 transform = Transform3D(-2.642361e-10, 3.1896783e-09, 0.0030038685, -4.257065e-12, 0.089824215, -0.0045604436, -0.0030000014, -6.2874124e-06, 3.1930827e-07, -3.2193341, 16.727127, -112.926285)
@@ -1159,6 +1187,7 @@ use_collision = true
 [node name="CSGBox3D12" type="CSGBox3D" parent="paredes techo y suelo underground" unique_id=201782078]
 transform = Transform3D(-4.3711687e-08, -2.6054018e-15, 1.0000001, -0.2346779, 0.97208005, -9.318883e-09, -0.97207993, -0.23467791, -3.860057e-08, 9.212386, 44.814354, -22.84861)
 size = Vector3(7.3520355, 7.26947, 0.10888672)
+material = SubResource("StandardMaterial3D_oy6aj")
 
 [node name="CSGBox3D18" type="CSGBox3D" parent="paredes techo y suelo underground/CSGBox3D12" unique_id=952456479]
 transform = Transform3D(1, -3.5527137e-15, 0, 0, 1, 0, 0, -5.442187e-20, 1, 1.0398026, -1.7010183, -0.037578583)
@@ -1177,6 +1206,7 @@ libraries/ = SubResource("AnimationLibrary_d6wmu")
 [node name="CSGBox3D13" type="CSGBox3D" parent="paredes techo y suelo underground" unique_id=1809217755]
 transform = Transform3D(-4.3711598e-08, -3.9081024e-15, 1.0000001, -0.2346774, 0.97207797, -9.318883e-09, -0.97207785, -0.23467742, -3.860057e-08, 2.4867694, 44.95903, -22.844719)
 size = Vector3(7.276581, 7.5653687, 0.10888672)
+material = SubResource("StandardMaterial3D_085gm")
 
 [node name="CSGBox3D19" type="CSGBox3D" parent="paredes techo y suelo underground/CSGBox3D13" unique_id=342176077]
 transform = Transform3D(1, -3.5527137e-15, 0, 0, 1, 0, 6.6435746e-13, 7.940934e-20, 1, 0.77386093, -1.8200951, -0.012759924)
@@ -1336,7 +1366,7 @@ size = Vector3(1, 0.13085938, 0.7149658)
 material = SubResource("StandardMaterial3D_j8d86")
 
 [node name="boton gancho" type="CSGBox3D" parent="Parkour underground" unique_id=427949822]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -32.85456, 50.128, -62)
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -32.85456, 49.104042, -62)
 size = Vector3(1, 0.13085938, 0.7149658)
 material = SubResource("StandardMaterial3D_4hmvp")
 
@@ -1560,13 +1590,18 @@ mesh = SubResource("ArrayMesh_v2sd3")
 
 [node name="level_trigger" parent="." unique_id=1353307116 instance=ExtResource("14_2fq18")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -23.055267, 11.17691, -62.62814)
-target_level_path = "uid://itxlshgs8xl0"
+target_level_path = "uid://bapu7f1t0iejb"
 
 [node name="pause_menu" parent="." unique_id=291129629 instance=ExtResource("15_d6wmu")]
 
-[node name="Pared" type="MeshInstance3D" parent="." unique_id=435783181]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=924104359]
 transform = Transform3D(-7.649493e-09, 0, 60, 0, 8, 0, -0.175, 0, -2.6226833e-06, -18.508339, 56.246353, -58.645348)
+
+[node name="Pared" type="MeshInstance3D" parent="StaticBody3D" unique_id=435783181]
 mesh = SubResource("ArrayMesh_j8d86")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=876916951]
+shape = SubResource("ConcavePolygonShape3D_663dk")
 
 [node name="ParedInferior1" type="MeshInstance3D" parent="." unique_id=723192436]
 transform = Transform3D(-7.649493e-09, 0, 60, 0, 8, 0, -0.175, 0, -2.6226833e-06, -18.508339, 41.900978, -58.645348)
@@ -1580,6 +1615,13 @@ mesh = SubResource("ArrayMesh_riiq2")
 transform = Transform3D(-0.02, -3.1270038e-09, -2.7369735e-09, 3.6946457e-10, 0.06525417, -0.008452362, 2.847632e-09, -0.030428503, -0.018126158, 12.451718, 49.06027, -58.95008)
 mesh = SubResource("ArrayMesh_svrr3")
 
+[node name="fall_hazard" parent="." unique_id=1444155402 instance=ExtResource("2_vu8nk")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.8339586, 35.276794, -56.661865)
+
+[node name="CollisionShape3D" parent="fall_hazard" index="0" unique_id=2004253590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.795303, 4.027893, 7.9086304)
+shape = SubResource("BoxShape3D_q0aj8")
+
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]
 [connection signal="body_entered" from="Elementos underground/espejo_placeholder/InteractionArea" to="Elementos underground/espejo_placeholder/InteractionArea" method="_on_body_entered"]
@@ -1592,3 +1634,4 @@ mesh = SubResource("ArrayMesh_svrr3")
 [editable path="Player"]
 [editable path="Player/Mesh/Neutral Idle"]
 [editable path="level_trigger"]
+[editable path="fall_hazard"]
