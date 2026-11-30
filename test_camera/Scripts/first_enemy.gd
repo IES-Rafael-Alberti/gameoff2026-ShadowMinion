@@ -50,6 +50,9 @@ var _turn_elapsed: float = 0.0
 @onready var crab_animation_player: AnimationPlayer = $CrabAnimationPlayer
 
 var current_crab_animation: StringName = &""
+var sfx_steps: AudioStreamPlayer3D
+var _step_timer: float = 0.0
+const STEP_INTERVAL: float = 0.45
 
 func _ready() -> void:
 	#Llama al _ready del BaseEnemy para buscar al jugador y conectar la hitbox
@@ -60,6 +63,7 @@ func _ready() -> void:
 	_move_timer = _next_move_time()
 	_pick_new_wander_direction(false)
 	_play_crab_animation(&"crabidle")
+	_setup_sfx()
 
 func _next_move_time() -> float:
 	return maxf(0.1, randf_range(move_duration - move_variation, move_duration + move_variation))
@@ -89,6 +93,7 @@ func _custom_physics_process(delta:float)->void:
 			_update_turn(delta)
 	
 	_update_crab_animation()
+	_update_step_sfx(delta)
 
 # En pausa o girando devolvemos CERO para que BaseEnemy frene y no se desplace.
 func _get_move_direction() -> Vector3:
@@ -161,6 +166,30 @@ func _apply_new_direction(dir: Vector3) -> void:
 # Reproduce crabwalk mientras se mueve; crabidle en pausa y durante el giro.
 func _update_crab_animation() -> void:
 	_play_crab_animation(&"crabwalk" if _state == State.MOVING else &"crabidle")
+
+
+func _setup_sfx() -> void:
+	sfx_steps = AudioStreamPlayer3D.new()
+	sfx_steps.name = "SFXCrabSteps"
+	sfx_steps.stream = load("res://Assets/SFX/CrabSteps.mp3")
+	sfx_steps.max_distance = 20.0
+	sfx_steps.bus = &"SFX"
+	add_child(sfx_steps)
+
+
+func _update_step_sfx(delta: float) -> void:
+	if _state != State.MOVING:
+		_step_timer = 0.0
+		return
+	var moving := velocity.length() > 0.1
+	if not moving:
+		_step_timer = 0.0
+		return
+	_step_timer -= delta
+	if _step_timer <= 0.0:
+		if sfx_steps and sfx_steps.stream and DisplayServer.get_name() != "headless":
+			sfx_steps.play()
+		_step_timer = STEP_INTERVAL
 
 func _play_crab_animation(anim_name: StringName) -> void:
 	if crab_animation_player == null:

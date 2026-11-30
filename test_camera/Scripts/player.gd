@@ -102,6 +102,12 @@ var shift_animation_player: AnimationPlayer = null
 @onready var mesh_ghost: Node3D = $MeshGhost
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+var sfx_jump: AudioStreamPlayer3D
+var sfx_death: AudioStreamPlayer3D
+var sfx_step: AudioStreamPlayer3D
+var _step_timer: float = 0.0
+const STEP_INTERVAL: float = 0.42
+
 var cameras3D = [outsideCamera, insideCamera]
 var active3DCamera = outsideCamera
 
@@ -185,11 +191,13 @@ func _physics_process(delta: float) -> void:
 		if debugMode:
 			velocity.y = jump_velocity
 			jump_replay_pending = true
+			_play_sfx(sfx_jump)
 		else:
 			if movement3DActivated:
 				if is_on_floor():
 					velocity.y = jump_velocity
 					jump_replay_pending = true
+					_play_sfx(sfx_jump)
 			else:
 				if jumpCount > 0:
 					jumpCount -=1
@@ -198,6 +206,7 @@ func _physics_process(delta: float) -> void:
 					# el impulso del gancho se hereda al salto.
 					grapple_release_inertia = false
 					jump_replay_pending = true
+					_play_sfx(sfx_jump)
 	
 	if Input.is_action_just_pressed("Debug"):
 		if debugMode:
@@ -223,6 +232,7 @@ func _physics_process(delta: float) -> void:
 	
 	_update_animation(delta, is_grappling)
 	_update_swing_pose(delta, is_grappling)
+	_update_step_sfx(delta)
 
 
 # Gira SOLAMENTE la caña (nunca el cuerpo) hacia la lámpara, sin dejar que
@@ -485,6 +495,7 @@ func _ready() -> void:
 	_setup_ghost_model()
 	_setup_rod()
 	_setup_shift_player()
+	_setup_sfx()
 	
 	# Seguro: si Falling termina antes de tocar suelo, se reinicia desde el frame 0.
 	if animation_player != null:
@@ -830,17 +841,68 @@ func accion_dash():
 		tween = create_tween()
 		tween.tween_property(self, "dash_velocity", 0, 0.2).set_ease(Tween.EASE_OUT)
 
-func die()->void:
+
+func _setup_sfx() -> void:
+	sfx_jump = _create_sfx_player("SFXJump", "res://Assets/SFX/Jump.mp3")
+	sfx_death = _create_sfx_player("SFXDeath", "res://Assets/SFX/Death.mp3")
+	sfx_step = _create_sfx_player("SFXStep", "res://Assets/SFX/FisherStep.mp3")
+
+
+func _create_sfx_player(node_name: String, path: String) -> AudioStreamPlayer3D:
+	var p := AudioStreamPlayer3D.new()
+	p.name = node_name
+	p.stream = load(path)
+	p.max_distance = 30.0
+	p.bus = &"SFX"
+	add_child(p)
+	return p
+
+
+func _play_sfx(player_node: AudioStreamPlayer3D) -> void:
+	if player_node == null or player_node.stream == null:
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	player_node.play()
+
+
+func _stop_sfx(player_node: AudioStreamPlayer3D) -> void:
+	if player_node != null and player_node.playing:
+		player_node.stop()
+
+
+func _update_step_sfx(delta: float) -> void:
+	if is_dead or stunned_left > 0.0 or not is_on_floor():
+		_step_timer = 0.0
+		_stop_sfx(sfx_step)
+		return
+	var speed := Vector2(velocity.x, velocity.z).length()
+	if speed < 0.5:
+		_step_timer = 0.0
+		_stop_sfx(sfx_step)
+		return
+	_step_timer -= delta
+	if _step_timer <= 0.0:
+		_play_sfx(sfx_step)
+		var interval := STEP_INTERVAL
+		if move_speed >= sprint_speed:
+			interval = STEP_INTERVAL * 0.75
+		_step_timer = interval
+
+func die(play_death_sfx: bool = true)->void:
 	if is_dead:
 		return
 	is_dead = true
+	_stop_sfx(sfx_step)
+	if play_death_sfx:
+		_play_sfx(sfx_death)
 	
 	#Detén al jugador para que no siga interactuando
 	set_physics_process(false)
 	set_process(false)
 	velocity = Vector3.ZERO
 	
-	#Desactiva la colisión para no disparar más body_entered
+	#Desactiva la colisión para que no dispare más body_entered
 	if collider:
 		collider.set_deferred("disabled", true)
 		

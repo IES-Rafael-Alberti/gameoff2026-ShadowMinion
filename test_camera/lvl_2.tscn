@@ -43,6 +43,9 @@ uv1_scale = Vector3(0.09, 0.09, 0.09)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_rrg1h"]
+data = PackedVector3Array(-1, -0.7, 1, -1, 1, -1, -1, 1, 1, -1, -0.7, 1, -1, -0.7, -1, -1, 1, -1, -1, -0.7, -1, 1, 1, -1, -1, 1, -1, -1, -0.7, -1, 1, -0.7, -1, 1, 1, -1, 1, -0.7, -1, 1, 1, 1, 1, 1, -1, 1, -0.7, -1, 1, -0.7, 1, 1, 1, 1, 1, -0.7, 1, -1, 1, 1, 1, 1, 1, 1, -0.7, 1, -1, -0.7, 1, -1, 1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, 1, -1, -0.7, 1, 1, -0.7, 1, 1, -1, 1, -1, -1, 1, -1, -0.7, 1, 1, -1, -1, 1, -0.7, 1, 1, -0.7, -1, 1, -1, -1, 1, -1, 1, 1, -0.7, 1, -1, -1, -1, 1, -0.7, -1, -1, -0.7, -1, -1, -1, -1, 1, -1, -1, 1, -0.7, -1, -1, -1, 1, -1, -0.7, -1, -1, -0.7, 1, -1, -1, 1, -1, -1, -1, -1, -0.7, -1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8nhw"]
 resource_name = "papelParedInterior"
 cull_mode = 2
@@ -1152,8 +1155,15 @@ material = SubResource("StandardMaterial3D_i672b")
 [node name="checkpoint" parent="Paredes, suelo etc" unique_id=1413297851 instance=ExtResource("1_upqqq")]
 transform = Transform3D(-2.9140925e-09, 0, 0.06666664, 0, 1.3175229, 0, -0.014285714, 0, -6.2444805e-10, 0.012268022, 6.692097, -0.44002324)
 
-[node name="Pared" type="MeshInstance3D" parent="Paredes, suelo etc" unique_id=1893912369]
-transform = Transform3D(0.013333333, 0, 0, 0, 13.17523, 0, 1.3877788e-17, 0, 1.0285715, -0.507668, 13.671843, -0.6600261)
+[node name="StaticBody3D" type="StaticBody3D" parent="Paredes, suelo etc" unique_id=1395194937]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 0.99999994, 0, 8.881784e-16, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes, suelo etc/StaticBody3D" unique_id=1957410646]
+transform = Transform3D(0.013333334, 0, 4.2632564e-14, 0, 13.175231, 0, -2.7755576e-17, 0, 1.0285715, -0.507668, 13.671842, -0.660026)
+shape = SubResource("ConcavePolygonShape3D_rrg1h")
+
+[node name="Pared" type="MeshInstance3D" parent="Paredes, suelo etc/StaticBody3D" unique_id=1893912369]
+transform = Transform3D(0.013333334, 0, 1.4210855e-14, 0, 13.175231, 0, -1.3877788e-17, 0, 1.0285715, -0.507668, 13.671843, -0.660026)
 mesh = SubResource("ArrayMesh_hbk1o")
 
 [node name="ParedConMarco1" type="MeshInstance3D" parent="Paredes, suelo etc" unique_id=533658316]

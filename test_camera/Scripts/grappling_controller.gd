@@ -50,6 +50,8 @@ extends Node3D
 
 @onready var player: CharacterBody3D = get_parent() as CharacterBody3D
 @onready var rope_mesh: MeshInstance3D = rope.get_node_or_null("MeshInstance3D") as MeshInstance3D if rope != null else null
+var sfx_hook: AudioStreamPlayer3D
+var hook_anim_seen: bool = false
 
 var rope_mesh_height: float = 1.0
 var rope_length: float = 0.0
@@ -80,6 +82,7 @@ func _ready() -> void:
 	# La cuerda se dibuja en idle, después de que AnimationPlayer haya movido
 	# el hueso de la mano. Priority mayor = se procesa después del animador.
 	process_priority = 1
+	_setup_sfx()
 	if rope_mesh == null:
 		return
 	# El cilindro va centrado en su eje Y y sin el transform desplazado que
@@ -90,6 +93,28 @@ func _ready() -> void:
 		rope_mesh_height = cyl.height
 	elif rope_mesh.mesh != null:
 		rope_mesh_height = maxf(rope_mesh.mesh.get_aabb().size.y, 0.001)
+
+
+func _setup_sfx() -> void:
+	sfx_hook = AudioStreamPlayer3D.new()
+	sfx_hook.name = "SFXHook"
+	sfx_hook.stream = load("res://Assets/SFX/RodHook.mp3")
+	sfx_hook.max_distance = 40.0
+	sfx_hook.bus = &"SFX"
+	add_child(sfx_hook)
+
+
+func _play_hook_sfx() -> void:
+	if sfx_hook == null or sfx_hook.stream == null:
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	sfx_hook.play()
+
+
+func _stop_hook_sfx() -> void:
+	if sfx_hook != null and sfx_hook.playing:
+		sfx_hook.stop()
 
 
 func _physics_process(delta: float) -> void:
@@ -275,6 +300,8 @@ func launch():
 		rope_mesh.visible = true
 	launched = true
 	current_grapple -= 1
+	hook_anim_seen = false
+	_play_hook_sfx()
 	
 	ray.target_position = ray.to_local(target)
 	ray.force_raycast_update()
@@ -289,6 +316,7 @@ func retract()->void:
 	launched = false
 	rod_ready = false
 	anchor_box_valid = false
+	_stop_hook_sfx()
 	if rope_mesh != null:
 		rope_mesh.visible = true
 	rope.visible = false
@@ -366,10 +394,26 @@ func update_rope():
 	# GanchoRod la tiene alzada: antes está por colocar y después la lanza
 	# hacia delante, así que en esos frames no debe verse la cuerda.
 	if not launched:
+		_stop_hook_sfx()
 		rope.visible = false
 		return
 	var anim_player := player.get("animation_player") as AnimationPlayer
-	if anim_player == null or not anim_player.is_playing() or anim_player.current_animation != &"player_anims/GanchoRod":
+	var gancho_playing := anim_player != null and anim_player.is_playing() and anim_player.current_animation == &"player_anims/GanchoRod"
+	var gancho_current := anim_player != null and anim_player.current_animation == &"player_anims/GanchoRod"
+	if gancho_playing:
+		hook_anim_seen = true
+	if hook_anim_seen and not gancho_current:
+		# GanchoRod terminó o cambió: corta el sonido.
+		_stop_hook_sfx()
+		rope.visible = false
+		return
+	if hook_anim_seen and gancho_current and not gancho_playing:
+		# GanchoRod llegó al final (no loop): corta el sonido.
+		_stop_hook_sfx()
+		rope.visible = false
+		return
+	if not hook_anim_seen:
+		# Aún no ha empezado GanchoRod: el sonido debe sonar, la cuerda no.
 		rope.visible = false
 		return
 	var clip_pos := anim_player.current_animation_position
@@ -377,7 +421,14 @@ func update_rope():
 	# más lejos, el mismo movimiento se ve natural y lo mantenemos.
 	var y_distance := absf(target.y - player.global_position.y)
 	var hide_tail := y_distance <= rope_tail_hide_max_y_distance + 0.1
-	if clip_pos < rope_show_from or (hide_tail and clip_pos >= rope_hide_from):
+	if clip_pos < rope_show_from:
+		# La caña aún se está colocando: la cuerda no se ve, pero el sonido
+		# del gancho debe seguir sonando desde que se lanza.
+		rope.visible = false
+		return
+	if hide_tail and clip_pos >= rope_hide_from:
+		# Cuerda desaparecida al final de la animación: corta el sonido.
+		_stop_hook_sfx()
 		rope.visible = false
 		return
 	

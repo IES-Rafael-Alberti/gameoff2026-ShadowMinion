@@ -47,7 +47,7 @@ func _on_return_to_last_checkpoint_pressed() -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	
 	if player and player.has_method("die"):
-		player.die()
+		player.die(false)
 
 
 func _on_return_to_title_screen_pressed() -> void:
