@@ -1815,7 +1815,6 @@ grow_vertical = 2
 
 [node name="Icosphere" type="MeshInstance3D" parent="." unique_id=1703015296]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 21.07272, -19.79329, -53.031326)
-visible = false
 mesh = SubResource("ArrayMesh_x1idt")
 
 [node name="Cube_006" type="MeshInstance3D" parent="." unique_id=394908040]
