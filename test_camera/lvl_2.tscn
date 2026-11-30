@@ -30,6 +30,8 @@
 [ext_resource type="Texture2D" uid="uid://cci4o2e6lnksd" path="res://Assets/Texturas/Suelos y paredes/wallpaper_vintage_tileable.png" id="28_f506y"]
 [ext_resource type="Texture2D" uid="uid://75wjftvrr02r" path="res://Assets/Texturas/Suelos y paredes/wood_lower_with_rail.png" id="29_ku0oq"]
 [ext_resource type="Texture2D" uid="uid://bspft13fpshj5" path="res://Assets/Texturas/Suelos y paredes/Puerta/Puerta victoriana de madera envejecida.png" id="30_ku0oq"]
+[ext_resource type="Shader" uid="uid://6smmcotjrhlt" path="res://Shaders/shaderBueno.gdshader" id="31_hbk1o"]
+[ext_resource type="Texture2D" uid="uid://cudvixnermg7m" path="res://Assets/apollo-32x.png" id="32_tyk6w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7gybj"]
 albedo_texture = ExtResource("1_vfry8")
@@ -1151,6 +1153,17 @@ background_mode = 2
 sky = SubResource("Sky_h2yge")
 glow_enabled = true
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rojih"]
+shader = ExtResource("31_hbk1o")
+shader_parameter/shader_enabled = true
+shader_parameter/palette = ExtResource("32_tyk6w")
+shader_parameter/dithering = true
+shader_parameter/dithering_size = 16
+shader_parameter/resolution_scale = 2
+shader_parameter/quantization_level = 5
+shader_parameter/palette_size = 16
+shader_parameter/use_palette = true
+
 [node name="lvl 2" type="Node3D" unique_id=1950091141]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
@@ -1647,6 +1660,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.159931, 0.7303064, -2.45005
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2361467, -8.655119, -71.80441)
 
 [node name="pause_menu" parent="." unique_id=291129629 instance=ExtResource("20_jn2u7")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1797254980]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1195753123]
+material = SubResource("ShaderMaterial_rojih")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="body_entered" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_exited"]
