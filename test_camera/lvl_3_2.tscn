@@ -31,6 +31,7 @@
 [ext_resource type="Shader" uid="uid://6smmcotjrhlt" path="res://Shaders/shaderBueno.gdshader" id="29_nytxr"]
 [ext_resource type="Texture2D" uid="uid://cudvixnermg7m" path="res://Assets/apollo-32x.png" id="30_riiq2"]
 [ext_resource type="Texture2D" uid="uid://v3p8dnn11v3s" path="res://Assets/Texturas/Cueva/dark_rock_02_diff_1k.jpg" id="31_riiq2"]
+[ext_resource type="PackedScene" uid="uid://1k6v10y3sji3" path="res://Scenes/dialogue_trigger.tscn" id="32_svrr3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8epcf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -888,8 +889,8 @@ shader = ExtResource("29_nytxr")
 shader_parameter/shader_enabled = true
 shader_parameter/palette = ExtResource("30_riiq2")
 shader_parameter/dithering = true
-shader_parameter/dithering_size = 16
-shader_parameter/resolution_scale = 2
+shader_parameter/dithering_size = 10
+shader_parameter/resolution_scale = 1
 shader_parameter/quantization_level = 5
 shader_parameter/palette_size = 16
 shader_parameter/use_palette = true
@@ -1814,6 +1815,7 @@ grow_vertical = 2
 
 [node name="Icosphere" type="MeshInstance3D" parent="." unique_id=1703015296]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 21.07272, -19.79329, -53.031326)
+visible = false
 mesh = SubResource("ArrayMesh_x1idt")
 
 [node name="Cube_006" type="MeshInstance3D" parent="." unique_id=394908040]
@@ -1823,6 +1825,18 @@ mesh = SubResource("ArrayMesh_4hmvp")
 [node name="Cube_007" type="MeshInstance3D" parent="." unique_id=1032093463]
 transform = Transform3D(0.1, 0, 0, 0, 5, 0, 0, 0, 3.75, -64.162315, 172.7496, -62.4451)
 mesh = SubResource("ArrayMesh_36mxk")
+
+[node name="dialogue_trigger" parent="." unique_id=56123754 instance=ExtResource("32_svrr3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.613964, 160.58328, -61.50858)
+dialogo = "uid://dj1r8wr0mbjr0"
+
+[node name="dialogue_trigger2" parent="." unique_id=133248273 instance=ExtResource("32_svrr3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 61.134365, 1.3956299, -61.804447)
+dialogo = "uid://bqqfiri82kbmm"
+
+[node name="dialogue_trigger3" parent="." unique_id=662745750 instance=ExtResource("32_svrr3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.9494576, 2.9124146, -60.920044)
+dialogo = "uid://cvxlch86h3i55"
 
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]
