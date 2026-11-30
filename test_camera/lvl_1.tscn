@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://75wjftvrr02r" path="res://Assets/Texturas/Suelos y paredes/wood_lower_with_rail.png" id="29_7k6px"]
 [ext_resource type="Texture2D" uid="uid://b0gb2ny4cr5k6" path="res://Assets/Texturas/Arbol/antiguo-tronco-arbol-obra-maestra-madera-rustica_191095-84601.webp" id="36_5i30b"]
 [ext_resource type="PackedScene" uid="uid://djipqb06xnwxk" path="res://Scenes/pause_menu.tscn" id="42_jw28h"]
+[ext_resource type="Texture2D" uid="uid://v3p8dnn11v3s" path="res://Assets/Texturas/Cueva/dark_rock_02_diff_1k.jpg" id="43_oek2m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t6wp4"]
 
@@ -1893,6 +1894,51 @@ size = Vector3(1, 0.142, 1)
 transparency = 1
 albedo_color = Color(1, 1, 1, 0)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p8i87"]
+resource_name = "dark_rock_02"
+cull_mode = 2
+albedo_texture = ExtResource("43_oek2m")
+metallic_texture_channel = 2
+roughness_texture_channel = 1
+normal_enabled = true
+uv1_scale = Vector3(10, 10, 1)
+uv1_offset = Vector3(0, -9, 0)
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wrdjm"]
+_surfaces = [{
+"aabb": AABB(-47.55289, 0, -49.999996, 95.10578, 50, 99.99999),
+"format": 34896613377,
+"index_count": 120,
+"index_data": PackedByteArray("DQAQABEABgANABEABwANAAYABgARAAMABwASAA0AEgAQAA0ACQASAAcAAwARAAEAAwABAAAAEAATABEAEQATAAEACQAPABIACwAPAAkAAAABABQAAQATABQAAAAUAAIADwAVABIAFQAQABIACwAWAA8AFgAVAA8ACgAWAAsAFQAEABAAEAAEABMAFwAVABYAFwAEABUACgAOABYADgAXABYACAAOAAoAEwAEABgAGAAEABcAEwAYABQAGQAXAA4ACAAZAA4AGAAXABkABQAZAAgAFAAYAAwADAAYABkABQAMABkAAgAUAAwAAgAMAAUA"),
+"lods": [12.548498, PackedByteArray("AQAEAAwAAgABAAwAAAABAAIAAgAMAAUAAwABAAAABQAMAAgAAwANAAEADQAEAAEABgANAAMABwANAAYACAAMAA4ADAAEAA4ACAAOAAoACgAOAAsABwAPAA0ABAANAA8ADgAEAA8ACwAOAA8ACQAPAAcACwAPAAkA"), 38.31593, PackedByteArray("AAABAAIAAwABAAAAAgABAAQAAwAEAAEAAgAEAAUABgAEAAMABwAEAAYABQAEAAgABwAJAAQACAAEAAoACwAEAAkACgAEAAsA")],
+"name": "dark_rock_02",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 26,
+"vertex_data": PackedByteArray("//8AAHFYAABf+Hxy/38AABrPAAByGAAA//8AAI2nAAD/f////38AAP9/AAAAAAAAGs8AAIznAAD/fwAA//8AAOQwAAByGAAA5DAAAIznAAAAAAAAcVgAAAAAAACNpwAAMqV8ch0TAAAypXxy4ewAAJwefHK0PAAAnB58ckrDAADclcPZ/78AAJ7clob/vwAAnlyWhoznAADAxsPZ/38AAJ7clob/PwAAwUbD2Y2nAACDDZaG/38AAMFGw9lxWAAA3JXD2f8/AACeXJaGchgAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6mlon"]
+resource_name = "Cueva_Icosphere"
+_surfaces = [{
+"aabb": AABB(-47.55289, 0, -49.999996, 95.10578, 50, 99.99999),
+"attribute_data": PackedByteArray("uWiIwxZdYK//f4jDdFGIw1x0EYdFl4jDiq6Iw0UXEYcuOojD6CKIw6ILiMPoohGH0MWIwxbdiMNc9IjDootgr4suYK/RRRGHAABgry26YK+56GCvc9ERhy46OZvRRWCvdFE5m0UXYK/oIjmbogs5m1x0YK+5aDmb/385m+iiYK9Flzmbiq45m3PRYK/QxTmbFt05mw=="),
+"format": 34896613399,
+"index_count": 120,
+"index_data": PackedByteArray("EAAWABcAFgARABgAFgAYABcAFwAYAAEACAAQABcACAAXAAMAAwAXAAEACQAQAAgAAwABAAAACQAZABAACgAZAAkACgASABkAGQAaABAAEgAbABkAGwAaABkAGwAHABoAAAABABwAAQAdABwAAAAcAAIAHQAeABwAHQAEAB4AHAAeAA8AAgAcAA8AAgAPAAUABQAPAB8ADwAgAB8ABQAfAAYAIAAhAB8AIAALACEAHwAhABMABgAfABMABgATAAwADAATACIAEwAjACIADAAiAA0AIwAkACIAIwAVACQAIgAkABQADQAiABQADQAUAA4A"),
+"lods": [12.548498, PackedByteArray("AQAEAA8AAgABAA8AAAABAAIAAgAPAAUAAwABAAAABQAPAAYAAwAQAAEAEAARAAEACAAQAAMACQAQAAgACQASABAABwAQABIACgASAAkABgAPABMADwALABMABgATAAwADAATAA0ADQATABQAEwAVABQADQAUAA4A"), 38.31593, PackedByteArray("AAABAAIAAwABAAAAAgABAAQAAgAEAAUABQAEAAYAAwAHAAEACAAHAAMACQAHAAgACQAKAAcABgALAAwADAALAA0ADQALAA4A")],
+"material": SubResource("StandardMaterial3D_p8i87"),
+"name": "dark_rock_02",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 37,
+"vertex_data": PackedByteArray("//8AAHFYDM5f+Hxy/38mwhrPAAByGLPl//8AAI2nEbP/f////39d5f9/AAAAACD/5DAAAHIYb+f/f////3/+wBrPAACM5wKc/38AAP//XYnkMAAAjOdnmv9/////f/b2AAAAAHFYUcwAAAAAjafItOQwAACM5wGbMqV8ch0TivMypXxy4ezAlv9/////f3TInB58ckrDi6mcHnxytDy02pwefHJKw/qs/3////9/VNXclcPZ/784sp7clob/vxiswMbD2f9/mMKeXJaGjOfZmdyVw9n/v42swUbD2Y2nOrOe3JaG/z8r28DGw9n/fz3U3JXD2f8/KuueXJaGchiv89yVw9n/Pwv/wUbD2XFYSemDDZaG/38Kw8FGw9lxWAXWwUbD2Y2nC8H6k/cFDKmGFEKS1wZymowS/cz8GeWCg/A0gTXxNOFkj1OqdxqW4DyJhKnb22OJTbt+i3rqvYyg5PeZAdN7m8EDDdH4RbHfZT/rtvjOWYte3saYlMiqqqqqxt6rOH26vyZsyAg1l8qWqdDhtX280Uiraab3DCu/6hAOvCUYVIRO4A9JMAzLgdfML5ef0a2kkr6SoZSz")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_wrdjm")
+
 [node name="LVL 1" type="Node3D" unique_id=421194337]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
@@ -1917,7 +1963,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31.786118, 1.353095, 15.483026)
+transform = Transform3D(0.8788171, 0, 0.47715878, 0, 1, 0, -0.47715878, 0, 0.8788171, -0.5144615, 1.353095, 26.623472)
 top_level = true
 projection = 1
 size = 10.0
@@ -1942,6 +1988,8 @@ tween_resource = SubResource("Resource_a1bqk")
 camera_3d_resource = SubResource("Resource_bcbm8")
 follow_distance = 15.0
 spring_length = 15.0
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="OutsideCamera" type="Node3D" parent="CameraManager" unique_id=563448195 node_paths=PackedStringArray("follow_target")]
@@ -1953,6 +2001,8 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_clg6b")
 camera_3d_resource = SubResource("Resource_31jyx")
 follow_offset = Vector3(0, 10.92, 15)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="InsideCamera" type="Node3D" parent="CameraManager" unique_id=1649322412]
@@ -3200,6 +3250,10 @@ size = Vector3(1, 1.8621826, 3.2419434)
 material = SubResource("StandardMaterial3D_jyaov")
 
 [node name="pause_menu" parent="." unique_id=291129629 instance=ExtResource("42_jw28h")]
+
+[node name="Icosphere" type="MeshInstance3D" parent="." unique_id=768754025]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, -41.75555, -50)
+mesh = SubResource("ArrayMesh_6mlon")
 
 [connection signal="body_entered" from="LvlManager/coleccionable dobón puerta" to="LvlManager" method="_on_coleccionable_dobón_puerta_body_entered"]
 [connection signal="body_entered" from="Caja movible/InteractionArea" to="Caja movible/InteractionArea" method="_on_body_entered"]
