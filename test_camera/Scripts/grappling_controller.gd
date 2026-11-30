@@ -26,11 +26,14 @@ extends Node3D
 @export var rope_unit_length = 1.0
 @export var rope_tip_margin = 0.08
 @export var consecutive_grapple:int = 2
-# Ocultar el hilo desde que la caña empieza a estirarlo (clip a 1,96 s).
-@export var rope_hide_stretch_from: float = 1.96
-# Cerca del ancla el hilo queda como un muñón: se oculta con histéresis.
-@export_range(0.05, 0.5, 0.01) var rope_hide_short_below: float = 0.12
-@export_range(0.1, 1.0, 0.01) var rope_hide_short_above: float = 0.35
+# La cuerda solo se ve mientras GanchoRod mantiene la caña alzada hacia el ancla.
+@export_range(0.0, 3.75, 0.01) var rope_show_from: float = 0.18
+# Desde aquí la punta empieza a moverse hacia delante y abajo: se oculta
+# solo si la lámpara está cerca (distancia vertical desde abajo).
+@export_range(0.0, 3.75, 0.01) var rope_hide_from: float = 1.45
+@export var rope_tail_hide_max_y_distance: float = 37.0
+# Distancia máxima desde el impacto hasta la lámpara a la que anclamos abajo.
+@export_range(0.0, 5.0, 0.1) var anchor_snap_distance: float = 2.5
 
 @export_group("Péndulo")
 #@export var swing_damping: float = 0.05
@@ -68,12 +71,7 @@ var swing_performed: bool = false
 # El primer frame del balanceo se reancla desde la posición actual: la caña
 # tarda en subir y el jugador puede haberse movido mientras tanto.
 var swing_initialized: bool = false
-# El hilo ya se ocultó por el estirón final. Se mantiene aunque el clip pare.
-var rope_hidden_for_stretch: bool = false
-# El hilo está oculto por quedar demasiado corto cerca del ancla.
-var rope_hidden_for_proximity: bool = false
-# La caja del collider está dentro de la lámpara visible: guardamos la caja
-# de la malla para dibujar el hilo hasta su superficie (solo visual).
+# La caja de la lámpara visible: el ancla se coloca en su cara inferior.
 var anchor_box: AABB = AABB()
 var anchor_box_valid: bool = false
 
@@ -249,13 +247,20 @@ func launch():
 	if not found_target:
 		return
 	
-	# Enganchamos SIEMPRE al más cercano
-	target = best_target
-	# El collider invisible está dentro de la malla: recordamos la lámpara
-	# visible para que el hilo parezca enganchar en su cara exterior.
+	# Enganchamos SIEMPRE al más cercano, pero el ancla va en la cara inferior
+	# de la lámpara: si el rayo toca el lateral, el gancho no debe colgarse ahí.
 	anchor_box_valid = false
-	anchor_box = _find_anchor_box(target)
-	rope_length = maxf(best_distance, min_rope_length)
+	anchor_box = _find_anchor_box(best_target)
+	if anchor_box_valid:
+		var bottom := anchor_box.get_center()
+		bottom.y = anchor_box.position.y
+		# La Z del ancla es la de la lámpara, no la del jugador: así el hilo
+		# termina sobre la malla visible y no flota delante de ella.
+		bottom.z = anchor_box.get_center().z
+		target = bottom
+	else:
+		target = best_target
+	rope_length = maxf(player.global_position.distance_to(target), min_rope_length)
 	
 	var offset = player.global_position - target
 	current_angle = atan2(offset.x, -offset.y)
@@ -266,8 +271,6 @@ func launch():
 	rod_ready = false
 	swing_performed = false
 	swing_initialized = false
-	rope_hidden_for_stretch = false
-	rope_hidden_for_proximity = false
 	if rope_mesh != null:
 		rope_mesh.visible = true
 	launched = true
@@ -286,8 +289,6 @@ func retract()->void:
 	launched = false
 	rod_ready = false
 	anchor_box_valid = false
-	rope_hidden_for_stretch = false
-	rope_hidden_for_proximity = false
 	if rope_mesh != null:
 		rope_mesh.visible = true
 	rope.visible = false
@@ -361,22 +362,26 @@ func update_rope():
 		rope.visible = false
 		return
 	
-	# El hilo sale con la caña y se mantiene hasta que se suelta el gancho.
-	if not launched or not _rod_in_position():
+	# La caña no siempre está apuntando al ancla. Solo se ve hilo mientras
+	# GanchoRod la tiene alzada: antes está por colocar y después la lanza
+	# hacia delante, así que en esos frames no debe verse la cuerda.
+	if not launched:
+		rope.visible = false
+		return
+	var anim_player := player.get("animation_player") as AnimationPlayer
+	if anim_player == null or not anim_player.is_playing() or anim_player.current_animation != &"player_anims/GanchoRod":
+		rope.visible = false
+		return
+	var clip_pos := anim_player.current_animation_position
+	# Cerca de la lámpara el vaivén final se ve mal y cortamos el hilo;
+	# más lejos, el mismo movimiento se ve natural y lo mantenemos.
+	var y_distance := absf(target.y - player.global_position.y)
+	var hide_tail := y_distance <= rope_tail_hide_max_y_distance + 0.1
+	if clip_pos < rope_show_from or (hide_tail and clip_pos >= rope_hide_from):
 		rope.visible = false
 		return
 	
 	rope.visible = true
-	
-	# Desde que la caña empieza a adelantarse (t≈1,96 s) el hilo se estira y
-	# se menea. Apagamos solo la malla; el nodo rope sigue intacto y el flag
-	# aguanta aunque el AnimationPlayer deje de sonar al terminar el clip.
-	var anim_player := player.get("animation_player") as AnimationPlayer
-	if anim_player != null and anim_player.current_animation == &"player_anims/GanchoRod":
-		if anim_player.current_animation_position >= rope_hide_stretch_from:
-			rope_hidden_for_stretch = true
-	if rope_mesh != null:
-		rope_mesh.visible = not rope_hidden_for_stretch
 	
 	# El cable sale de la punta de la caña, no del centro del jugador.
 	var tip: Node3D = player.get("rod_tip") as Node3D
@@ -385,38 +390,14 @@ func update_rope():
 	# debe quedarse en el plano del jugador y del ancla. Solo aplanamos Z;
 	# la posición XY de la punta y toda la física del balanceo siguen igual.
 	origin.z = target.z
-	# Si la punta ya está dentro de la lámpara, el recorte no puede funcionar:
-	# ocultamos el hilo para que no se vea atravesando la malla.
-	if anchor_box_valid and anchor_box.grow(0.02).has_point(origin):
-		rope_hidden_for_proximity = true
-		if rope_mesh != null:
-			rope_mesh.visible = false
-		return
 	var to_target: Vector3 = target - origin
 	var dist: float = to_target.length()
 	if dist < 0.001:
 		return
 	var dir: Vector3 = to_target / dist
-	# La punta se queda un pelín antes del impacto para no atravesar la superficie.
+	# La punta se queda un pelín antes del ancla. Sin recortes ni ocultados:
+	# el hilo va de la caña al ancla como en los commits 3 y 10.
 	var visual_length: float = maxf(dist - rope_tip_margin, 0.001)
-	# El ancla real está dentro de la malla: recortamos el hilo en la cara
-	# visible. Solo cambia la malla; la física sigue usando target sin tocarla.
-	if anchor_box_valid:
-		var t: float = _box_entry(origin, dir, anchor_box)
-		if t > 0.0 and t < dist:
-			visual_length = maxf(t - 0.02, 0.001)
-	
-	# Muy cerca del ancla el hilo se ve como un muñón. Histéresis para que
-	# no parpadee al cruzar el umbral. Solo ocultamos la malla: la física
-	# del balanceo y el origen en la punta de la caña siguen igual.
-	if visual_length < rope_hide_short_below:
-		rope_hidden_for_proximity = true
-	elif visual_length > rope_hide_short_above:
-		rope_hidden_for_proximity = false
-	if rope_hidden_for_proximity:
-		if rope_mesh != null:
-			rope_mesh.visible = false
-		return
 	
 	# Eje Y de la malla alineado con el hilo. X/Z solo giran: el radio no se estira.
 	var up := Vector3.UP
@@ -432,6 +413,8 @@ func update_rope():
 
 	
 func _find_anchor_box(point: Vector3) -> AABB:
+	var best_box := AABB()
+	var best_dist := INF
 	var stack: Array[Node] = [get_tree().current_scene]
 	while not stack.is_empty():
 		var node: Node = stack.pop_back()
@@ -440,37 +423,23 @@ func _find_anchor_box(point: Vector3) -> AABB:
 			if box.grow(0.05).has_point(point):
 				anchor_box_valid = true
 				return box
+			var closest := Vector3(
+				clampf(point.x, box.position.x, box.end.x),
+				clampf(point.y, box.position.y, box.end.y),
+				clampf(point.z, box.position.z, box.end.z)
+			)
+			var d: float = point.distance_to(closest)
+			if d < best_dist:
+				best_dist = d
+				best_box = box
 		for child in node.get_children():
 			stack.append(child)
+	if best_dist <= anchor_snap_distance:
+		anchor_box_valid = true
+		return best_box
+	anchor_box_valid = false
 	return AABB()
 
-
-# Distancia desde "from" hasta la cara de entrada de la caja, siguiendo "dir".
-func _box_entry(from: Vector3, dir: Vector3, box: AABB) -> float:
-	var tmin: float = -INF
-	var tmax: float = INF
-	for axis in range(3):
-		var o: float = from[axis]
-		var d: float = dir[axis]
-		var lo: float = box.position[axis]
-		var hi: float = box.end[axis]
-		if absf(d) < 0.000001:
-			if o < lo or o > hi:
-				return -1.0
-			continue
-		var t1: float = (lo - o) / d
-		var t2: float = (hi - o) / d
-		if t1 > t2:
-			var tmp: float = t1
-			t1 = t2
-			t2 = tmp
-		tmin = maxf(tmin, t1)
-		tmax = minf(tmax, t2)
-		if tmin > tmax:
-			return -1.0
-	if tmax < 0.0:
-		return -1.0
-	return maxf(tmin, 0.0)
 	
 func _update_ray_direction()->void:
 	if ray == null:
