@@ -101,6 +101,8 @@ func _setup_sfx() -> void:
 	sfx_hook.stream = load("res://Assets/SFX/RodHook.mp3")
 	sfx_hook.max_distance = 40.0
 	sfx_hook.bus = &"SFX"
+	# Gancho más flojo que el resto (0 dB es el volumen original).
+	sfx_hook.volume_db = -4.0
 	add_child(sfx_hook)
 
 
