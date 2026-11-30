@@ -1094,7 +1094,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_sr14n"]
 resource_name = "fall"
-length = 0.56666666
+length = 0.33333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1102,7 +1102,7 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.56666666),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(-0.9605224, 6.1909995, -90.83161), Vector3(-0.9605224, 3.2787108, -90.83161)]
@@ -1177,7 +1177,14 @@ size = Vector3(1.0153809, 20.047005, 0.73129296)
 material = SubResource("StandardMaterial3D_7gybj")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Paredes, suelo etc/suelo" unique_id=1876187970]
-transform = Transform3D(0.25, 0, -4.440892e-16, 0, 4, 0, 1.9984014e-15, 0, 0.016, -0.001967783, 0.10987091, 0.24417695)
+transform = Transform3D(0.25, 0, -1.3322676e-15, 0, 4, 0, 2.4424907e-15, 0, 0.016, -0.001967783, 0.10987091, 0.2463176)
+operation = 2
+radius = 4.269513
+radial_segments = 10
+material = SubResource("StandardMaterial3D_i672b")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="Paredes, suelo etc/suelo" unique_id=1380056414]
+transform = Transform3D(0.25, 0, -1.3322676e-15, 0, 4, 0, 2.4424907e-15, 0, 0.016, -0.0019677961, 0.10987091, 0.18526211)
 operation = 2
 radius = 4.269513
 radial_segments = 10
@@ -1594,7 +1601,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05200022, 2.2003832, 5.0416
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1232808268]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 0.9999915, 0, 0, 0, 0.9999915, -5.041608, 5.200383, 8.051991)
+transform = Transform3D(1, 0, 0, 0, 0.9999915, 0, 0, 0, 0.9999915, -5.041608, 3.2003832, 8.051991)
 top_level = true
 projection = 1
 size = 10.0
@@ -1610,7 +1617,7 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 script = ExtResource("3_bmf8x")
 
 [node name="2DCamera" type="Node3D" parent="CameraManager" unique_id=1369896271 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(1, 0, 0, 0, 0.9999915, 0, 0, 0, 0.9999915, -5.041608, 5.200383, 8.051991)
+transform = Transform3D(1, 0, 0, 0, 0.9999915, 0, 0, 0, 0.9999915, -5.041608, 3.2003832, 8.051991)
 top_level = true
 script = ExtResource("4_7rxco")
 priority = 1
@@ -1618,7 +1625,7 @@ follow_mode = 5
 follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_tmnqu")
 camera_3d_resource = SubResource("Resource_vbeg1")
-follow_offset = Vector3(0, 3, 7)
+follow_offset = Vector3(0, 1, 7)
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
@@ -1654,7 +1661,7 @@ shadow_enabled = true
 [node name="Monedas(llaves)" type="Node" parent="." unique_id=511959831]
 
 [node name="key_example" parent="Monedas(llaves)" unique_id=758486595 groups=["only_in_3d_mode"] instance=ExtResource("8_beans")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.159931, 0.7303064, -2.4500566)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.164204, 0.7303064, -2.4500566)
 
 [node name="fall_hazard" parent="." unique_id=1040016836 instance=ExtResource("19_7gybj")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2361467, -8.655119, -71.80441)

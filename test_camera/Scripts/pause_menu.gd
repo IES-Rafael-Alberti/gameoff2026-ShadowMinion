@@ -52,7 +52,7 @@ func _on_return_to_last_checkpoint_pressed() -> void:
 
 func _on_return_to_title_screen_pressed() -> void:
 	set_paused(false) 
-	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+	FadeManager.change_scene("res://Scenes/main_menu.tscn")
 	
 
 

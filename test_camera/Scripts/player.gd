@@ -20,7 +20,7 @@ var tween: Tween
 # Solo una parte del impulso del balanceo se conserva al soltar.
 @export var grapple_release_scale: float = 0.9
 @export var grapple_release_drag: float = 6.0
-@export_range(0.0, 1.0, 0.05) var ghost_alpha: float = 0.35
+@export_range(0.0, 1.0, 0.05) var ghost_alpha: float = 0.6
 #@export_group("Balanceo")
 ## Aceleración horizontal que aplicas con izquierda/derecha mientras estás enganchado
 @export var grapple_air_accel : float = 10.0
@@ -417,6 +417,11 @@ func changeMovementController(force: bool = false) -> void:
 		return
 
 	if not force and not Input.is_action_just_pressed("ChangePerpective"):
+		return
+
+	# El cambio 2D -> 3D solo se permite con los pies en el suelo.
+	# Volver de 3D a 2D sí se puede hacer en el aire.
+	if not movement3DActivated and not is_on_floor():
 		return
 		
 	if camera_manager and camera_manager.has_method("updateCamera"):
