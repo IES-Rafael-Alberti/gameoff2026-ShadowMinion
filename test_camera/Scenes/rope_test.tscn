@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cnrwqspdhs48d"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_jyaov"]
-top_radius = 0.05
-bottom_radius = 0.05
+top_radius = 0.015
+bottom_radius = 0.015
 height = 1.1219482
 
 [node name="rope_test" type="Node3D" unique_id=2016223483]
