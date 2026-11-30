@@ -28,6 +28,8 @@
 [ext_resource type="Texture2D" uid="uid://cci4o2e6lnksd" path="res://Assets/Texturas/Suelos y paredes/wallpaper_vintage_tileable.png" id="24_riiq2"]
 [ext_resource type="Texture2D" uid="uid://75wjftvrr02r" path="res://Assets/Texturas/Suelos y paredes/wood_lower_with_rail.png" id="25_svrr3"]
 [ext_resource type="Texture2D" uid="uid://8gen0adpdb5t" path="res://Assets/Texturas/Lever/levera.webp" id="28_nytxr"]
+[ext_resource type="Shader" uid="uid://6smmcotjrhlt" path="res://Shaders/shaderBueno.gdshader" id="29_nytxr"]
+[ext_resource type="Texture2D" uid="uid://cudvixnermg7m" path="res://Assets/apollo-32x.png" id="30_riiq2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8epcf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -870,6 +872,17 @@ shadow_mesh = SubResource("ArrayMesh_nsgpm")
 [sub_resource type="BoxShape3D" id="BoxShape3D_q0aj8"]
 size = Vector3(74.82773, 9.055786, 16.81726)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rojih"]
+shader = ExtResource("29_nytxr")
+shader_parameter/shader_enabled = true
+shader_parameter/palette = ExtResource("30_riiq2")
+shader_parameter/dithering = true
+shader_parameter/dithering_size = 16
+shader_parameter/resolution_scale = 2
+shader_parameter/quantization_level = 5
+shader_parameter/palette_size = 16
+shader_parameter/use_palette = true
+
 [node name="lvl 3" type="Node3D" unique_id=679953761]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
@@ -1436,7 +1449,7 @@ shape = SubResource("ConcavePolygonShape3D_36mxk")
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_1c1li")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.45794, 1.668396, -61.9115)
 
-[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=1508026650]
+[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=321588732]
 bones/0/position = Vector3(0.07998321, -1.0989374, -3.0517577e-07)
 bones/0/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
 bones/1/position = Vector3(-0.017856307, 0.7159206, 1.29880856e-17)
@@ -1621,6 +1634,17 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.8
 [node name="CollisionShape3D" parent="fall_hazard" index="0" unique_id=2004253590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.795303, 4.027893, 7.9086304)
 shape = SubResource("BoxShape3D_q0aj8")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1506687801]
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1732029814]
+material = SubResource("ShaderMaterial_rojih")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]
