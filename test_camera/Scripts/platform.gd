@@ -18,10 +18,8 @@ func _physics_process(delta: float) -> void:
 
 # Activate the collisiion when a character enter the area
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	print("enter")
 	get_child(0).set_deferred("disabled", false)
 
 # Disable the collision when the character exit the area
 func _on_area_3d_body_exited(body: Node3D) -> void:
-	print("exit")
 	get_child(0).set_deferred("disabled", true)

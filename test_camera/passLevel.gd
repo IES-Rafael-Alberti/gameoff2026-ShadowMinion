@@ -14,4 +14,4 @@ func _onInteract():
 		print("load nextLevel")
 		get_tree().change_scene_to_file("res://lvl_2.tscn")
 	else:
-		print("You need to pick the coin first")
+		await Dialogic.start("lvl1Door")
