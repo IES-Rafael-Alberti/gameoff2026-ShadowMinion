@@ -11,7 +11,7 @@ func _ready() -> void:
 func _onInteract():
 	if lvlManager.threeDoors:
 		await Dialogic.start("lvl5Completed")
-		print("ahora a trabaja")
+		FadeManager.change_scene("res://credits.tscn")
 	else:
 		await Dialogic.start("lvl5Incompleted")
 		print("a estudia")
