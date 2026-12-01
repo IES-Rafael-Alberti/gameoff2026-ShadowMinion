@@ -661,6 +661,113 @@ albedo_texture = ExtResource("6_h7iwb")
 uv1_scale = Vector3(0.4, 0.4, 0.4)
 uv1_triplanar = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3qr5l"]
+resource_name = "MAderaParedInterior"
+cull_mode = 2
+albedo_texture = ExtResource("25_svrr3")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fvms8"]
+_surfaces = [{
+"aabb": AABB(-95.84954, -1.2, -1, 96.84954, 2, 2),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgAEAAAAAwAFAAEAAgABAAUAAAAGAAMAAAAEAAYAAwAGAAUAAgAHAAQABwAGAAQAAgAFAAcABwAFAAYA"),
+"name": "MAderaParedInterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAAAAAAD//wAA//8AAP//AAAAAAAAAAAAAP//AAAAAP//AAAAAP///////wAAAAD/////AAD/////AAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_q0ktd"]
+resource_name = "AssetsFinal_Cube_057"
+_surfaces = [{
+"aabb": AABB(-95.84954, -1.2, -1, 96.84954, 2, 2),
+"attribute_data": PackedByteArray("+X0Hgdj////Y/weB+X3//9j/B4H5ff//+X0Hgdj////gfUr+//87gv//Sv7gfTuC2P////l9B4HY/weB+X3//6H/av8bfj+BG35q/6H/P4FDfhH/q//Jgav/Ef9DfsmB"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_3qr5l"),
+"name": "MAderaParedInterior",
+"primitive": 3,
+"uv_scale": Vector4(3.8369818, 3.7893078, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAAAA/z///wAA////P///AAAAAP8/AAAAAP///z//////AAD/vwAA//////+/AAD//wAA/7//////////vwAAAAD//wCA////////AID//wAA//8AgAAA/////wCA//8AAAAA/7//////////v/////8AAP+///8AAP///7///wAAAAAAAAAA//8AAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAP+/AAD//////78AAAAA////vwAA//8AAP+/AAD/fwAA/38AAP9/AAD/f////3////9/////f////3//f////3////9/////f////38AAP9/AAD/fwAA/38AAP///3////9/////f////3//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_fvms8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdrpn"]
+resource_name = "papelParedInterior"
+cull_mode = 2
+albedo_texture = ExtResource("24_riiq2")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ns6a"]
+resource_name = "MAderaParedInterior"
+cull_mode = 2
+albedo_texture = ExtResource("25_svrr3")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ojldm"]
+_surfaces = [{
+"aabb": AABB(-1, -0.70000005, -1, 2, 3.4982562, 5.4345603),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwABAAQAAwAFAAIAAwAEAAYAAAAGAAQABwACAAUAAAAHAAYABwAAAAIA"),
+"name": "papelParedInterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD/////AAD/////AAAAAP///////wAA//8AAAAAAAAAAP//AAAAAP//AAD//wAAAAAAAAAAAAAAAAAA//8AAA==")
+}, {
+"aabb": AABB(-1, -1.2, -1, 2, 0.50000006, 5.4345603),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAAAEAAEABAADAAEAAgADAAUABAAGAAMABgAEAAAAAgAFAAcABgAAAAcAAgAHAAAA"),
+"name": "MAderaParedInterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAAAAAAD//wAA//8AAP//AAAAAAAA////////AAAAAAAA//8AAP////8AAAAAAAD+////AAAAAP7/AAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_4hmvp"]
+resource_name = "AssetsFinal_Cube_026"
+_surfaces = [{
+"aabb": AABB(-1, -0.70000005, -1, 2, 3.4982562, 5.4345603),
+"attribute_data": PackedByteArray("///nS4lyT8uJctV/rcZPy4lyEMytxtV/rcYQzIly1X////7/NznnS///50s3Of7/iXIQzK3G1X+txhDMiXLVf///50s3Of//NznnS/////8="),
+"format": 34896613399,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
+"material": SubResource("StandardMaterial3D_wdrpn"),
+"name": "papelParedInterior",
+"primitive": 3,
+"uv_scale": Vector4(4.237336, 3.3750691, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AAD/////Quj/////AAD//////////zTtAAD//wAA3voAAAAA//8AgP///////wCA//8AAP//AIAAAP////8AgP//AAAAAP+//////////7//////AAD/v///AAD///+///8AAAAA//8AAP//AAD//wAAAAAAAP///////wAA//8AAP//////vwAAAAAAAP+/AAD//wAA/78AAAAA////v6HLRRf/f/+/VcmsErvCdwX/f////3////9/////f////38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f////3////9/////f///")
+}, {
+"aabb": AABB(-1, -1.2, -1, 2, 0.50000006, 5.4345603),
+"attribute_data": PackedByteArray("eFb/////Fn7/////eFYWfv//Fn54Vin4eFYWfv//Kfh4Vin4//8Wfv//Kfh4VhZ+//8p+HhWFn7//xZ+eFYp+P//Fn54Vin4eFYWfv//Kfg="),
+"format": 34896613399,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
+"material": SubResource("StandardMaterial3D_3ns6a"),
+"name": "MAderaParedInterior",
+"primitive": 3,
+"uv_scale": Vector4(2.5987809, 2.0845318, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///78AAP7/////vwAAAAAAAP+/AAD+/wAA/78AAAAA////v///AAAAAP//AAD+/wAA//8AAAAAAAD///////8AAP////8AAAAA/7//////////v/////8AAP+///8AAP///78AAAAA//////////////////8AAP////8AAP7//////wAA/38AAP9/AAD/fwAA/3//f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f/9//3//f/9//3//f/9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ojldm")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wb6m3"]
 albedo_texture = ExtResource("6_h7iwb")
 uv1_scale = Vector3(0.4, 0.4, 0.4)
@@ -1431,113 +1538,6 @@ uv1_scale = Vector3(0.14, 0.14, 0.14)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3qr5l"]
-resource_name = "MAderaParedInterior"
-cull_mode = 2
-albedo_texture = ExtResource("25_svrr3")
-roughness = 0.5
-metadata/_gltf_primary_texture_coord = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_fvms8"]
-_surfaces = [{
-"aabb": AABB(-95.84954, -1.2, -1, 96.84954, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEAAgAEAAAAAwAFAAEAAgABAAUAAAAGAAMAAAAEAAYAAwAGAAUAAgAHAAQABwAGAAQAAgAFAAcABwAFAAYA"),
-"name": "MAderaParedInterior",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAAAAAAD//wAA//8AAP//AAAAAAAAAAAAAP//AAAAAP//AAAAAP///////wAAAAD/////AAD/////AAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_q0ktd"]
-resource_name = "AssetsFinal_Cube_057"
-_surfaces = [{
-"aabb": AABB(-95.84954, -1.2, -1, 96.84954, 2, 2),
-"attribute_data": PackedByteArray("+X0Hgdj////Y/weB+X3//9j/B4H5ff//+X0Hgdj////gfUr+//87gv//Sv7gfTuC2P////l9B4HY/weB+X3//6H/av8bfj+BG35q/6H/P4FDfhH/q//Jgav/Ef9DfsmB"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_3qr5l"),
-"name": "MAderaParedInterior",
-"primitive": 3,
-"uv_scale": Vector4(3.8369818, 3.7893078, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAAAA/z///wAA////P///AAAAAP8/AAAAAP///z//////AAD/vwAA//////+/AAD//wAA/7//////////vwAAAAD//wCA////////AID//wAA//8AgAAA/////wCA//8AAAAA/7//////////v/////8AAP+///8AAP///7///wAAAAAAAAAA//8AAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAP+/AAD//////78AAAAA////vwAA//8AAP+/AAD/fwAA/38AAP9/AAD/f////3////9/////f////3//f////3////9/////f////38AAP9/AAD/fwAA/38AAP///3////9/////f////3//f////3////9/////f///")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_fvms8")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdrpn"]
-resource_name = "papelParedInterior"
-cull_mode = 2
-albedo_texture = ExtResource("24_riiq2")
-roughness = 0.5
-metadata/_gltf_primary_texture_coord = 0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ns6a"]
-resource_name = "MAderaParedInterior"
-cull_mode = 2
-albedo_texture = ExtResource("25_svrr3")
-roughness = 0.5
-metadata/_gltf_primary_texture_coord = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ojldm"]
-_surfaces = [{
-"aabb": AABB(-1, -0.70000005, -1, 2, 3.4982562, 5.4345603),
-"format": 34896613377,
-"index_count": 30,
-"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwABAAQAAwAFAAIAAwAEAAYAAAAGAAQABwACAAUAAAAHAAYABwAAAAIA"),
-"name": "papelParedInterior",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAD/////AAD/////AAAAAP///////wAA//8AAAAAAAAAAP//AAAAAP//AAD//wAAAAAAAAAAAAAAAAAA//8AAA==")
-}, {
-"aabb": AABB(-1, -1.2, -1, 2, 0.50000006, 5.4345603),
-"format": 34896613377,
-"index_count": 30,
-"index_data": PackedByteArray("AAABAAIAAgABAAMAAAAEAAEABAADAAEAAgADAAUABAAGAAMABgAEAAAAAgAFAAcABgAAAAcAAgAHAAAA"),
-"name": "MAderaParedInterior",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAAAAAAD//wAA//8AAP//AAAAAAAA////////AAAAAAAA//8AAP////8AAAAAAAD+////AAAAAP7/AAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_4hmvp"]
-resource_name = "AssetsFinal_Cube_026"
-_surfaces = [{
-"aabb": AABB(-1, -0.70000005, -1, 2, 3.4982562, 5.4345603),
-"attribute_data": PackedByteArray("///nS4lyT8uJctV/rcZPy4lyEMytxtV/rcYQzIly1X////7/NznnS///50s3Of7/iXIQzK3G1X+txhDMiXLVf///50s3Of//NznnS/////8="),
-"format": 34896613399,
-"index_count": 30,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
-"material": SubResource("StandardMaterial3D_wdrpn"),
-"name": "papelParedInterior",
-"primitive": 3,
-"uv_scale": Vector4(4.237336, 3.3750691, 0, 0),
-"vertex_count": 20,
-"vertex_data": PackedByteArray("AAD/////Quj/////AAD//////////zTtAAD//wAA3voAAAAA//8AgP///////wCA//8AAP//AIAAAP////8AgP//AAAAAP+//////////7//////AAD/v///AAD///+///8AAAAA//8AAP//AAD//wAAAAAAAP///////wAA//8AAP//////vwAAAAAAAP+/AAD//wAA/78AAAAA////v6HLRRf/f/+/VcmsErvCdwX/f////3////9/////f////38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f////3////9/////f///")
-}, {
-"aabb": AABB(-1, -1.2, -1, 2, 0.50000006, 5.4345603),
-"attribute_data": PackedByteArray("eFb/////Fn7/////eFYWfv//Fn54Vin4eFYWfv//Kfh4Vin4//8Wfv//Kfh4VhZ+//8p+HhWFn7//xZ+eFYp+P//Fn54Vin4eFYWfv//Kfg="),
-"format": 34896613399,
-"index_count": 30,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEA"),
-"material": SubResource("StandardMaterial3D_3ns6a"),
-"name": "MAderaParedInterior",
-"primitive": 3,
-"uv_scale": Vector4(2.5987809, 2.0845318, 0, 0),
-"vertex_count": 20,
-"vertex_data": PackedByteArray("AAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///78AAP7/////vwAAAAAAAP+/AAD+/wAA/78AAAAA////v///AAAAAP//AAD+/wAA//8AAAAAAAD///////8AAP////8AAAAA/7//////////v/////8AAP+///8AAP///78AAAAA//////////////////8AAP////8AAP7//////wAA/38AAP9/AAD/fwAA/3//f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f/9//3//f/9//3//f/9/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ojldm")
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71v7h"]
 resource_name = "AparadorB"
 cull_mode = 2
@@ -2088,32 +2088,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.114397764, -0.19381166, -2
 use_collision = true
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="elementos underground (fuera)" unique_id=994292588]
-transform = Transform3D(-1.2982284e-07, 0, 2.9699998, 0, 2.9699998, 0, -2.9700003, 0, -1.2982281e-07, 11.522179, 1.5609251, -32.643967)
-size = Vector3(1, 1, 3.5280762)
+transform = Transform3D(-1.2982284e-07, 0, 2.9699998, 0, 2.9699998, 0, -2.9700003, 0, -1.2982281e-07, 11.522179, -1.0900317, -32.643967)
+size = Vector3(1, 2.7851563, 3.5280762)
 material = SubResource("StandardMaterial3D_y2d7p")
-
-[node name="CSGBox3D9" type="CSGBox3D" parent="elementos underground (fuera)/CSGBox3D3" unique_id=469143269]
-transform = Transform3D(0.48700222, -9.714451e-16, -3.5527137e-15, 0, 0.48695266, -0.0067995824, 8.881784e-15, 0.0067995824, 0.48695266, -0.10156441, 0.36555728, 0.76153445)
-operation = 2
-size = Vector3(0.96899414, 1, 1)
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="elementos underground (fuera)/CSGBox3D3" unique_id=1319045316]
 transform = Transform3D(0.48700222, -9.714451e-16, -3.5527137e-15, 0, 0.48695266, -0.0067995824, 8.881784e-15, 0.0067995824, 0.48695266, -0.10156441, 0.36555728, 0.76153445)
 operation = 2
 size = Vector3(0.96899414, 1, 1)
 
+[node name="CSGBox3D9" type="CSGBox3D" parent="elementos underground (fuera)/CSGBox3D3" unique_id=469143269]
+transform = Transform3D(0.48700228, -9.992007e-16, -3.5527137e-15, 0, 0.48695266, -0.0067995824, 8.881784e-15, 0.0067995824, 0.48695266, -0.10156441, 1.2581354, 0.76153445)
+operation = 2
+size = Vector3(0.96899414, 1, 1)
+
 [node name="CSGBox3D10" type="CSGBox3D" parent="elementos underground (fuera)/CSGBox3D3" unique_id=447456509]
-transform = Transform3D(0.51172334, -0.016975606, 0, 0.01697535, 0.5117155, -0.0017872138, 5.9255475e-05, 0.0017862311, 0.5119969, -0.010311127, 0.36923227, -1.2764044)
+transform = Transform3D(0.5117234, -0.016975608, 0, 0.01697535, 0.5117155, -0.0017872138, 5.9255475e-05, 0.0017862311, 0.5119969, -0.010311127, 1.2618104, -1.2764044)
 operation = 2
 size = Vector3(0.9328613, 1, 0.9432373)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="elementos underground (fuera)" unique_id=1021183475]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 31.586622, 0, -32.395607)
 size = Vector3(1, 0.22570801, 1)
-
-[node name="PlataformaRocaL4" type="MeshInstance3D" parent="elementos underground (fuera)" unique_id=1852931940]
-transform = Transform3D(1.1949552, 0, -0.34837022, 0, 3.2, 0, 0.37694982, 0, 1.104356, 22.360235, -0.78718686, -32.530396)
-mesh = SubResource("ArrayMesh_8jpos")
 
 [node name="Trampilla" type="MeshInstance3D" parent="elementos underground (fuera)" unique_id=1628527060]
 transform = Transform3D(0.72, 0, 0, 0, 0.04, 0, 0, 0, 0.17, 13.783582, 2.992738, -31.83096)
@@ -2124,6 +2120,7 @@ transform = Transform3D(0.72, 0, 0, 0, 0.04, 0, 0, 0, 0.17, 7.729516, 2.992738, 
 mesh = SubResource("ArrayMesh_v2sd3")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="elementos underground (fuera)" unique_id=1919223267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4359312, 0)
 
 [node name="PlataformaRocaL2" type="MeshInstance3D" parent="elementos underground (fuera)/StaticBody3D" unique_id=519979311]
 transform = Transform3D(1.1949552, 0, -0.34837022, 0, 3.2, 0, 0.37694982, 0, 1.104356, 22.360233, -0.78718686, -32.530396)
@@ -2355,6 +2352,18 @@ radial_segments = 7
 rings = 5
 material = SubResource("StandardMaterial3D_7tcw6")
 
+[node name="Cube_012" type="MeshInstance3D" parent="paredes techo y suelo underground" unique_id=1261715725]
+transform = Transform3D(-0.1, 0, -1.3136635e-06, 3.5435144e-09, 9.7207365, -2.0416842, 1.4677903e-08, -2.3467634, -8.457041, -83.87016, 149.79738, -43.119698)
+mesh = SubResource("ArrayMesh_q0ktd")
+
+[node name="Cube_009" type="MeshInstance3D" parent="paredes techo y suelo underground" unique_id=1652518149]
+transform = Transform3D(3.3974057e-09, 0, -3.387, 0.010560436, 2.439905, 6.000941e-08, 0.043743316, -0.5890376, 2.485703e-07, -67.07588, 158.30884, -54.01306)
+mesh = SubResource("ArrayMesh_4hmvp")
+
+[node name="Cube_010" type="MeshInstance3D" parent="paredes techo y suelo underground" unique_id=1660247351]
+transform = Transform3D(0.045, 0, 0, 1.110223e-16, 2.439905, 0.7948488, 4.440892e-16, -0.5890376, 3.2924137, -63.727333, 159.09314, -50.764397)
+mesh = SubResource("ArrayMesh_4hmvp")
+
 [node name="Parkour underground" type="CSGCombiner3D" parent="." unique_id=771758396]
 use_collision = true
 
@@ -2447,6 +2456,7 @@ size = Vector3(4.6448975, 0.22570801, 9.548584)
 material = SubResource("StandardMaterial3D_osqvd")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ultima zona underground" unique_id=419631013]
+transform = Transform3D(1, 0, 0, 0, 1.115, 0, 0, 0, 1, 0, -0.36569786, 0)
 
 [node name="PlataformaRocaL1" type="MeshInstance3D" parent="Ultima zona underground/StaticBody3D" unique_id=2065016132]
 transform = Transform3D(1.430513, 0, -0.41696125, 0, 3.831, 0, 0.45125675, 0, 1.321794, 2.4999404, 0.14431691, -62.146168)
@@ -2928,18 +2938,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 6.2800007, 0, -1, 0, -4.371139e-
 size = Vector3(7.4296875, 1.3112793, 117.70628)
 material = SubResource("StandardMaterial3D_v5vfr")
 
-[node name="Cube_012" type="MeshInstance3D" parent="." unique_id=1261715725]
-transform = Transform3D(-0.1, 0, -1.3136635e-06, 0, 10, 0, 1.509958e-08, 0, -8.7, -84.30666, 158.8723, -57.53507)
-mesh = SubResource("ArrayMesh_q0ktd")
-
-[node name="Cube_009" type="MeshInstance3D" parent="." unique_id=1652518149]
-transform = Transform3D(3.3974057e-09, 0, -3.387, 0, 2.51, 0, 0.045, 0, 2.557114e-07, -67.51238, 169.70248, -66.126785)
-mesh = SubResource("ArrayMesh_4hmvp")
-
-[node name="Cube_010" type="MeshInstance3D" parent="." unique_id=1660247351]
-transform = Transform3D(0.045, 0, 0, 0, 2.51, 0, 0, 0, 3.387, -64.16383, 169.70248, -62.784786)
-mesh = SubResource("ArrayMesh_4hmvp")
-
 [node name="DecoracionMansion" type="Node" parent="." unique_id=1247148770]
 
 [node name="AparadorB" type="MeshInstance3D" parent="DecoracionMansion" unique_id=964741955]
@@ -3005,11 +3003,11 @@ shape = SubResource("BoxShape3D_l3vnj")
 [node name="DecoracionCueva" type="Node" parent="." unique_id=2127900063]
 
 [node name="VigaBOscura" type="MeshInstance3D" parent="DecoracionCueva" unique_id=267902609]
-transform = Transform3D(-2.1855694e-08, 0, 0.33, 0, 0.51, 0, -0.5, 0, -1.4424758e-08, -13.408957, 2.7354984, 63.589554)
+transform = Transform3D(-2.1855694e-08, 0, 0.53, 0, 0.51, 0, -0.5, 0, -2.3167035e-08, -11.411708, 2.7354984, 63.589554)
 mesh = SubResource("ArrayMesh_l6bs6")
 
 [node name="VigaBOscura4" type="MeshInstance3D" parent="DecoracionCueva" unique_id=664798088]
-transform = Transform3D(-2.1855694e-08, 0, 0.33, 0, 0.51, 0, -0.5, 0, -1.4424758e-08, -13.408957, 2.7354984, 60.766876)
+transform = Transform3D(-2.1855694e-08, 0, 0.53, 0, 0.51, 0, -0.5, 0, -2.3167035e-08, -11.411708, 2.7354984, 60.766876)
 mesh = SubResource("ArrayMesh_l6bs6")
 
 [node name="VigaBOscura3" type="MeshInstance3D" parent="DecoracionCueva" unique_id=977741709]
@@ -3017,12 +3015,42 @@ transform = Transform3D(-2.1855694e-08, 0.555, -4.808253e-09, 0, -2.425982e-08, 
 mesh = SubResource("ArrayMesh_l6bs6")
 
 [node name="VigaBOscura5" type="MeshInstance3D" parent="DecoracionCueva" unique_id=205054489]
-transform = Transform3D(0.18260646, 0.4928714, 0.030716421, 0.032955654, 0.15236989, -0.10552454, -0.4642939, 0.20466122, 0.004590598, -16.867405, -0.960378, 63.462296)
+transform = Transform3D(0.18260646, 0.4928714, 0.030716421, 0.032955654, 0.15236989, -0.10552454, -0.4642939, 0.20466122, 0.004590598, -16.867405, -4.4476657, 63.462296)
 mesh = SubResource("ArrayMesh_l6bs6")
 
-[node name="BarrelA" type="MeshInstance3D" parent="." unique_id=1414412438]
-transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 38.724873, -3.7979956, -63.737858)
+[node name="BarrelA" type="MeshInstance3D" parent="DecoracionCueva" unique_id=1414412438]
+transform = Transform3D(-0.38700703, -0.14558129, -0.1775713, -0.1584383, 0.4211855, 1.3851117e-08, 0.16620106, 0.06252024, -0.41348323, -38.724876, -3.9494963, 63.737854)
 mesh = SubResource("ArrayMesh_ampbj")
+
+[node name="BarrelA2" type="MeshInstance3D" parent="DecoracionCueva" unique_id=231912009]
+transform = Transform3D(0.3879357, 0.14593063, -0.17524295, -0.1584383, 0.4211855, 1.5379474e-08, 0.16402176, 0.061700407, 0.41447538, -55.763924, -3.9494963, 60.272736)
+mesh = SubResource("ArrayMesh_ampbj")
+
+[node name="BarrelA3" type="MeshInstance3D" parent="DecoracionCueva" unique_id=677131397]
+transform = Transform3D(0.4463273, 0.01828245, 0.054384217, -0.04337789, 0.3867077, 0.22599871, -0.037553325, -0.22939664, 0.385314, -49.64871, -4.2285132, 62.506615)
+mesh = SubResource("ArrayMesh_ampbj")
+
+[node name="BarrelA4" type="MeshInstance3D" parent="DecoracionCueva" unique_id=1547529505]
+transform = Transform3D(0.33635342, 0.0058205575, -0.29888535, -0.0050459704, 0.44996104, 0.003083976, 0.29889938, 0.0010463517, 0.33638957, -64.27106, -4.2285132, 62.506615)
+mesh = SubResource("ArrayMesh_ampbj")
+
+[node name="BarrelA6" type="MeshInstance3D" parent="DecoracionCueva" unique_id=898251122]
+transform = Transform3D(0.29260692, -0.22280699, -0.25930318, 0.16595265, 0.3909679, -0.14867356, 0.2988994, 0.0010463515, 0.3363896, -28.364536, -4.250055, 60.4971)
+mesh = SubResource("ArrayMesh_ampbj")
+
+[node name="BarrelA7" type="MeshInstance3D" parent="DecoracionCueva" unique_id=147853982]
+transform = Transform3D(0.29381844, 0.21830407, -0.26175183, -0.2632873, 0.36483344, 0.008733273, 0.2164496, 0.14744434, 0.36593667, -23.465208, -4.4049654, 64.334496)
+mesh = SubResource("ArrayMesh_ampbj")
+
+[node name="BarrelA5" type="MeshInstance3D" parent="DecoracionCueva" unique_id=1959127869]
+transform = Transform3D(0.33635342, 0.0058205575, -0.29888535, -0.0050459704, 0.44996104, 0.003083976, 0.29889938, 0.0010463517, 0.33638957, -63.509182, -3.9733627, 61.53858)
+mesh = SubResource("ArrayMesh_ampbj")
+
+[node name="Agua" type="Node" parent="." unique_id=433927914]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Agua" unique_id=1923673889]
+transform = Transform3D(5.33, 0, 0, 0, 5.33, 0, 0, 0, 5.33, -22.742754, -19.70925, 62.30966)
+size = Vector3(20.767242, 5.8774414, 5.5301514)
 
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]
