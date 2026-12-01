@@ -2821,7 +2821,7 @@ shape = SubResource("ConcavePolygonShape3D_36mxk")
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_1c1li")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.45794, 1.668396, -61.9115)
 
-[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=310630140]
+[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=1729494501]
 bones/0/position = Vector3(0.07998321, -1.0989374, -3.0517577e-07)
 bones/0/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
 bones/1/position = Vector3(-0.017856307, 0.7159206, 1.29880856e-17)
