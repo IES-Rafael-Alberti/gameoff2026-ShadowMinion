@@ -2707,7 +2707,7 @@ shape = SubResource("ConcavePolygonShape3D_36mxk")
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_1c1li")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.45794, 1.668396, -61.9115)
 
-[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=1729494501]
+[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=1508026650]
 bones/0/position = Vector3(0.07998321, -1.0989374, -3.0517577e-07)
 bones/0/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
 bones/1/position = Vector3(-0.017856307, 0.7159206, 1.29880856e-17)
@@ -2862,6 +2862,7 @@ mesh = SubResource("ArrayMesh_v2sd3")
 [node name="level_trigger" parent="." unique_id=1353307116 instance=ExtResource("14_2fq18")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -23.055267, 11.17691, -62.62814)
 target_level_path = "uid://bapu7f1t0iejb"
+target_spawn_position = Vector3(9.74, -25.55, -16.052)
 
 [node name="pause_menu" parent="." unique_id=291129629 instance=ExtResource("15_d6wmu")]
 
@@ -2906,7 +2907,7 @@ visible = false
 mesh = SubResource("ArrayMesh_x1idt")
 
 [node name="dialogue_trigger" parent="." unique_id=56123754 instance=ExtResource("32_svrr3")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.613964, 160.58328, -61.50858)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14.613529, 160.58328, -61.50858)
 dialogo = "uid://dj1r8wr0mbjr0"
 
 [node name="dialogue_trigger2" parent="." unique_id=133248273 instance=ExtResource("32_svrr3")]
@@ -3305,6 +3306,10 @@ transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e
 layers = 3
 size = Vector3(74.812515, 12.422447, 21.487104)
 material = SubResource("StandardMaterial3D_uc0d5")
+
+[node name="dialogue_trigger4" parent="." unique_id=2029096616 instance=ExtResource("32_svrr3")]
+transform = Transform3D(-1, 0, -8.742275e-08, 0, 1, 0, 8.742275e-08, 0, -1, 10.409069, 160.78635, -61.829876)
+dialogo = "uid://d2hi4brks8ac4"
 
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]
