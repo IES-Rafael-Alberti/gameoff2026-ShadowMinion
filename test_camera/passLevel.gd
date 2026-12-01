@@ -12,6 +12,6 @@ func _physics_process(delta: float) -> void:
 func _onInteract():
 	if lvlManager.coinPicked:
 		print("load nextLevel")
-		FadeManager.change_scene("res://lvl_2.tscn")
+		FadeManager.change_scene_with_loading("res://lvl_2.tscn")
 	else:
 		await Dialogic.start("lvl1Door")
