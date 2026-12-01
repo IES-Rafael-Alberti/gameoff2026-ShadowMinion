@@ -2026,6 +2026,7 @@ tween_resource = SubResource("Resource_t6wp4")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=815243642]
+layer = 0
 follow_viewport_enabled = true
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=530337925]
@@ -2035,7 +2036,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
+mouse_filter = 2
 [node name="Suelos" type="Node" parent="." unique_id=921242454]
 
 [node name="suelo" type="CSGBox3D" parent="Suelos" unique_id=1255041993]

@@ -263,6 +263,7 @@ tween_resource = SubResource("Resource_yfixo")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1435181043]
+layer = 0
 follow_viewport_enabled = true
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1040176680]
@@ -272,7 +273,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
+mouse_filter = 2
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_f6r2k")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.19130707, 0.464, -16.052)
 collision_layer = 3
