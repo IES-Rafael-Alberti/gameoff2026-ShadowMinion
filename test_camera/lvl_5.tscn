@@ -329,7 +329,7 @@ material = SubResource("StandardMaterial3D_sxaqm")
 size = Vector3(4.147, 0.423, 4.317)
 
 [sub_resource type="Animation" id="Animation_80jhk"]
-length = 0.001
+length = 9.666667
 tracks/0/type = "position_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -340,7 +340,7 @@ tracks/0/keys = PackedFloat32Array(0, 1, -59.31373, -0.28393555, -16.341896)
 
 [sub_resource type="Animation" id="Animation_f1x0v"]
 resource_name = "move"
-length = 3.0
+length = 4.0333333
 loop_mode = 2
 tracks/0/type = "position_3d"
 tracks/0/imported = false
@@ -348,7 +348,19 @@ tracks/0/enabled = true
 tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0.70000005, 1, -59.31373, -0.28393555, -16.341896, 2.2, 1, -59.314, 11, -16.342)
+tracks/0/keys = PackedFloat32Array()
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.033333335, 0, 2.98),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-68.70157, 0.8017142, -16.139172), Vector3(-68.70157, -12.616726, -16.139172), Vector3(-68.70157, 0.8017142, -16.139172)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ynq33"]
 _data = {
@@ -2222,13 +2234,14 @@ size = Vector3(31.589275, 0.52923584, 10.488)
 material = SubResource("StandardMaterial3D_ynq33")
 
 [node name="plataforma en movimiento" type="AnimatableBody3D" parent="." unique_id=111603332]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -59.31373, -0.28393555, -16.341896)
+transform = Transform3D(1.1463094, 0, 7.1054274e-15, 0, 1, 0, 0, 0, 1.1117051, -59.31373, -0.28393555, -16.341896)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="plataforma en movimiento" unique_id=835063163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -1.4210855e-14, 0, 1, 0, 13.685984, 0)
 shape = SubResource("BoxShape3D_l7s6d")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="plataforma en movimiento" unique_id=524126370]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, -1.4210855e-14, 0, 0.99999994, 0, 13.716635, 0)
 mesh = SubResource("BoxMesh_jyaov")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="plataforma en movimiento" unique_id=1443975531]
@@ -2381,6 +2394,11 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -72.24536, 
 use_collision = true
 size = Vector3(17.490723, 0.5541992, 33.22339)
 material = SubResource("StandardMaterial3D_10k7t")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D10" unique_id=387818913]
+transform = Transform3D(4.902992, 0, -2.842171e-13, 0, 1.8116684, 0, -3.9790393e-13, 0, 6.491763, 3.5499954, 0, -8.952108)
+operation = 2
+size = Vector3(1, 1, 0.7349243)
 
 [node name="threeDoors" type="Node3D" parent="." unique_id=1456131936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.649, 15.4830475, -7.141965)
