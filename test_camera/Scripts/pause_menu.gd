@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var settings_menu: CanvasLayer = $settings_menu
 
 var _dialogue_active := false
+var _screen_filter: CanvasItem = null
 
 
 # Called when the node enters the scene tree for the first time.
@@ -35,6 +36,28 @@ func _input(event: InputEvent) -> void:
 func set_paused(is_paused: bool) -> void:
 	get_tree().paused = is_paused
 	visible = is_paused
+	# El filtro de pantalla se oculta mientras el menú está abierto para que
+	# ni los menús ni el fondo 3D se vean afectados por el pixelado/dithering.
+	var f := _find_screen_filter()
+	if f != null:
+		f.visible = not is_paused
+
+
+func _find_screen_filter() -> CanvasItem:
+	if _screen_filter != null and is_instance_valid(_screen_filter):
+		return _screen_filter
+	var root := get_tree().current_scene
+	if root == null:
+		return null
+	for child in root.get_children():
+		if child is CanvasLayer:
+			for sub in child.get_children():
+				if sub is ColorRect and sub.material is ShaderMaterial:
+					var sh: Shader = (sub.material as ShaderMaterial).shader
+					if sh != null and ("shaderBueno" in sh.resource_path or "dither" in sh.resource_path):
+						_screen_filter = sub
+						return _screen_filter
+	return null
 
 
 func _on_resume_pressed() -> void:

@@ -21,6 +21,8 @@ var tween: Tween
 @export var grapple_release_scale: float = 0.9
 @export var grapple_release_drag: float = 6.0
 @export_range(0.0, 1.0, 0.05) var ghost_alpha: float = 0.6
+## Alto en el mundo del PNG que se muestra dentro de las InteractionArea.
+@export_range(0.1, 3.0, 0.1) var interact_prompt_height: float = 1.4
 #@export_group("Balanceo")
 ## Aceleración horizontal que aplicas con izquierda/derecha mientras estás enganchado
 @export var grapple_air_accel : float = 10.0
@@ -891,18 +893,17 @@ func accion_dash():
 func _setup_interact_prompt() -> void:
 	if interact_prompt != null:
 		return
-	var tex := load("res://Assets/R.png") as Texture2D
+	var tex := load("res://Diseño2D/Botones de Interacción/E PNG INTERACCION.png") as Texture2D
 	if tex == null:
 		return
 	interact_prompt = Sprite3D.new()
 	interact_prompt.name = "InteractPrompt"
 	interact_prompt.texture = tex
-	# Siempre mira a la cámara y se dibuja por encima del personaje/escenario.
+	# Siempre mira a la cámara y se dibuja por encima del escenario.
 	interact_prompt.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	interact_prompt.no_depth_test = true
-	# 1 unidad de alto en el mundo, manteniendo la proporción del PNG.
-	interact_prompt.pixel_size = 1.0 / maxf(float(tex.get_height()), 1.0)
-	interact_prompt.position = Vector3(0.0, 1.6, 0.0)
+	# Alto en el mundo configurable, manteniendo la proporción del PNG.
+	interact_prompt.pixel_size = interact_prompt_height / maxf(float(tex.get_height()), 1.0)
 	interact_prompt.visible = false
 	add_child(interact_prompt)
 
@@ -911,8 +912,22 @@ func _process(_delta: float) -> void:
 	if interact_prompt == null:
 		return
 	# InteractorManager solo mantiene las áreas que contienen de verdad al jugador.
-	var inside_area := InteractorManager.activeAreas.size() > 0
-	interact_prompt.visible = inside_area and not is_dead and not is_in_dialogue and InteractorManager.canInteract
+	var areas: Array = InteractorManager.activeAreas
+	var show_prompt := areas.size() > 0 and not is_dead and not is_in_dialogue and InteractorManager.canInteract
+	interact_prompt.visible = show_prompt
+	if show_prompt:
+		# El PNG se coloca dentro de la InteractionArea más cercana,
+		# no encima del jugador.
+		interact_prompt.global_position = _interaction_area_center(areas[0])
+
+
+func _interaction_area_center(area: Node3D) -> Vector3:
+	# Usar el centro de la CollisionShape3D, no el origen del Area3D
+	# (en lvl_3_2 los nodos están muy desplazados respecto a su shape).
+	for child in area.get_children():
+		if child is CollisionShape3D and child.shape != null:
+			return (child as Node3D).global_position
+	return area.global_position
 
 
 func _setup_sfx() -> void:
@@ -923,8 +938,9 @@ func _setup_sfx() -> void:
 	# El cambio de cámara aleja mucho el listener 3D: que suene siempre a
 	# volumen completo, sin atenuarse por distancia.
 	sfx_shift_start.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
-	# Salto más flojo que el resto (0 dB es el volumen original).
+	# Salto y StartShift más flojos (0 dB es el volumen original).
 	sfx_jump.volume_db = -3.0
+	sfx_shift_start.volume_db = -3.0
 
 
 func _setup_mode3d_music_timer() -> void:
