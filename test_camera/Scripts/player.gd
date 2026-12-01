@@ -497,8 +497,11 @@ func changeMovementController(force: bool = false) -> void:
 		_schedule_shift_form_music()
 	if shift_animation_player != null and shift_animation_player.has_animation(&"player_anims/Shift"):
 		var speed := maxf(shift_playback_speed, 0.01)
-		shift_animation_player.play(&"player_anims/Shift", 0.0, speed)
 		var clip := shift_animation_player.get_animation(&"player_anims/Shift")
+		# Al volver a 2D la animación de mareo se repite en bucle hasta
+		# que termine el tiempo de aturdimiento (2 s más).
+		clip.loop_mode = (Animation.LOOP_LINEAR if not entering_3d else Animation.LOOP_NONE)
+		shift_animation_player.play(&"player_anims/Shift", 0.0, speed)
 		stunned_left = clip.length / speed
 	else:
 		stunned_left = mode_switch_stun_min
