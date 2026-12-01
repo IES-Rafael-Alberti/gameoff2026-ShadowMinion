@@ -13,6 +13,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _on_interact_entrar_cueva()->void:
+	var _player_check = get_tree().get_first_node_in_group("player")
+	if _player_check != null and _player_check.movement3DActivated:
+		return
 	print("¡La función de entrar a la cueva se ha activado!")
 	
 	var jugador = get_tree().get_first_node_in_group("player")

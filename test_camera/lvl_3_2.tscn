@@ -1888,25 +1888,6 @@ transform = Transform3D(-4.3712248e-08, -1.5513556e-14, 1.0000001, -0.23468086, 
 size = Vector3(7.276581, 7.5653687, 0.10888672)
 material = SubResource("StandardMaterial3D_085gm")
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="paredes techo y suelo underground" unique_id=181474280]
-transform = Transform3D(-4.371224e-08, -1.3737199e-14, 1.0000001, -0.23468083, 0.97209233, -9.318883e-09, -0.9720922, -0.23468086, -3.860057e-08, 2.4867694, 152.89111, -48.901497)
-size = Vector3(7.276581, 7.5653687, 0.10888672)
-material = SubResource("StandardMaterial3D_085gm")
-
-[node name="CSGBox3D19" type="CSGBox3D" parent="paredes techo y suelo underground/CSGBox3D15" unique_id=1180919652]
-transform = Transform3D(1, -3.5527137e-15, 0, 0, 1, 0, 6.6435746e-13, 7.940934e-20, 1, 0.117198944, -1.8200951, -0.012759924)
-operation = 2
-size = Vector3(4.826996, 3.939087, 0.27624512)
-material = SubResource("StandardMaterial3D_tnk1p")
-
-[node name="CSGBox3D20" type="CSGBox3D" parent="paredes techo y suelo underground/CSGBox3D15" unique_id=563941720]
-transform = Transform3D(1, -3.5527137e-15, 3.5527137e-15, 0, 1, -3.1763736e-20, 5.3645977e-13, 6.373923e-20, 1, -0.0487442, -1.7056265, -0.019688845)
-size = Vector3(6.4277153, 4.209778, 0.09976196)
-material = SubResource("StandardMaterial3D_vu8nk")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="paredes techo y suelo underground/CSGBox3D15/CSGBox3D20" unique_id=304155375]
-libraries/ = SubResource("AnimationLibrary_vu8nk")
-
 [node name="TechoSalidaLevel" type="CSGBox3D" parent="paredes techo y suelo underground" unique_id=1551685227]
 transform = Transform3D(-4.3712276e-08, 0, 1.0000224, -0.2346816, 0.97209543, -9.319094e-09, -0.97209543, -0.2346816, -3.8601428e-08, -69.65444, 156.26683, -49.73678)
 size = Vector3(7.4296875, 0.1850586, 12.045691)

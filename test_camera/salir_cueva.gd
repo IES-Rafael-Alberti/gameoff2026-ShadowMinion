@@ -12,6 +12,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _on_interact_salir_cueva()->void:
 	var jugador = get_tree().get_first_node_in_group("player")
+	if jugador != null and jugador.movement3DActivated:
+		return
 	
 	if jugador != null and punto_destino != null:
 		jugador.global_position = punto_destino.global_position
