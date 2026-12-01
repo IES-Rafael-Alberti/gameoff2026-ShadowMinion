@@ -45,6 +45,7 @@
 [ext_resource type="Texture2D" uid="uid://v3p8dnn11v3s" path="res://Assets/Texturas/Cueva/dark_rock_02_diff_1k.jpg" id="43_oek2m"]
 [ext_resource type="Texture2D" uid="uid://ybthwnop163j" path="res://Assets/Texturas/Arbol/7462db32c7f50d69322cab37e8b2c381.webp" id="44_o2311"]
 [ext_resource type="Texture2D" uid="uid://8hnjnk5eqdbu" path="res://Assets/Texturas/Ladder/il_1588xN.6664743474_5f6r.webp" id="45_v0fgq"]
+[ext_resource type="PackedScene" uid="uid://1k6v10y3sji3" path="res://Scenes/dialogue_trigger.tscn" id="46_w2eqr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t6wp4"]
 
@@ -2242,7 +2243,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -6.0291977, 1.353095, 28.525501)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.999489, 1.353095, 31.786118)
 top_level = true
 projection = 1
 size = 10.0
@@ -3992,6 +3993,21 @@ layers = 3
 size = Vector3(430.0463, 32.384857, 208.7858)
 material = SubResource("StandardMaterial3D_w2eqr")
 
+[node name="dialogue_trigger" parent="." unique_id=56123754 instance=ExtResource("46_w2eqr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.642201, 0.9786551, 16.999489)
+dialogo = "uid://c6s2fcqywxiob"
+
+[node name="dialogue_trigger2" parent="." unique_id=831248736 instance=ExtResource("46_w2eqr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.808047, 0.99934673, 11.502078)
+dialogo = "uid://cxdeh3sqvxl82"
+
+[node name="dialogue_trigger3" parent="." unique_id=108936408 instance=ExtResource("46_w2eqr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.612776, 1.0394518, -32.92383)
+dialogo = "uid://hiplqfpk7oeh"
+
+[node name="CollisionShape3D" parent="dialogue_trigger3/Area3D" parent_id_path=PackedInt32Array(108936408, 111594991) index="0" unique_id=1008714740]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 6.5052643, 0, 0)
+
 [connection signal="body_entered" from="LvlManager/coleccionable dobón puerta" to="LvlManager" method="_on_coleccionable_dobón_puerta_body_entered"]
 [connection signal="body_entered" from="Caja movible/InteractionArea" to="Caja movible/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Caja movible/InteractionArea" to="Caja movible/InteractionArea" method="_on_body_exited"]
@@ -4045,3 +4061,5 @@ material = SubResource("StandardMaterial3D_w2eqr")
 [connection signal="body_exited" from="Tree2DPlatform2/Area3D" to="Tree2DPlatform2" method="_on_area_3d_body_exited"]
 [connection signal="body_entered" from="Tree2DPlatform3/Area3D" to="Tree2DPlatform3" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Tree2DPlatform3/Area3D" to="Tree2DPlatform3" method="_on_area_3d_body_exited"]
+
+[editable path="dialogue_trigger3"]
