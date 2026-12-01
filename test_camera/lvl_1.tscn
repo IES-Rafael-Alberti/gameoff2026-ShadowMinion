@@ -2206,7 +2206,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(0.6883545, 0, 0.7253744, 0, 1, 0, -0.7253744, 0, 0.6883545, 8.939365, 1.353095, 23.362854)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4830265, 1.353095, 31.786118)
 top_level = true
 projection = 1
 size = 10.0
@@ -2476,7 +2476,7 @@ transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.03
 target_position = Vector3(0, -2, 0)
 
 [node name="Plataforma2D" type="StaticBody3D" parent="Caja movible" unique_id=528722807]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.084, 1.406, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1454287, 1.4060001, 0)
 axis_lock_linear_y = true
 axis_lock_linear_z = true
 script = ExtResource("4_x5umw")
