@@ -2902,6 +2902,7 @@ mouse_filter = 2
 
 [node name="Cueva" type="MeshInstance3D" parent="." unique_id=1703015296]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 21.07272, -23.950825, -53.031326)
+visible = false
 mesh = SubResource("ArrayMesh_x1idt")
 
 [node name="dialogue_trigger" parent="." unique_id=56123754 instance=ExtResource("32_svrr3")]
@@ -3213,6 +3214,30 @@ mesh = SubResource("ArrayMesh_bce4a")
 
 [node name="VigaBOscura" type="MeshInstance3D" parent="DecoracionCueva" unique_id=267902609]
 transform = Transform3D(-2.1855694e-08, 0, 0.53, 0, 0.51, 0, -0.5, 0, -2.3167035e-08, -11.411708, 2.7354984, 63.589554)
+mesh = SubResource("ArrayMesh_l6bs6")
+
+[node name="VigaBOscura2" type="MeshInstance3D" parent="DecoracionCueva" unique_id=903074176]
+transform = Transform3D(-2.1855694e-08, -0.51, -2.6226834e-08, 0, -2.2292808e-08, 0.6, -0.5, 2.2292808e-08, 1.1464113e-15, 17.767681, 0.6184082, 64.72416)
+mesh = SubResource("ArrayMesh_l6bs6")
+
+[node name="VigaBOscura10" type="MeshInstance3D" parent="DecoracionCueva" unique_id=1745409121]
+transform = Transform3D(-2.1855694e-08, -0.51, -2.6226834e-08, 0, -2.2292808e-08, 0.6, -0.5, 2.2292808e-08, 1.1464113e-15, 17.767681, 0.6184082, 60.081253)
+mesh = SubResource("ArrayMesh_l6bs6")
+
+[node name="VigaBOscura11" type="MeshInstance3D" parent="DecoracionCueva" unique_id=234881501]
+transform = Transform3D(-2.1855694e-08, -0.51, -3.4969112e-08, 0, -2.2292808e-08, 0.8, -0.5, 2.2292808e-08, 1.5285484e-15, 25.880054, 2.9797277, 64.72416)
+mesh = SubResource("ArrayMesh_l6bs6")
+
+[node name="VigaBOscura12" type="MeshInstance3D" parent="DecoracionCueva" unique_id=123431670]
+transform = Transform3D(-2.1855694e-08, -0.51, -3.4969112e-08, 0, -2.2292808e-08, 0.8, -0.5, 2.2292808e-08, 1.5285484e-15, 25.880054, 2.9797277, 60.081253)
+mesh = SubResource("ArrayMesh_l6bs6")
+
+[node name="VigaBOscura8" type="MeshInstance3D" parent="DecoracionCueva" unique_id=411928049]
+transform = Transform3D(-1.6180815e-08, -0.24358661, 0.4217117, -1.0438734e-08, 0.4480687, 0.22925799, -0.5, -1.471681e-09, -1.8433605e-08, 21.814402, 8.776784, 64.73293)
+mesh = SubResource("ArrayMesh_l6bs6")
+
+[node name="VigaBOscura9" type="MeshInstance3D" parent="DecoracionCueva" unique_id=823563698]
+transform = Transform3D(-1.6180813e-08, -0.24358663, 0.4217117, -1.0438734e-08, 0.4480687, 0.229258, -0.5, -1.4716801e-09, -1.8433605e-08, 21.798098, 8.776784, 60.094498)
 mesh = SubResource("ArrayMesh_l6bs6")
 
 [node name="VigaBOscura4" type="MeshInstance3D" parent="DecoracionCueva" unique_id=664798088]
