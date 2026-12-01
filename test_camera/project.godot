@@ -25,6 +25,7 @@ Dialogic="*uid://ds2q0uclmolvu"
 MusicManager="*uid://bt4f6mbxpt6xr"
 FadeManager="*res://fade_manager.gd"
 SettingsManager="*res://settings_manager.gd"
+SfxManager="*res://sfx_manager.gd"
 
 [dialogic]
 

@@ -22,13 +22,16 @@ func _ready() -> void:
 		efecto.set_anchors_preset(Control.PRESET_TOP_LEFT)
 
 func _on_start_pressed() -> void:
-	FadeManager.change_scene_with_loading("res://lvl_1.tscn")
+	SfxManager.play(SfxManager.CLICK)
+	FadeManager.change_scene_with_loading("res://lvl_1.tscn", 1.0, true)
 
 func _on_options_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	button_manager.hide()
 	settings_menu.open()
 
 func _on_exit_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	get_tree().quit()
 
 func _on_settings_closed() -> void:

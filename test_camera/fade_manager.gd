@@ -85,10 +85,14 @@ func change_scene(path: String, duration: float = DEFAULT_DURATION) -> void:
 
 ## Muestra la pantalla de carga con fade in, cambia de escena y espera a que
 ## el jugador pulse Espacio/Interacción (o a que pasen 10 s) para hacer fade out.
-func change_scene_with_loading(path: String, min_display: float = 1.0) -> void:
+func change_scene_with_loading(path: String, min_display: float = 1.0, fade_before: bool = false) -> void:
 	if _busy:
 		return
 	_busy = true
+
+	# Fundido negro suave antes de mostrar la pantalla de carga (botón Play).
+	if fade_before:
+		await fade_out(DEFAULT_DURATION)
 
 	# Si la escena acaba de cargar y está en el fade in automático, esperamos
 	# a que termine para no solapar la cortina con la pantalla de carga.
@@ -110,6 +114,8 @@ func change_scene_with_loading(path: String, min_display: float = 1.0) -> void:
 
 	if packed == null:
 		await _hide_loading()
+		if fade_before:
+			await fade_in(DEFAULT_DURATION)
 		_busy = false
 		return
 
@@ -132,6 +138,8 @@ func change_scene_with_loading(path: String, min_display: float = 1.0) -> void:
 		_loading_waiting_for_input = false
 
 	await _hide_loading()
+	if fade_before:
+		await fade_in(DEFAULT_DURATION)
 	_busy = false
 
 

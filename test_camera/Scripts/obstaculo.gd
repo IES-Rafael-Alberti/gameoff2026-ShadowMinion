@@ -48,6 +48,9 @@ func _onInteract():
 		pushDirection = Vector3(0, 0, pushDistance)
 		print("back colliding")
 	
+	if right_ray_cast.is_colliding() or left_ray_cast.is_colliding() or front_ray_cast.is_colliding() or back_ray_cast.is_colliding():
+		SfxManager.play(SfxManager.PUSH_BOX)
+
 	if right_ray_cast.is_colliding() or left_ray_cast.is_colliding():
 		#lerp(self.linear_velocity, self.linear_velocity + pushDirection, 0.5)
 		obstacleTween.tween_property(self, "linear_velocity", linear_velocity + pushDirection, 0.5)

@@ -46,6 +46,7 @@ func _ready() -> void:
 
 
 func open() -> void:
+	SfxManager.play(SfxManager.MENU_OPEN_CLOSE)
 	_hide_parent_ui()
 	if panel != null:
 		panel.show()
@@ -57,6 +58,7 @@ func open() -> void:
 
 
 func close() -> void:
+	SfxManager.play(SfxManager.MENU_OPEN_CLOSE)
 	_stop_repeat()
 	if audio_menu != null and audio_menu.visible:
 		audio_menu.call("close")
@@ -94,6 +96,7 @@ func _change_volume(is_music: bool, delta: float) -> void:
 
 
 func _start_repeat(is_music: bool, delta: float) -> void:
+	SfxManager.play(SfxManager.CLICK)
 	_repeat_is_music = is_music
 	_repeat_delta = delta
 	_change_volume(is_music, delta)
@@ -133,6 +136,7 @@ func _on_sfx_down_button_down() -> void:
 
 
 func _on_controls_button_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	if panel != null:
 		panel.hide()
 	if controls_screen != null:
@@ -140,6 +144,7 @@ func _on_controls_button_pressed() -> void:
 
 
 func _on_audio_button_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	if panel != null:
 		panel.hide()
 	if audio_menu != null:
@@ -156,6 +161,7 @@ func _on_audio_closed() -> void:
 
 
 func _on_back_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	close()
 
 

@@ -11,18 +11,21 @@ func _ready() -> void:
 
 
 func open() -> void:
+	SfxManager.play(SfxManager.MENU_OPEN_CLOSE)
 	show()
 	if back_button != null:
 		back_button.grab_focus()
 
 
 func close() -> void:
+	SfxManager.play(SfxManager.MENU_OPEN_CLOSE)
 	hide()
 	SettingsManager.save_settings()
 	closed.emit()
 
 
 func _on_back_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	close()
 
 

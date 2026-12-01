@@ -11,6 +11,7 @@ var _screen_filter: CanvasItem = null
 func _ready() -> void:
 	# Permite que el menú funcione aunque el juego esté pausado
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	visible = false
 	set_paused(false)
 	settings_menu.closed.connect(_on_settings_closed)
 	Dialogic.timeline_started.connect(_on_dialogic_started)
@@ -34,6 +35,7 @@ func _input(event: InputEvent) -> void:
 
 
 func set_paused(is_paused: bool) -> void:
+	var state_changed := visible != is_paused
 	get_tree().paused = is_paused
 	visible = is_paused
 	# El filtro de pantalla se oculta mientras el menú está abierto para que
@@ -41,6 +43,12 @@ func set_paused(is_paused: bool) -> void:
 	var f := _find_screen_filter()
 	if f != null:
 		f.visible = not is_paused
+	if state_changed:
+		SfxManager.play(SfxManager.MENU_OPEN_CLOSE)
+		if is_paused:
+			MusicManager.play_pause_music()
+		else:
+			MusicManager.stop_pause_music()
 
 
 func _find_screen_filter() -> CanvasItem:
@@ -61,10 +69,12 @@ func _find_screen_filter() -> CanvasItem:
 
 
 func _on_resume_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	set_paused(false)
 
 
 func _on_return_to_last_checkpoint_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	set_paused(false)
 	
 	var player = get_tree().get_first_node_in_group("player")
@@ -74,12 +84,14 @@ func _on_return_to_last_checkpoint_pressed() -> void:
 
 
 func _on_return_to_title_screen_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	set_paused(false) 
 	FadeManager.change_scene("res://Scenes/main_menu.tscn")
-	
+
 
 
 func _on_options_pressed() -> void:
+	SfxManager.play(SfxManager.CLICK)
 	color_rect.hide()
 	settings_menu.open()
 

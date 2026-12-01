@@ -78,8 +78,8 @@ var in_maze: bool = false
 @export var mode_3d_duration: float = 10.0
 ## StartShift se corta a los X segundos y entonces entra ShiftForm.
 @export var shift_start_seconds: float = 2.6
-@export var mode_switch_stun_min: float = 1.0
-@export var shift_playback_speed: float = 2.0
+@export var mode_switch_stun_min: float = 0.5
+@export var shift_playback_speed: float = 4.0
 @export var gancho_rod_playback_speed: float = 2.0
 # Desde este instante del clip GanchoRod la mano se queda arriba (no baja al final)
 @export var gancho_rod_freeze_tail_from: float = 2.13
