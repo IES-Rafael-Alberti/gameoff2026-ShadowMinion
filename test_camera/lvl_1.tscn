@@ -2865,7 +2865,7 @@ mesh = SubResource("ArrayMesh_5mfgc")
 shape = SubResource("BoxShape3D_2unhi")
 
 [node name="RigidBody3D7" type="RigidBody3D" parent="cajas y barriles" unique_id=1199178847]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 71.71025, 1.1244295, 15.875364)
+transform = Transform3D(0.835, 0, 0, 0, 0.835, 0, 0, 0, 0.835, 71.555305, 0.93762815, 15.875364)
 lock_rotation = true
 freeze = true
 
