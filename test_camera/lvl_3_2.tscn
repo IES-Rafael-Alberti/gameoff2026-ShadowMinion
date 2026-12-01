@@ -2818,7 +2818,7 @@ shape = SubResource("ConcavePolygonShape3D_36mxk")
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_1c1li")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.45794, 1.668396, -61.9115)
 
-[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=382262127]
+[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=1508026650]
 bones/0/position = Vector3(0.07998321, -1.0989374, -3.0517577e-07)
 bones/0/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
 bones/1/position = Vector3(-0.017856307, 0.7159206, 1.29880856e-17)
@@ -2974,6 +2974,7 @@ mesh = SubResource("ArrayMesh_v2sd3")
 [node name="level_trigger" parent="." unique_id=1353307116 instance=ExtResource("14_2fq18")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39.517326, 11.17691, -62.62814)
 target_level_path = "uid://bapu7f1t0iejb"
+target_spawn_position = Vector3(9.74, -25.55, -16.052)
 
 [node name="CollisionShape3D" parent="level_trigger" index="0" unique_id=1818880549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.939276, 0, 0)
@@ -3020,7 +3021,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 21.07272, -23.950825, -53.031
 mesh = SubResource("ArrayMesh_x1idt")
 
 [node name="dialogue_trigger" parent="." unique_id=56123754 instance=ExtResource("32_svrr3")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.45628, 160.58328, -63.27427)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.54417, 160.58328, -63.27427)
 dialogo = "uid://dj1r8wr0mbjr0"
 
 [node name="dialogue_trigger2" parent="." unique_id=133248273 instance=ExtResource("32_svrr3")]
@@ -3660,6 +3661,10 @@ mesh = SubResource("ArrayMesh_csque")
 [node name="RocasC_034" type="MeshInstance3D" parent="Techo" unique_id=237752567]
 transform = Transform3D(10, 0, -4.3711393e-07, -1.6813296e-07, 9.230653, -3.8464334, 4.0348468e-07, 3.8464334, 9.230653, 57.35865, 23.475908, 69.27235)
 mesh = SubResource("ArrayMesh_csque")
+
+[node name="dialogue_trigger4" parent="." unique_id=1720363699 instance=ExtResource("32_svrr3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.545138, 160.6936, -63.473778)
+dialogo = "uid://d2hi4brks8ac4"
 
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]

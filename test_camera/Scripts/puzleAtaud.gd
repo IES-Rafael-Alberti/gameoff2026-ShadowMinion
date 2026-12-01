@@ -18,15 +18,15 @@ func _ready() -> void:
 func _on_interact()->void:
 	if ridle or not objectIn:
 		print("return")
-		await Dialogic.start("lvl5ArbolLocked")
+		await Dialogic.start("lvl5CoffinLocked")
 		return
 	
 	elif objectIn:	
 		print("not return")
-		await Dialogic.start("lvl5Arbol")
+		await Dialogic.start("lvl5Coffin")
 
 func _on_dialogic_signal(arg: String)->void:
-	if arg == "lvl5Arbol":
+	if arg == "lvl5Coffin":
 		print("a")
 		object.freeze = false
 		ridle = true
@@ -39,8 +39,10 @@ func _on_dialogic_signal(arg: String)->void:
 func _on_detect_object_zone_body_entered(body: Node3D) -> void:
 	lvlManager.coffinRidleResolve = true
 	object.freeze = true
+	objectIn = true
 	print("object enter")
 
 
 func _on_detect_object_zone_body_exited(body: Node3D) -> void:
+	objectIn = false
 	print("Object exit")
