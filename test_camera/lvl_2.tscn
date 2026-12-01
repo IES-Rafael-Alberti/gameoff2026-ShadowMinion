@@ -1696,7 +1696,7 @@ size = Vector3(1.0153809, 20.047005, 0.73129296)
 material = SubResource("StandardMaterial3D_7gybj")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Paredes, suelo etc/suelo" unique_id=1876187970]
-transform = Transform3D(0.24947141, 0, -1.5543122e-15, 0, 3.9915426, 0, 3.1086245e-15, 0, 0.01596617, -0.0020887088, 0.10987091, 0.24614419)
+transform = Transform3D(0.24947141, 0, -1.5543122e-15, 0, 3.9915426, 0, 3.330669e-15, 0, 0.01596617, -0.0020887088, 0.10987091, 0.24614419)
 operation = 2
 radius = 4.269513
 radial_segments = 10
@@ -1892,12 +1892,12 @@ size = Vector3(1, 0.15771484, 2.0732422)
 material = SubResource("StandardMaterial3D_5avtk")
 
 [node name="PlataformaC2" type="CSGBox3D" parent="Plataformas" unique_id=242283264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009907295, 14.276956, 7.708126)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009907295, 13.709046, 7.708126)
 size = Vector3(1, 0.15771484, 2.0732422)
 material = SubResource("StandardMaterial3D_5avtk")
 
 [node name="PlataformaC3" type="CSGBox3D" parent="Plataformas" unique_id=1553555373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009908637, 15.288211, 4.6392827)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009908637, 15.042943, 4.6392827)
 size = Vector3(1, 0.15771484, 2.0732422)
 material = SubResource("StandardMaterial3D_5avtk")
 
@@ -2101,24 +2101,6 @@ material = SubResource("StandardMaterial3D_c3elc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27723694, -2.5616257, -110.525475)
 size = Vector3(8.799225, 0.37597656, 20.012024)
 material = SubResource("StandardMaterial3D_rb8yh")
-
-[node name="first_enemy" parent="Plataformas" unique_id=2028063305 instance=ExtResource("1_7rxco")]
-transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, 3.7735107, -0.4708891, -20.730387)
-patrol_distance = 8.0
-avoid_other_enemies = true
-wander_change_time = 1.5
-track_in_2d = false
-track_in_3d = false
-base_speed = 1.5
-acceleration = 25.0
-stop_distance = 0.8
-use_scale_for_movement = true
-
-[node name="AreaLight3D" type="AreaLight3D" parent="Plataformas/first_enemy" unique_id=790213232]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-light_color = Color(0.8069448, 0.16381851, 0.28483307, 1)
-light_energy = 6.702
-area_size = Vector2(3.5894623, 4.3915644)
 
 [node name="first_enemy2" parent="Plataformas" unique_id=1696870406 instance=ExtResource("1_7rxco")]
 transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, 0.3159555, -0.48746014, -7.4095383)
@@ -2395,7 +2377,7 @@ shadow_enabled = true
 [node name="Monedas(llaves)" type="Node" parent="." unique_id=511959831]
 
 [node name="key_example" parent="Monedas(llaves)" unique_id=758486595 groups=["only_in_3d_mode"] instance=ExtResource("8_beans")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.142994, 0.7303064, -3.108748)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.805264, 0.7303064, -0.16951227)
 
 [node name="fall_hazard" parent="." unique_id=1040016836 instance=ExtResource("19_7gybj")]
 transform = Transform3D(-3.0467018e-07, 0, 1, 0, 1, 0, -6.9700413, 0, -4.371139e-08, 3.236146, -3.9481182, -89.49439)
@@ -2424,7 +2406,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0256364e-06, 5.07959, -46.
 dialogo = "uid://cfdvm7hd8xx87"
 
 [node name="dialogue_trigger3" parent="." unique_id=110886012 instance=ExtResource("33_tyk6w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2129364e-07, 1.4372559, 7.350342)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.49770308, 3.2129364e-07, 1.4372559, 7.350342)
 dialogo = "uid://bypss6euqyxix"
 
 [node name="dialogue_trigger4" parent="." unique_id=1918730210 instance=ExtResource("33_tyk6w")]
@@ -2432,7 +2414,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8
 dialogo = "uid://w8x6gpli780e"
 
 [node name="dialogue_trigger5" parent="." unique_id=1536458928 instance=ExtResource("33_tyk6w")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.20586397, 1.1814368, 5.27931)
+transform = Transform3D(-3.2673306e-08, 0, 1, 0, 1, 0, -0.7474781, 0, -4.371139e-08, -0.20586398, 1.1814368, 4.7161818)
 dialogo = "uid://nwc03157q7jb"
 
 [node name="Pinchos" type="Node" parent="." unique_id=966385859]
@@ -2686,7 +2668,7 @@ transform = Transform3D(0.521695, 0, 0.6064935, 0, 0.79999995, 0, -0.6064935, 0,
 mesh = SubResource("ArrayMesh_3pq3l")
 
 [node name="ErizoGrande_050" type="MeshInstance3D" parent="Pinchos" unique_id=192020088]
-transform = Transform3D(0.7148011, 0, 2.3956332, 0, 2.0299692, 0, -2.3956332, 0, 0.7148011, 6.135904, 15.666485, -2.669169)
+transform = Transform3D(0.6691756, 0, 2.2427208, 0, 1.9003971, 0, -2.2427208, 0, 0.6691756, 6.135904, 15.666485, -2.669169)
 mesh = SubResource("ArrayMesh_3pq3l")
 
 [node name="ErizoGrande_051" type="MeshInstance3D" parent="Pinchos" unique_id=1953690574]
@@ -2914,8 +2896,6 @@ transform = Transform3D(-1.931881, 0.31451064, 0.4109979, 0.49722564, 1.5684943,
 mesh = SubResource("ArrayMesh_cys4i")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1056094604]
-
-[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=578510360]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1356962588]
 libraries/ = SubResource("AnimationLibrary_m15yq")
