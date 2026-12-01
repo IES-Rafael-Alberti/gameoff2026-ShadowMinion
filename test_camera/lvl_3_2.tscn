@@ -2976,7 +2976,7 @@ mesh = SubResource("ArrayMesh_v2sd3")
 [node name="level_trigger" parent="." unique_id=1353307116 instance=ExtResource("14_2fq18")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39.517326, 11.17691, -62.62814)
 target_level_path = "uid://bapu7f1t0iejb"
-target_spawn_position = Vector3(9.74, -25.55, -16.052)
+target_spawn_position = Vector3(-8.6916, 1.9569, 16.052)
 
 [node name="CollisionShape3D" parent="level_trigger" index="0" unique_id=1818880549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.939276, 0, 0)

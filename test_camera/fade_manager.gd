@@ -15,6 +15,8 @@ const LOADING_TEXTURE_PATHS := {
 	"res://lvl_2.tscn": "res://Diseño2D/Loading Screen/LVL 2 INTRO.png",
 	"uid://l4caiv0fjr1j": "res://Diseño2D/Loading Screen/LVL 2 INTRO.png",
 	"res://lvl_3_2.tscn": "res://Diseño2D/Loading Screen/LVL 3 INTRO.png",
+	"res://lvl_5.tscn": "res://Dise\u00f1o2D/Loading Screen/LVL 5 V2.png",
+	"uid://bapu7f1t0iejb": "res://Dise\u00f1o2D/Loading Screen/LVL 5 V2.png",
 	"uid://buat41qevfxej": "res://Diseño2D/Loading Screen/LVL 3 INTRO.png",
 }
 
