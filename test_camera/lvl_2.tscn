@@ -57,36 +57,6 @@ uv1_scale = Vector3(0.275, 0.275, 0.275)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_si781"]
-noise_type = 2
-frequency = 0.0161
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krpui"]
-noise = SubResource("FastNoiseLite_si781")
-seamless = true
-as_normal_map = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrmy2"]
-transparency = 1
-blend_mode = 1
-cull_mode = 2
-albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
-metallic = 0.5
-metallic_specular = 0.23
-roughness = 0.4
-normal_enabled = true
-normal_texture = SubResource("NoiseTexture2D_krpui")
-rim_enabled = true
-rim_tint = 0.25
-clearcoat_enabled = true
-clearcoat = 0.07
-clearcoat_roughness = 0.98
-anisotropy = -1.0
-refraction_enabled = true
-refraction_scale = 0.1
-uv1_scale = Vector3(2, 2, 2)
-uv1_triplanar = true
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_rrg1h"]
 data = PackedVector3Array(-1, -0.7, 1, -1, 1, -1, -1, 1, 1, -1, -0.7, 1, -1, -0.7, -1, -1, 1, -1, -1, -0.7, -1, 1, 1, -1, -1, 1, -1, -1, -0.7, -1, 1, -0.7, -1, 1, 1, -1, 1, -0.7, -1, 1, 1, 1, 1, 1, -1, 1, -0.7, -1, 1, -0.7, 1, 1, 1, 1, 1, -0.7, 1, -1, 1, 1, 1, 1, 1, 1, -0.7, 1, -1, -0.7, 1, -1, 1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, 1, -1, -0.7, 1, 1, -0.7, 1, 1, -1, 1, -1, -1, 1, -1, -0.7, 1, 1, -1, -1, 1, -0.7, 1, 1, -0.7, -1, 1, -1, -1, 1, -1, 1, 1, -0.7, 1, -1, -1, -1, 1, -0.7, -1, -1, -0.7, -1, -1, -1, -1, 1, -1, -1, 1, -0.7, -1, -1, -1, 1, -1, -0.7, -1, -1, -0.7, 1, -1, -1, 1, -1, -1, -1, -1, -0.7, -1)
 
@@ -638,6 +608,59 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xb01k")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7yt6w"]
+resource_name = "papelParedInterior"
+cull_mode = 2
+albedo_texture = ExtResource("28_f506y")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0knq1"]
+_surfaces = [{
+"aabb": AABB(-1, -1.2, -1, 2, 2, 2),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("BQAEAAMABQAGAAQAAwAGAAUAAwAEAAEABgABAAQAAwABAAAAAAAGAAMABgAHAAEAAAABAAcABwAGAAAAAAAHAAIABwAAAAIA"),
+"lods": [1.0223334, PackedByteArray("AAABAAIAAQAAAAIAAwABAAAAAQAEAAAAAAAEAAMAAwAEAAEA")],
+"name": "papelParedInterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACAP83MTD8AAIC/AACAP83MTD8AAIA/AACAv83MTD8AAIC/AACAP5qZmb8AAIC/AACAP5qZmb8AAIA/AACAv5qZmb8AAIC/AACAv5qZmb8AAIA/AACAv83MTD8AAIA/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_508rs"]
+resource_name = "AssetsFinal_Cube_062"
+_surfaces = [{
+"aabb": AABB(-1, -1.2, -1, 2, 2, 2),
+"attribute_data": PackedByteArray("ukb1P4B+ejy6RvU/BYTyP/qJ+LyAfno8ukb1P4B+ejz6ifi8BYTyP7pG9T8FhPI/+on4vIB+ejy6RvU/gH56PLpG9T8FhPI/+on4vIB+ejy6RvU/gH56PPqJ+LwFhPI/+on4vIB+ejy6RvU/BYTyP7pG9T+Afno8+on4vAWE8j/6ifi8BYTyP/qJ+LwFhPI/+on4vIB+ejy6RvU/BYTyPw=="),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("DAANAA4ADAAPAA0AAAAQAAIAAAABABAAEQAGAAQAEQASAAYAEgARAAMAEgADAAcAAwARAAUABQARABMACAAJAAoACAALAAkA"),
+"lods": [1.0223334, PackedByteArray("AAABAAIAAwAEAAUABgAEAAMABgADAAcACAAJAAoACAALAAkA")],
+"material": SubResource("StandardMaterial3D_7yt6w"),
+"name": "papelParedInterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AACAP83MTD8AAIC/AACAP83MTD8AAIA/AACAv83MTD8AAIC/AACAP83MTD8AAIC/AACAP5qZmb8AAIA/AACAP5qZmb8AAIC/AACAP83MTD8AAIA/AACAv83MTD8AAIC/AACAP5qZmb8AAIC/AACAP83MTD8AAIA/AACAP83MTD8AAIC/AACAP5qZmb8AAIA/AACAv5qZmb8AAIC/AACAP5qZmb8AAIA/AACAP5qZmb8AAIC/AACAv5qZmb8AAIA/AACAv83MTD8AAIA/AACAv5qZmb8AAIA/AACAv83MTD8AAIA/AACAv5qZmb8AAIC//3///////7//f///////v/9///////+/AAD/f///AAAAAP9/////vwAA/3///wAAAAD/f////78AAP9/////v////3//////////f/////////9//////////3///////38AAP///z//fwAA////P/9/AAD///8//38AAP///z//f///////vwAA/3///wAAAAD/f///AAAAAP9/////vw==")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_0knq1")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tsttd"]
+data = PackedVector3Array(-1, -1.1999999, -1, 1, -1.1999999, 1, 1, -1.1999999, -1, -1, -1.1999999, -1, -1, -1.1999999, 1, 1, -1.1999999, 1, 1, 0.79999995, -1, -1, 0.79999995, 1, -1, 0.79999995, -1, 1, 0.79999995, -1, 1, 0.79999995, 1, -1, 0.79999995, 1, -1, -1.1999999, 1, 1, 0.79999995, 1, 1, -1.1999999, 1, -1, -1.1999999, 1, -1, 0.79999995, 1, 1, 0.79999995, 1, -1, 0.79999995, 1, -1, -1.1999999, 1, 1, 0.79999995, -1, -1, 0.79999995, 1, 1, 0.79999995, -1, -1, 0.79999995, -1, 1, 0.79999995, -1, -1, -1.1999999, 1, 1, -1.1999999, -1, 1, -1.1999999, -1, -1, -1.1999999, 1, -1, -1.1999999, -1, 1, -1.1999999, -1, 1, 0.79999995, 1, 1, 0.79999995, -1, 1, -1.1999999, -1, 1, -1.1999999, 1, 1, 0.79999995, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_si781"]
+noise_type = 2
+frequency = 0.0161
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krpui"]
+noise = SubResource("FastNoiseLite_si781")
+seamless = true
+as_normal_map = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mwmu6"]
 transparency = 1
@@ -1619,41 +1642,38 @@ shadow_mesh = SubResource("ArrayMesh_jeg4r")
 
 [sub_resource type="Animation" id="Animation_tsttd"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Paredes, suelo etc/suelo3:material:uv1_offset")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
 
 [sub_resource type="Animation" id="Animation_jeg4r"]
 resource_name = "agua"
 length = 10.0
 loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Paredes, suelo etc/suelo3:material:uv1_offset")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 10),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(1.005, 0, 0)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m15yq"]
 _data = {
 &"RESET": SubResource("Animation_tsttd"),
 &"agua": SubResource("Animation_jeg4r")
 }
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrmy2"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
+metallic = 0.5
+metallic_specular = 0.23
+roughness = 0.4
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_krpui")
+rim_enabled = true
+rim_tint = 0.25
+clearcoat_enabled = true
+clearcoat = 0.07
+clearcoat_roughness = 0.98
+anisotropy = -1.0
+refraction_enabled = true
+refraction_scale = 0.1
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
 
 [node name="lvl 2" type="Node3D" unique_id=1950091141]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
@@ -1668,7 +1688,7 @@ size = Vector3(1.0153809, 20.047005, 0.73129296)
 material = SubResource("StandardMaterial3D_7gybj")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Paredes, suelo etc/suelo" unique_id=1876187970]
-transform = Transform3D(0.24947141, 0, -1.7763568e-15, 0, 3.9915426, 0, 2.6645353e-15, 0, 0.01596617, -0.001967783, 0.10987091, 0.2463176)
+transform = Transform3D(0.24947141, 0, -1.5543122e-15, 0, 3.9915426, 0, 3.1086245e-15, 0, 0.01596617, -0.0020887088, 0.10987091, 0.24614419)
 operation = 2
 radius = 4.269513
 radial_segments = 10
@@ -1685,12 +1705,6 @@ material = SubResource("StandardMaterial3D_i672b")
 transform = Transform3D(0.99999857, 0, 1.2789769e-13, 0, 0.9999998, 0, 2.3092639e-14, 0, 1, -0.010509438, -16.88711, -1.0291007)
 size = Vector3(1.0153809, 20.047005, 1.312603)
 material = SubResource("StandardMaterial3D_evu1o")
-
-[node name="suelo3" type="CSGBox3D" parent="Paredes, suelo etc" unique_id=470187281]
-transform = Transform3D(0.99999857, 0, 1.2789769e-13, 0, 0.9999998, 0, 2.3092639e-14, 0, 1, -0.010509438, -9.210068, -1.0291007)
-layers = 3
-size = Vector3(1.0153809, 19.03925, 1.312603)
-material = SubResource("StandardMaterial3D_wrmy2")
 
 [node name="checkpoint" parent="Paredes, suelo etc" unique_id=1413297851 instance=ExtResource("1_upqqq")]
 transform = Transform3D(-2.9140925e-09, 0, 0.06666664, 0, 1.3175229, 0, -0.014285714, 0, -6.2444805e-10, 0.012268022, 6.692097, -0.44002324)
@@ -1737,7 +1751,7 @@ shape = SubResource("ConcavePolygonShape3D_gyium")
 transform = Transform3D(-5.8281857e-10, 0, 0.49999994, 0, 13.17523, 0, -0.0028571428, 0, -4.683362e-09, -1.8805918e-07, 21.485083, -0.36497486)
 
 [node name="ParedConMarco2" type="MeshInstance3D" parent="Paredes, suelo etc/StaticBody3D3" unique_id=817941900]
-transform = Transform3D(0.99999994, 0, 1.4210855e-13, 0, 0.99999994, 0, 1.184238e-16, 0, 1, 0, 0, 2.842171e-14)
+transform = Transform3D(0.99999994, 0, -1.1842198e-16, 0, 0.99999994, 0, 1.1842197e-16, 0, 1, 0, 0, 2.842171e-14)
 mesh = SubResource("ArrayMesh_65nl3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes, suelo etc/StaticBody3D3" unique_id=429709280]
@@ -1788,6 +1802,24 @@ shape = SubResource("ConcavePolygonShape3D_op28j")
 [node name="ParedInferior1" type="MeshInstance3D" parent="Paredes, suelo etc" unique_id=1640571154]
 transform = Transform3D(0.013333333, 0, 0, 0, 13.17523, 0, 1.3877788e-17, 0, 1.0285715, -0.5076666, -10.039701, -0.66002065)
 mesh = SubResource("ArrayMesh_qrltd")
+
+[node name="Cube_013" type="MeshInstance3D" parent="Paredes, suelo etc" unique_id=2123656341]
+transform = Transform3D(-5.828185e-10, 0, 0.49999997, 0, 13.17523, 0, -0.0028571428, 0, -4.6833626e-09, -2.9843983e-07, 43.137196, -0.36505347)
+mesh = SubResource("ArrayMesh_508rs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Paredes, suelo etc/Cube_013" unique_id=965285787]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes, suelo etc/Cube_013/StaticBody3D" unique_id=1652353515]
+shape = SubResource("ConcavePolygonShape3D_tsttd")
+
+[node name="Cube_014" type="MeshInstance3D" parent="Paredes, suelo etc" unique_id=534952205]
+transform = Transform3D(-1.2488968e-10, 0, -0.49999994, 0, 13.17523, 0, 0.0028571428, 0, -2.1855692e-08, 0, 43.137, -0.365)
+mesh = SubResource("ArrayMesh_508rs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Paredes, suelo etc/Cube_014" unique_id=1772363792]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes, suelo etc/Cube_014/StaticBody3D" unique_id=789824435]
+shape = SubResource("ConcavePolygonShape3D_tsttd")
 
 [node name="suelo4" type="CSGBox3D" parent="." unique_id=1138313927]
 transform = Transform3D(14.99995, 0, 4.5474735e-13, 0, 0.7589999, 0, 3.2969183e-12, 0, 11.780155, -0.16706757, -7.8292856, -0.36639452)
@@ -2229,7 +2261,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052000318, 2.2003832, 7.267
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1232808268]
 physics_interpolation_mode = 1
-transform = Transform3D(0.5224985, 0, 0.8526402, 0, 1, 0, -0.8526402, 0, 0.5224985, 2.6902447, 3.2003832, 7.541932)
+transform = Transform3D(1, 0, 0, 0, 0.9999915, 0, 0, 0, 0.9999915, -7.2672853, 3.2003832, 8.051991)
 top_level = true
 projection = 1
 size = 10.0
@@ -2813,6 +2845,12 @@ mesh = SubResource("ArrayMesh_cys4i")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1356962588]
 libraries/ = SubResource("AnimationLibrary_m15yq")
+
+[node name="suelo5" type="CSGBox3D" parent="." unique_id=1652609700]
+transform = Transform3D(224.99922, 0, 9.094947e-12, 0, 0.5760808, 0, 8.8220986e-11, 0, 138.77205, -0.17369312, -5.5573015, -88.78355)
+layers = 2
+size = Vector3(0.06738281, 19.03925, 0.6667589)
+material = SubResource("StandardMaterial3D_wrmy2")
 
 [connection signal="body_entered" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_exited"]
