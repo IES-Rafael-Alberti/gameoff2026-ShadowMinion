@@ -2227,6 +2227,7 @@ environment = SubResource("Environment_jyaov")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=63909285]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.39641443, 0.9180717, 0, -0.9180717, 0.39641443, -7.4270473, 0, 1.0531582)
+light_energy = 0.842
 
 [node name="LvlManager" type="Node" parent="." unique_id=569299506]
 script = ExtResource("1_akum8")
@@ -2252,7 +2253,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31.786118, 1.353095, 16.999487)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.999489, 1.353095, 31.786118)
 top_level = true
 projection = 1
 size = 10.0
@@ -2277,6 +2278,8 @@ tween_resource = SubResource("Resource_a1bqk")
 camera_3d_resource = SubResource("Resource_bcbm8")
 follow_distance = 15.0
 spring_length = 15.0
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="OutsideCamera" type="Node3D" parent="CameraManager" unique_id=563448195 node_paths=PackedStringArray("follow_target")]
@@ -2288,6 +2291,8 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_clg6b")
 camera_3d_resource = SubResource("Resource_31jyx")
 follow_offset = Vector3(0, 10.92, 15)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="InsideCamera" type="Node3D" parent="CameraManager" unique_id=1649322412]
@@ -2483,7 +2488,7 @@ script = ExtResource("2_4snel")
 pushDistance = 5.0
 
 [node name="BoxA" type="MeshInstance3D" parent="Caja movible" unique_id=79772600]
-transform = Transform3D(1.405, 0, 0, 0, 1.405, 0, 0, 0, 1.405, 0, 0, -0.045)
+transform = Transform3D(1.405, 0, 0, 0, 1.405, 0, 0, 0, 1.405, 0, -0.026974201, -0.045000076)
 mesh = SubResource("ArrayMesh_uve8o")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Caja movible" unique_id=1156288701]
@@ -4011,6 +4016,35 @@ dialogo = "uid://hiplqfpk7oeh"
 
 [node name="CollisionShape3D" parent="dialogue_trigger3/Area3D" parent_id_path=PackedInt32Array(108936408, 111594991) index="0" unique_id=1008714740]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 6.5052643, 0, 0)
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1653021446]
+transform = Transform3D(1, -4.3711385e-08, -4.3711392e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, 13.817326, 6.841145, -75.200424)
+light_color = Color(0.5216677, 0.82295513, 0.7588087, 1)
+light_energy = 3.535
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="." unique_id=351455507]
+transform = Transform3D(1, -4.3711385e-08, -4.3711392e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, 10.395786, 8.082199, -82.15832)
+light_color = Color(0.5216677, 0.82295513, 0.7588087, 1)
+light_energy = 3.535
+
+[node name="AreaLight3D3" type="AreaLight3D" parent="." unique_id=136397118]
+transform = Transform3D(1, -4.3711385e-08, -4.3711392e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, 10.395786, 7.340622, -94.24779)
+light_color = Color(0.5216677, 0.82295513, 0.7588087, 1)
+light_energy = 3.535
+
+[node name="AreaLight3D4" type="AreaLight3D" parent="." unique_id=400456780]
+transform = Transform3D(1, -4.3711385e-08, -4.3711392e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, 10.395785, 7.340622, -103.83902)
+light_color = Color(0.5216677, 0.82295513, 0.7588087, 1)
+light_energy = 3.535
+
+[node name="AreaLight3D5" type="AreaLight3D" parent="." unique_id=394297483]
+transform = Transform3D(1, -4.3711385e-08, -4.3711392e-08, 4.371139e-08, -4.371139e-08, 1, -4.371139e-08, -1, -4.3711385e-08, 14.494337, 8.743668, -115.50954)
+light_color = Color(0.37154642, 0.684273, 0.48236257, 1)
+light_energy = 11.931
+area_size = Vector2(7.3679714, 4.1926575)
+
+[node name="AreaLight3D" type="AreaLight3D" parent="AreaLight3D5" unique_id=54734711]
+transform = Transform3D(1, 4.3711395e-08, -4.371138e-08, -4.3711378e-08, -4.371139e-08, -1, -4.37114e-08, 1, -4.3711385e-08, 0, 19.855026, -4.545286)
 
 [connection signal="body_entered" from="LvlManager/coleccionable dobón puerta" to="LvlManager" method="_on_coleccionable_dobón_puerta_body_entered"]
 [connection signal="body_entered" from="Caja movible/InteractionArea" to="Caja movible/InteractionArea" method="_on_body_entered"]
