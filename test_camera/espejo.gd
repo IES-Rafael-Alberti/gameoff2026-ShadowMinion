@@ -98,7 +98,7 @@ func _collect_door_lever_triggers(node: Node, result: Array) -> void:
 func _find_node_by_name(node: Node, target: String) -> Node:
 	if node == null:
 		return null
-	if str(node.name).to_lower() == target.to_lower():
+	if str(node.name) == target and "ya_activado" in node:
 		return node
 	for c in node.get_children():
 		var found := _find_node_by_name(c, target)
