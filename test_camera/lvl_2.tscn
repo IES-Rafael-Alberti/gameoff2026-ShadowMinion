@@ -2114,6 +2114,12 @@ acceleration = 25.0
 stop_distance = 0.8
 use_scale_for_movement = true
 
+[node name="AreaLight3D" type="AreaLight3D" parent="Plataformas/first_enemy" unique_id=790213232]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_color = Color(0.8069448, 0.16381851, 0.28483307, 1)
+light_energy = 6.702
+area_size = Vector2(3.5894623, 4.3915644)
+
 [node name="first_enemy2" parent="Plataformas" unique_id=1696870406 instance=ExtResource("1_7rxco")]
 transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, 0.3159555, -0.48746014, -7.4095383)
 patrol_distance = 20.0
@@ -2126,6 +2132,12 @@ acceleration = 25.0
 stop_distance = 0.8
 use_scale_for_movement = true
 
+[node name="AreaLight3D3" type="AreaLight3D" parent="Plataformas/first_enemy2" unique_id=119647749]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 0.25, 0, -0.25, -1.0927847e-08, -0.13565207, 0.0041427016, -0.101091266)
+light_color = Color(0.8069448, 0.16381851, 0.28483307, 1)
+light_energy = 6.702
+area_size = Vector2(3.5894623, 4.3915644)
+
 [node name="first_enemy4" parent="Plataformas" unique_id=124067222 instance=ExtResource("1_7rxco")]
 transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, 0.11651122, -0.37834597, -29.008121)
 patrol_distance = 8.0
@@ -2137,6 +2149,12 @@ base_speed = 1.5
 acceleration = 25.0
 stop_distance = 0.8
 use_scale_for_movement = true
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="Plataformas/first_enemy4" unique_id=203852689]
+transform = Transform3D(0.25, 0, 0, 0, -1.0927847e-08, 0.25, 0, -0.25, -1.0927847e-08, 0.28564167, -0.02313584, -0.4658445)
+light_color = Color(0.8069448, 0.16381851, 0.28483307, 1)
+light_energy = 6.702
+area_size = Vector2(3.5894623, 4.3915644)
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1301385740]
 
@@ -2365,12 +2383,12 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 environment = SubResource("Environment_7rxco")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=38722897]
-transform = Transform3D(-0.014713328, 0.52185345, 0.85290825, 0.4997835, -0.734962, 0.45830947, 0.86602545, 0.43301263, -0.24999996, 0.72847885, 23.419817, -1.6102505)
-light_energy = 0.1
+transform = Transform3D(-0.31210795, 0.8587879, 0.40629068, 0.39062592, -0.27383107, 0.87887883, 0.86602545, 0.43301272, -0.24999993, 0.7284788, -5.9204903, -2.9560642)
+light_energy = 0.2
 shadow_enabled = true
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1553627301]
-transform = Transform3D(-0.3105998, 0.020983666, 0.95030886, 0.008651114, 0.99977744, -0.019248404, -0.9505013, 0.00224261, -0.31071228, 7.9655347, 3.4871845, 7.8442245)
+transform = Transform3D(-0.31059983, 0.020983683, 0.95030916, 0.008651115, 0.9997773, -0.019248446, -0.95050144, 0.0022426683, -0.31071222, 7.9655347, 5.1680803, 8.807758)
 light_energy = 3.318
 shadow_enabled = true
 
@@ -2918,26 +2936,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3885498, 0)
 shape = SubResource("SphereShape3D_8cxyx")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=216142764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.766033, 17.735638, -99.449776)
-size = Vector3(1, 36.81012, 228.38232)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.873882, 10.178707, -99.573654)
+size = Vector3(1, 53.253204, 228.38232)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=89725062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4425888, 0.6694069, 85.89386)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4425869, 9.692528, 72.73871)
 operation = 2
 size = Vector3(4.4228516, 1, 33.397247)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=2146722058]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03988266, -10.194306, 25.485374)
+transform = Transform3D(0.99879664, 0.049042746, 5.2597926e-11, -0.049042746, 0.99879664, 2.143726e-09, 5.260148e-11, -2.1437265e-09, 1, -0.7590084, -9.7661915, 64.87877)
 operation = 2
-size = Vector3(4.4228516, 9.062988, 19.627293)
+size = Vector3(4.4228516, 1.1790771, 11.013021)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=1330265381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.039880753, -10.194306, 25.485374)
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=1752904836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.039878845, 0.17302895, 57.10387)
 operation = 2
 size = Vector3(4.4228516, 9.062988, 19.627293)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D" unique_id=1980256631]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.039876938, -10.194306, -5.4135284)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.039876938, 0.17302895, -5.4135284)
 operation = 2
 size = Vector3(4.4228516, 9.062988, 19.627293)
 
@@ -3010,6 +3028,22 @@ area_size = Vector2(3.7491608, 1.2017422)
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.43034637, 7.6791487, -35.531822)
 light_energy = 16.0
 area_size = Vector2(9.316112, 1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=614195099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.055577, 5.100281, -46.764378)
+light_energy = 0.366
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=966691686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0555778, 4.480377, -62.768044)
+light_energy = 0.366
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1010293142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.055578, 4.480377, -73.21655)
+light_energy = 0.366
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=912695438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.002236, 7.259101, -70.36041)
+light_energy = 0.366
 
 [connection signal="body_entered" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_exited"]
