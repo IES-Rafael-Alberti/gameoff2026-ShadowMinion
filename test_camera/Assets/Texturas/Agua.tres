@@ -1,0 +1,29 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ce2ghdmth7cxh"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_si781"]
+noise_type = 2
+frequency = 0.0161
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krpui"]
+noise = SubResource("FastNoiseLite_si781")
+seamless = true
+as_normal_map = true
+
+[resource]
+cull_mode = 2
+albedo_color = Color(0.15871862, 0.45955056, 0.46883363, 0.16862746)
+metallic = 0.5
+metallic_specular = 0.23
+roughness = 0.4
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_krpui")
+rim_enabled = true
+rim_tint = 0.25
+clearcoat_enabled = true
+clearcoat = 0.07
+clearcoat_roughness = 0.98
+anisotropy = -1.0
+refraction_enabled = true
+refraction_scale = 0.1
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
