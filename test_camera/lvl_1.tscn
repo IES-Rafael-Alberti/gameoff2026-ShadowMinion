@@ -3715,7 +3715,6 @@ material = SubResource("StandardMaterial3D_jyaov")
 
 [node name="Cueva" type="MeshInstance3D" parent="." unique_id=768754025]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, -41.75555, -50)
-visible = false
 mesh = SubResource("ArrayMesh_6mlon")
 
 [node name="ArbolA" type="MeshInstance3D" parent="." unique_id=1343930868]
@@ -4002,7 +4001,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.8
 dialogo = "uid://cxdeh3sqvxl82"
 
 [node name="dialogue_trigger3" parent="." unique_id=108936408 instance=ExtResource("46_w2eqr")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.612776, 1.0394518, -32.92383)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.612776, 1.0394518, -39.625504)
 dialogo = "uid://hiplqfpk7oeh"
 
 [node name="CollisionShape3D" parent="dialogue_trigger3/Area3D" parent_id_path=PackedInt32Array(108936408, 111594991) index="0" unique_id=1008714740]
