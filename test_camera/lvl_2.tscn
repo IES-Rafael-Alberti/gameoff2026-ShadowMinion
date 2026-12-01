@@ -1683,6 +1683,8 @@ uv1_triplanar = true
 [sub_resource type="SphereShape3D" id="SphereShape3D_8cxyx"]
 radius = 1.104815
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_kfo84"]
+
 [node name="lvl 2" type="Node3D" unique_id=1950091141]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
@@ -3025,6 +3027,11 @@ light_energy = 0.366
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.002236, 7.259101, -70.36041)
 light_energy = 0.366
 
+[node name="fall_hazard2" parent="." unique_id=1211858951 instance=ExtResource("19_7gybj")]
+
+[node name="CollisionShape3D" parent="fall_hazard2" index="0" unique_id=2004253590]
+shape = SubResource("BoxShape3D_kfo84")
+
 [connection signal="body_entered" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_exited"]
 [connection signal="body_entered" from="Plataformas/Estanteria 4/InteractionArea" to="Plataformas/Estanteria 4/InteractionArea" method="_on_body_entered"]
@@ -3033,3 +3040,4 @@ light_energy = 0.366
 [connection signal="body_exited" from="Plataformas/Estanteria 5/InteractionArea" to="Plataformas/Estanteria 5/InteractionArea" method="_on_body_exited"]
 
 [editable path="Plataformas ajedrez/level_trigger"]
+[editable path="fall_hazard2"]
