@@ -44,4 +44,5 @@ func _on_detect_object_zone_body_entered(body: Node3D) -> void:
 
 
 func _on_detect_object_zone_body_exited(body: Node3D) -> void:
+	objectIn = false
 	print("Object exit")
