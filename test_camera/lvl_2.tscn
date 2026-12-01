@@ -1781,10 +1781,10 @@ shadow_enabled = true
 [node name="Monedas(llaves)" type="Node" parent="." unique_id=511959831]
 
 [node name="key_example" parent="Monedas(llaves)" unique_id=758486595 groups=["only_in_3d_mode"] instance=ExtResource("8_beans")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.142994, 0.7303064, -2.4500566)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.142994, 0.7303064, -3.108748)
 
 [node name="fall_hazard" parent="." unique_id=1040016836 instance=ExtResource("19_7gybj")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2361467, -8.655119, -71.80441)
+transform = Transform3D(-3.0467018e-07, 0, 1, 0, 1, 0, -6.9700413, 0, -4.371139e-08, 3.236146, -3.9481182, -89.49439)
 
 [node name="pause_menu" parent="." unique_id=291129629 instance=ExtResource("20_jn2u7")]
 
