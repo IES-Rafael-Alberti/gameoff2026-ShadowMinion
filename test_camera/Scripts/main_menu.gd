@@ -22,7 +22,7 @@ func _ready() -> void:
 		efecto.set_anchors_preset(Control.PRESET_TOP_LEFT)
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://lvl_1.tscn")
+	FadeManager.change_scene_with_loading("res://lvl_1.tscn")
 
 func _on_options_pressed() -> void:
 	button_manager.hide()

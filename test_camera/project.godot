@@ -55,17 +55,21 @@ directories/dtl_directory={
 "lvl_3_after_cave": "res://lvl_3_after_cave.dtl",
 "lvl_3_after_going_cave": "res://lvl_3_after_going_cave.dtl",
 "lvl_4_beggining": "res://lvl_4_beggining.dtl",
-"timeline": "res://timeline.dtl"
+"timeline": "res://timeline.dtl",
+"timeline_prueba": "res://timeline_prueba.dtl"
 }
-layout/style_directory={}
+layout/style_directory={
+"": "res://picture_style.tres",
+"picture_style": "res://picture_style.tres"
+}
 variables={
 "folder": {
 "folder_var": ""
 },
 "response": ""
 }
-layout/style_list=[]
-layout/default_style=""
+layout/style_list=["res://picture_style.tres"]
+layout/default_style="res://picture_style.tres"
 glossary/default_case_sensitive=true
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
@@ -99,6 +103,8 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
+animations/join_default="Instant In"
+animations/leave_default="Instant Out"
 
 [editor_plugins]
 
@@ -139,12 +145,12 @@ Jump={
 }
 Sprint={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":114,"location":0,"echo":false,"script":null)
 ]
 }
 ChangePerpective={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":101,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 Dash={
@@ -159,7 +165,7 @@ grapple={
 }
 interact={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":114,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":101,"location":0,"echo":false,"script":null)
 ]
 }
 pause={

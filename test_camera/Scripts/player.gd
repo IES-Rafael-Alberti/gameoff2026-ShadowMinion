@@ -20,7 +20,9 @@ var tween: Tween
 # Solo una parte del impulso del balanceo se conserva al soltar.
 @export var grapple_release_scale: float = 0.9
 @export var grapple_release_drag: float = 6.0
-@export_range(0.0, 1.0, 0.05) var ghost_alpha: float = 0.35
+@export_range(0.0, 1.0, 0.05) var ghost_alpha: float = 0.6
+## Alto en el mundo del PNG que se muestra dentro de las InteractionArea.
+@export_range(0.1, 3.0, 0.1) var interact_prompt_height: float = 1.4
 #@export_group("Balanceo")
 ## Aceleración horizontal que aplicas con izquierda/derecha mientras estás enganchado
 @export var grapple_air_accel : float = 10.0
@@ -72,6 +74,10 @@ var in_maze: bool = false
 
 # Cambio de dimensión: cooldown y aturdimiento con la animación Shift
 @export var mode_switch_cooldown: float = 3.0
+## Cuánto dura el modo 3D manual antes de volver solo a 2D.
+@export var mode_3d_duration: float = 10.0
+## StartShift se corta a los X segundos y entonces entra ShiftForm.
+@export var shift_start_seconds: float = 2.6
 @export var mode_switch_stun_min: float = 1.0
 @export var shift_playback_speed: float = 2.0
 @export var gancho_rod_playback_speed: float = 2.0
@@ -83,6 +89,8 @@ var in_maze: bool = false
 @export var rod_stop_aim_from: float = 1.8
 @export var rod_aim_speed: float = 10.0
 var mode_switch_cooldown_left: float = 0.0
+# Tiempo restante del modo 3D manual (0 = sin temporizador).
+var mode_3d_time_left: float = 0.0
 var stunned_left: float = 0.0
 var rod_tip: Marker3D = null
 var rod_pivot: Node3D = null
@@ -105,6 +113,9 @@ var shift_animation_player: AnimationPlayer = null
 var sfx_jump: AudioStreamPlayer3D
 var sfx_death: AudioStreamPlayer3D
 var sfx_step: AudioStreamPlayer3D
+var sfx_shift_start: AudioStreamPlayer3D
+# Espera a que termine StartShift antes de arrancar ShiftForm.
+var mode3d_music_timer: Timer = null
 var interact_prompt: Sprite3D = null
 var _step_timer: float = 0.0
 const STEP_INTERVAL: float = 0.42
@@ -144,6 +155,13 @@ func _physics_process(delta: float) -> void:
 				_force_dialogue_idle()
 		return
 		
+	# Modo 3D manual: al agotarse el tiempo vuelve solo a 2D.
+	# En el laberinto manda el trigger, así que no se toca.
+	if mode_3d_time_left > 0.0 and movement3DActivated and not in_maze:
+		mode_3d_time_left = maxf(0.0, mode_3d_time_left - delta)
+		if mode_3d_time_left <= 0.0:
+			changeMovementController(true)
+
 	changeMovementController()
 	if movement3DActivated:
 		grapple_release_inertia = false
@@ -389,24 +407,37 @@ func movement2D(delta: float) ->void:
 		
 
 # alternate the movement of the player for 2D and 3D and the camera view
-func changeMovementController() -> void:
+func changeMovementController(force: bool = false) -> void:
 	
 	# Dentro del maze la cámara y el modo 3D los fijan los triggers
 	if in_maze:
 		return
 
-	# Cooldown entre cambios de dimensión (3 s por defecto)
-	if mode_switch_cooldown_left > 0.0:
+	# Cooldown entre cambios de dimensión (3 s por defecto).
+	# force = true lo usa el temporizador de 10 s para volver a 2D.
+	if not force and mode_switch_cooldown_left > 0.0:
 		return
 
-	if not Input.is_action_just_pressed("ChangePerpective"):
+	if not force and not Input.is_action_just_pressed("ChangePerpective"):
+		return
+
+	# El cambio 2D -> 3D solo se permite con los pies en el suelo.
+	# Volver de 3D a 2D sí se puede hacer en el aire.
+	if not movement3DActivated and not is_on_floor():
 		return
 		
 	if camera_manager and camera_manager.has_method("updateCamera"):
 		camera_manager.updateCamera()
+
+	var entering_3d: bool = not movement3DActivated
 		
 	if movement3DActivated:
 		movement3DActivated = false
+		mode_3d_time_left = 0.0
+		if mode3d_music_timer != null:
+			mode3d_music_timer.stop()
+		_stop_sfx(sfx_shift_start)
+		MusicManager.set_3d_mode_music(false)
 		
 		global_position = original_position
 		
@@ -428,6 +459,10 @@ func changeMovementController() -> void:
 			mesh_ghost.visible = false
 	else:
 		movement3DActivated = true
+		# La cuenta atrás empieza con el cambio 2D -> 3D.
+		mode_3d_time_left = mode_3d_duration
+		# Pausa la música ambiente; ShiftForm entra al acabar StartShift.
+		MusicManager.pause_ambient_for_3d()
 		original_position = global_position
 		if animation_player:
 			animation_player.stop()
@@ -447,6 +482,10 @@ func changeMovementController() -> void:
 	# haya reparentado a la raíz de la escena al pasar a 3D.
 	mode_switch_cooldown_left = mode_switch_cooldown
 	current_animation = &""
+	# Solo al cambiar 2D -> 3D, junto con la animación Shift.
+	if entering_3d:
+		_play_sfx(sfx_shift_start)
+		_schedule_shift_form_music()
 	if shift_animation_player != null and shift_animation_player.has_animation(&"player_anims/Shift"):
 		var speed := maxf(shift_playback_speed, 0.01)
 		shift_animation_player.play(&"player_anims/Shift", 0.0, speed)
@@ -483,7 +522,13 @@ func _ready() -> void:
 		global_position = GlobalScript.checkpoint_pos
 		
 	movement3DActivated = false
+	mode_3d_time_left = 0.0
 	original_position = global_position
+
+	# Al cargar/reiniciar el nivel siempre se vuelve a la música ambiente.
+	MusicManager.set_3d_mode_music(false)
+	if mode3d_music_timer != null:
+		mode3d_music_timer.stop()
 	
 	if mesh: 
 		mesh.visible = true
@@ -497,6 +542,7 @@ func _ready() -> void:
 	_setup_rod()
 	_setup_shift_player()
 	_setup_sfx()
+	_setup_mode3d_music_timer()
 	_setup_interact_prompt()
 	
 	# Seguro: si Falling termina antes de tocar suelo, se reinicia desde el frame 0.
@@ -847,18 +893,17 @@ func accion_dash():
 func _setup_interact_prompt() -> void:
 	if interact_prompt != null:
 		return
-	var tex := load("res://Assets/R.png") as Texture2D
+	var tex := load("res://Diseño2D/Botones de Interacción/E PNG INTERACCION.png") as Texture2D
 	if tex == null:
 		return
 	interact_prompt = Sprite3D.new()
 	interact_prompt.name = "InteractPrompt"
 	interact_prompt.texture = tex
-	# Siempre mira a la cámara y se dibuja por encima del personaje/escenario.
+	# Siempre mira a la cámara y se dibuja por encima del escenario.
 	interact_prompt.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	interact_prompt.no_depth_test = true
-	# 1 unidad de alto en el mundo, manteniendo la proporción del PNG.
-	interact_prompt.pixel_size = 1.0 / maxf(float(tex.get_height()), 1.0)
-	interact_prompt.position = Vector3(0.0, 1.6, 0.0)
+	# Alto en el mundo configurable, manteniendo la proporción del PNG.
+	interact_prompt.pixel_size = interact_prompt_height / maxf(float(tex.get_height()), 1.0)
 	interact_prompt.visible = false
 	add_child(interact_prompt)
 
@@ -867,16 +912,61 @@ func _process(_delta: float) -> void:
 	if interact_prompt == null:
 		return
 	# InteractorManager solo mantiene las áreas que contienen de verdad al jugador.
-	var inside_area := InteractorManager.activeAreas.size() > 0
-	interact_prompt.visible = inside_area and not is_dead and not is_in_dialogue and InteractorManager.canInteract
+	var areas: Array = InteractorManager.activeAreas
+	var show_prompt := areas.size() > 0 and not is_dead and not is_in_dialogue and InteractorManager.canInteract
+	interact_prompt.visible = show_prompt
+	if show_prompt:
+		# El PNG se coloca dentro de la InteractionArea más cercana,
+		# no encima del jugador.
+		interact_prompt.global_position = _interaction_area_center(areas[0])
+
+
+func _interaction_area_center(area: Node3D) -> Vector3:
+	# Usar el centro de la CollisionShape3D, no el origen del Area3D
+	# (en lvl_3_2 los nodos están muy desplazados respecto a su shape).
+	for child in area.get_children():
+		if child is CollisionShape3D and child.shape != null:
+			return (child as Node3D).global_position
+	return area.global_position
 
 
 func _setup_sfx() -> void:
 	sfx_jump = _create_sfx_player("SFXJump", "res://Assets/SFX/Jump.mp3")
 	sfx_death = _create_sfx_player("SFXDeath", "res://Assets/SFX/Death.mp3")
 	sfx_step = _create_sfx_player("SFXStep", "res://Assets/SFX/FisherStep.mp3")
-	# Salto más flojo que el resto (0 dB es el volumen original).
+	sfx_shift_start = _create_sfx_player("SFXShiftStart", "res://Assets/SFX/StartShift.mp3")
+	# El cambio de cámara aleja mucho el listener 3D: que suene siempre a
+	# volumen completo, sin atenuarse por distancia.
+	sfx_shift_start.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
+	# Salto y StartShift más flojos (0 dB es el volumen original).
 	sfx_jump.volume_db = -3.0
+	sfx_shift_start.volume_db = -3.0
+
+
+func _setup_mode3d_music_timer() -> void:
+	if mode3d_music_timer != null:
+		return
+	mode3d_music_timer = Timer.new()
+	mode3d_music_timer.name = "Mode3DMusicTimer"
+	mode3d_music_timer.one_shot = true
+	mode3d_music_timer.timeout.connect(_on_mode3d_music_timer_timeout)
+	add_child(mode3d_music_timer)
+
+
+# StartShift suena primero; a los 2.6 s se corta y arranca ShiftForm.
+func _schedule_shift_form_music() -> void:
+	if mode3d_music_timer == null:
+		_stop_sfx(sfx_shift_start)
+		MusicManager.start_3d_form_music()
+		return
+	mode3d_music_timer.start(maxf(shift_start_seconds, 0.05))
+
+
+func _on_mode3d_music_timer_timeout() -> void:
+	# Corta StartShift a los 2.6 s y entra ShiftForm.
+	_stop_sfx(sfx_shift_start)
+	if movement3DActivated and not in_maze:
+		MusicManager.start_3d_form_music()
 
 
 func _create_sfx_player(node_name: String, path: String) -> AudioStreamPlayer3D:
@@ -1048,6 +1138,12 @@ func _force_dialogue_idle() -> void:
 
 func enter_maze_3d() -> void:
 	in_maze = true
+	# En el laberinto el 3D lo controla el trigger, no el temporizador.
+	mode_3d_time_left = 0.0
+	if mode3d_music_timer != null:
+		mode3d_music_timer.stop()
+	_stop_sfx(sfx_shift_start)
+	MusicManager.set_3d_mode_music(true)
 
 	# El trigger manda: aunque ya estuvieras en 3D por la E, va la cámara del maze
 	if camera_manager and camera_manager.has_method("set_inside_3d_camera"):
@@ -1082,6 +1178,11 @@ func exit_maze_2d() -> void:
 	in_maze = false
 	
 	movement3DActivated = false
+	mode_3d_time_left = 0.0
+	if mode3d_music_timer != null:
+		mode3d_music_timer.stop()
+	_stop_sfx(sfx_shift_start)
+	MusicManager.set_3d_mode_music(false)
 	
 	# Usamos la Z que guardamos al entrar al laberinto
 	var new_pos = global_position
