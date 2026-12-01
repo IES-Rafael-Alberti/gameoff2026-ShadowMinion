@@ -2242,7 +2242,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.999489, 1.353095, 31.786118)
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -6.0291977, 1.353095, 28.525501)
 top_level = true
 projection = 1
 size = 10.0
