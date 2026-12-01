@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ca1wshwgurp0e"]
+
+[ext_resource type="Material" uid="uid://ce2ghdmth7cxh" path="res://Assets/Texturas/Agua.tres" id="1_rhggb"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_x4ob8"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="Animation" id="Animation_seble"]
+length = 9.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:surface_material_override/0:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9.79),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.015, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qi1wl"]
+resource_name = "water_animation"
+length = 10.133333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:surface_material_override/0:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10.011832, 10.021832),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7wcun"]
+_data = {
+&"RESET": SubResource("Animation_seble"),
+&"water_animation": SubResource("Animation_qi1wl")
+}
+
+[node name="water" type="Node3D" unique_id=1373633416]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1809790800]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=781392342]
+transform = Transform3D(0.86648154, -0.49908108, 0.011307518, 0.028647069, 0.07232374, 0.99696976, -0.49838653, -0.86353195, 0.07696439, 0, 2.8204203, 22.024096)
+light_energy = 2.513
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2118417481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8454485, 2.847912, -0.25555432)
+mesh = SubResource("SphereMesh_x4ob8")
+surface_material_override/0 = ExtResource("1_rhggb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MeshInstance3D" unique_id=2137672064]
+libraries/ = SubResource("AnimationLibrary_7wcun")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1005575251]
+transform = Transform3D(1, 0, 0, 0, -0.8664661, -0.49923593, 0, 0.49923593, -0.8664661, 0, 13.4906225, -1.5933218)
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1685150545]
+transform = Transform3D(0.9938106, -0.076113015, 0.08091589, 0, 0.7283936, 0.6851589, -0.11108813, -0.68091816, 0.72388536, -1, 7.115672, 25.645958)
+light_energy = 16.0
+area_range = 14.979
