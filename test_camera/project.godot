@@ -46,6 +46,7 @@ directories/dtl_directory={
 "lvl1_beggining": "res://lvl1_beggining.dtl",
 "lvl1_next_to_rocks": "res://lvl1_next_to_rocks.dtl",
 "lvl1_under_rock": "res://lvl1_under_rock.dtl",
+"lvl2_unlock_double_jump": "res://lvl2_unlock_double_jump.dtl",
 "lvl3_after_lever": "res://lvl3_after_lever.dtl",
 "lvl3_begging": "res://lvl3_begging.dtl",
 "lvl3_enter_cave": "res://lvl3_door_lever.dtl",

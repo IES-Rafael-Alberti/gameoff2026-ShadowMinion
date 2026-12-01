@@ -1675,6 +1675,9 @@ refraction_scale = 0.1
 uv1_scale = Vector3(2, 2, 2)
 uv1_triplanar = true
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_8cxyx"]
+radius = 1.104815
+
 [node name="lvl 2" type="Node3D" unique_id=1950091141]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
@@ -1842,12 +1845,12 @@ size = Vector3(1, 0.15771484, 2.0732422)
 material = SubResource("StandardMaterial3D_5avtk")
 
 [node name="PlataformaC2" type="CSGBox3D" parent="Plataformas" unique_id=242283264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009907295, 14.771661, 7.708126)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009907295, 14.276956, 7.708126)
 size = Vector3(1, 0.15771484, 2.0732422)
 material = SubResource("StandardMaterial3D_5avtk")
 
 [node name="PlataformaC3" type="CSGBox3D" parent="Plataformas" unique_id=1553555373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009908637, 15.924289, 4.6392827)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009908637, 15.288211, 4.6392827)
 size = Vector3(1, 0.15771484, 2.0732422)
 material = SubResource("StandardMaterial3D_5avtk")
 
@@ -2851,6 +2854,15 @@ transform = Transform3D(224.99922, 0, 9.094947e-12, 0, 0.5760808, 0, 8.8220986e-
 layers = 2
 size = Vector3(0.06738281, 19.03925, 0.6667589)
 material = SubResource("StandardMaterial3D_wrmy2")
+
+[node name="unlock_double_jump" type="Node3D" parent="." unique_id=494789126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1984774e-06, 21.00531, -27.417969)
+
+[node name="Area3D" type="Area3D" parent="unlock_double_jump" unique_id=1369422310]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="unlock_double_jump/Area3D" unique_id=1453356139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3885498, 0)
+shape = SubResource("SphereShape3D_8cxyx")
 
 [connection signal="body_entered" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_exited"]

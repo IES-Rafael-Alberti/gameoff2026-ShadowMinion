@@ -157,6 +157,15 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.y = minf(velocity.y, 0.0)
 		move_and_slide()
+		# En el aire durante el diálogo, mostrar la caída en vez de la pose de salto congelada.
+		if not is_on_floor():
+			var fall_id := StringName("player_anims/Falling")
+			if not movement3DActivated and animation_player != null and animation_player.current_animation != fall_id and animation_player.has_animation(fall_id):
+				animation_player.play(fall_id, 0.15)
+				current_animation = fall_id
+			elif movement3DActivated and ghost_animation_player != null and ghost_animation_player.current_animation != fall_id and ghost_animation_player.has_animation(fall_id):
+				ghost_animation_player.play(fall_id, 0.15)
+				ghost_current_animation = fall_id
 		# Si no había animación sonando, no hay animation_finished que esperar
 		if dialogue_idle_pending and is_on_floor():
 			var anim: AnimationPlayer = ghost_animation_player if movement3DActivated else animation_player
@@ -213,7 +222,7 @@ func _physics_process(delta: float) -> void:
 			if jumpCount > 1:
 				jumpCount = 1
 	else:
-		jumpCount = 1 if movement3DActivated else 2
+		jumpCount = 1 if movement3DActivated else (2 if GlobalScript.double_jump_unlocked else 1)
 	
 	if stunned_left <= 0.0 and Input.is_action_just_pressed("Jump"):
 		if debugMode:
@@ -560,6 +569,7 @@ func _ready() -> void:
 	_setup_sfx()
 	_setup_mode3d_music_timer()
 	_setup_interact_prompt()
+	_setup_double_jump_unlock()
 	
 	# Seguro: si Falling termina antes de tocar suelo, se reinicia desde el frame 0.
 	if animation_player != null:
@@ -906,6 +916,21 @@ func accion_dash():
 		tween.tween_property(self, "dash_velocity", 0, 0.2).set_ease(Tween.EASE_OUT)
 
 
+func _setup_double_jump_unlock() -> void:
+	if GlobalScript.double_jump_unlocked:
+		return
+	var area := get_tree().current_scene.get_node_or_null("unlock_double_jump/Area3D") as Area3D
+	if area != null and not area.body_entered.is_connected(_on_unlock_double_jump_entered):
+		area.body_entered.connect(_on_unlock_double_jump_entered)
+
+
+func _on_unlock_double_jump_entered(body: Node3D) -> void:
+	if body != self or GlobalScript.double_jump_unlocked:
+		return
+	GlobalScript.double_jump_unlocked = true
+	Dialogic.start("lvl2_unlock_double_jump")
+
+
 func _setup_interact_prompt() -> void:
 	if interact_prompt != null:
 		return
@@ -1084,6 +1109,9 @@ func _set_dialogue_state(active: bool) -> void:
 
 	is_in_dialogue = active
 	if active:
+		# Si estaba subiendo (salto), corta la subida y deja que caiga.
+		if not is_on_floor():
+			velocity.y = minf(velocity.y, 0.0)
 		dialogue_idle_pending = true
 		# Frenamos solo lo horizontal; velocity.y se conserva para caer al suelo.
 		velocity.x = 0

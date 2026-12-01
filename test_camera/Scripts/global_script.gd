@@ -6,6 +6,8 @@ var intro_dialogue_seen: bool = false
 # Diálogos (dialogue_trigger) ya reproducidos; persisten entre muertes y
 # reapariciones en checkpoint para no repetirse.
 var played_dialogs: Array[String] = []
+# Doble salto desbloqueado al entrar en unlock_double_jump (dura todo el juego).
+var double_jump_unlocked: bool = false
 var is_3d_mode: bool = false
 var next_spawn_pos: Vector3 = Vector3.ZERO
 var use_next_spawn: bool = false
