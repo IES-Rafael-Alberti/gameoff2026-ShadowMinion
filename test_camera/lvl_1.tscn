@@ -1055,6 +1055,9 @@ shadow_mesh = SubResource("ArrayMesh_iuisp")
 [sub_resource type="BoxShape3D" id="BoxShape3D_xvop0"]
 size = Vector3(0.665, 8.01, 160.05)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_4htgs"]
+size = Vector3(2, 3.855, 7.8)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11lgr"]
 resource_name = "Seto"
 cull_mode = 2
@@ -1095,9 +1098,6 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_oxqgw")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4htgs"]
-size = Vector3(2, 3.855, 7.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f5mfc"]
 size = Vector3(2, 3.855, 7.8)
@@ -1967,7 +1967,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.39641443, 0.9180717, 0, -0.918071
 script = ExtResource("1_akum8")
 
 [node name="coleccionable dobón puerta" type="Area3D" parent="LvlManager" unique_id=1321635112]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 134.78537, 0.18584514, -1.497076)
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, 135.1668, 1.5057042, -3.4336264)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LvlManager/coleccionable dobón puerta" unique_id=1192192183]
 shape = SubResource("CylinderShape3D_x5umw")
@@ -2037,22 +2037,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
 [node name="Suelos" type="Node" parent="." unique_id=921242454]
 
 [node name="suelo" type="CSGBox3D" parent="Suelos" unique_id=1255041993]
-transform = Transform3D(-1.8358783e-06, 0, -60, 0, 0.1, 0, 42, 0, -2.6226833e-06, 74.573, -29, 4.769)
+transform = Transform3D(-1.4607967e-06, 0, -60, 0, 0.1, 0, 33.41913, 0, -2.6226833e-06, 74.573, -29, 8.613676)
 use_collision = true
 size = Vector3(0.9633789, 582, 2.6015728)
 material = SubResource("StandardMaterial3D_e56j4")
 
 [node name="suelo2" type="CSGBox3D" parent="Suelos" unique_id=33574441]
-transform = Transform3D(-1.8358783e-06, 0, -60, 0, 0.1, 0, 42, 0, -2.6226833e-06, -34.47946, -29.086744, 4.6916785)
+transform = Transform3D(-1.4607967e-06, 0, -60, 0, 0.1, 0, 33.41913, 0, -2.6226833e-06, -34.47946, -29.086744, 8.552152)
 use_collision = true
 size = Vector3(0.9663086, 583.205, 0.88503015)
 material = SubResource("StandardMaterial3D_v5vfr")
 
 [node name="suelo3" type="CSGBox3D" parent="Suelos" unique_id=1410310484]
-transform = Transform3D(-1.8358783e-06, 0, -60, 0, 0.1, 0, 42, 0, -2.6226833e-06, -5.718, -28.99272, 4.671012)
+transform = Transform3D(-1.4607967e-06, 0, -60, 0, 0.1, 0, 33.41913, 0, -2.6226833e-06, -5.7179995, -28.99272, 8.535707)
 use_collision = true
 size = Vector3(0.96728516, 581.1456, 0.078035995)
 material = SubResource("StandardMaterial3D_iytbh")
@@ -2717,7 +2718,7 @@ visible = false
 mesh = SubResource("ArrayMesh_c3elc")
 
 [node name="LamparaC_001" type="MeshInstance3D" parent="Lamparas" unique_id=2025859491]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.145, 0, 1, 0, -4.371139e-08, 13.382151, 4.4887857, -13.040575)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.145, 0, 1, 0, -4.371139e-08, 13.382151, 4.4887857, -5.023965)
 mesh = SubResource("ArrayMesh_v0fgq")
 
 [node name="Muros" type="Node" parent="." unique_id=1529357920]
@@ -2728,10 +2729,15 @@ lock_rotation = true
 freeze = true
 
 [node name="MuroPiedraA2" type="MeshInstance3D" parent="Muros/RigidBody3D" unique_id=1234857890]
-transform = Transform3D(0.3, 0, 0, 0, 4, 0, 0, 0, 80, 0.0071105957, -0.00028944016, 0.00045108795)
+transform = Transform3D(0.3, 0, 0, 0, 4, 0, 0, 0, 80, 8.02372, -0.00028944016, 0.00045013428)
 mesh = SubResource("ArrayMesh_xtwns")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Muros/RigidBody3D" unique_id=1196058101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.8252382, 7.924155, 0, 0)
+shape = SubResource("BoxShape3D_xvop0")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Muros/RigidBody3D" unique_id=1620634335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.3268375, 40.25171, 0, 29.2919)
 shape = SubResource("BoxShape3D_xvop0")
 
 [node name="Arbustos" type="Node" parent="." unique_id=1531925086]
@@ -2740,10 +2746,6 @@ shape = SubResource("BoxShape3D_xvop0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.82, 2.154, -10.842651)
 lock_rotation = true
 freeze = true
-
-[node name="ArbustoD" type="MeshInstance3D" parent="Arbustos/RigidBody3D" unique_id=624054504]
-transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0)
-mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Arbustos/RigidBody3D" unique_id=313307084]
 shape = SubResource("BoxShape3D_4htgs")
@@ -3067,9 +3069,9 @@ freeze = true
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -5.505, 3.288325, -11.014742)
 shape = SubResource("BoxShape3D_nb8pn")
 
-[node name="VallaMetalB5" type="MeshInstance3D" parent="VallasMetalicas/RigidBody3D4" unique_id=1785961003]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -5.505, 4, -10.9939995)
-mesh = SubResource("ArrayMesh_6heee")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="VallasMetalicas/RigidBody3D4" unique_id=1871489692]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 14.566504, -60.994007, 3.288325, 13.313723)
+shape = SubResource("BoxShape3D_nb8pn")
 
 [node name="Rocas" type="Node" parent="." unique_id=373219411]
 
