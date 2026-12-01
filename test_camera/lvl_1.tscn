@@ -2406,10 +2406,10 @@ transform = Transform3D(0.97233164, 0.20786889, 0.106592216, -0.1941223, 0.97280
 use_collision = true
 
 [node name="Caja movible" type="RigidBody3D" parent="." unique_id=375476452]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.740943, 1.5737972, -23.240002)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.63713, 1.5737972, -24.579773)
 lock_rotation = true
 script = ExtResource("2_4snel")
-pushDistance = 1.0
+pushDistance = 5.0
 
 [node name="BoxA" type="MeshInstance3D" parent="Caja movible" unique_id=79772600]
 transform = Transform3D(1.405, 0, 0, 0, 1.405, 0, 0, 0, 1.405, 0, 0, -0.045)
