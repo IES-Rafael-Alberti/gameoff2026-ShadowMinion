@@ -43,7 +43,6 @@
 [ext_resource type="Texture2D" uid="uid://c8faygcqs02mk" path="res://Assets/Texturas/Libros/91LxwU-mKmL.webp" id="41_p88fd"]
 [ext_resource type="Texture2D" uid="uid://cgk5301r31goi" path="res://Assets/Texturas/Libros/91H4e5L1WLL.webp" id="42_bce4a"]
 [ext_resource type="Texture2D" uid="uid://bob8fritgec1i" path="res://Assets/Texturas/Barril/barril-de-vino-de-madera-viejo.webp" id="43_gdv34"]
-[ext_resource type="Material" uid="uid://ce2ghdmth7cxh" path="res://Assets/Texturas/Agua.tres" id="44_m8a37"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8epcf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -1906,6 +1905,55 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lvf0i")
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_si781"]
+noise_type = 2
+frequency = 0.0161
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krpui"]
+noise = SubResource("FastNoiseLite_si781")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4wyy"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
+metallic = 0.5
+metallic_specular = 0.23
+roughness = 0.4
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_krpui")
+rim_enabled = true
+rim_tint = 0.25
+clearcoat_enabled = true
+clearcoat = 0.07
+clearcoat_roughness = 0.98
+anisotropy = -1.0
+refraction_enabled = true
+refraction_scale = 0.1
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uc0d5"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
+metallic = 0.5
+metallic_specular = 0.23
+roughness = 0.4
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_krpui")
+rim_enabled = true
+rim_tint = 0.25
+clearcoat_enabled = true
+clearcoat = 0.07
+clearcoat_roughness = 0.98
+anisotropy = -1.0
+refraction_enabled = true
+refraction_scale = 0.1
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+
 [node name="lvl 3" type="Node3D" unique_id=679953761]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
@@ -3056,13 +3104,13 @@ mesh = SubResource("ArrayMesh_ampbj")
 transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e-08, 0, -1, -26.246002, -13.679007, 65.47487)
 layers = 3
 size = Vector3(109.45027, 19.03925, 65.07635)
-material = ExtResource("44_m8a37")
+material = SubResource("StandardMaterial3D_y4wyy")
 
 [node name="suelo4" type="CSGBox3D" parent="Agua" unique_id=1801605945]
-transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e-08, 0, -1, 37.71673, 135.2875, 55.46618)
+transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e-08, 0, -1, 37.71673, 149.55743, 55.743675)
 layers = 3
-size = Vector3(74.812515, 32.384857, 21.487104)
-material = ExtResource("44_m8a37")
+size = Vector3(74.812515, 12.422447, 21.487104)
+material = SubResource("StandardMaterial3D_uc0d5")
 
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]
