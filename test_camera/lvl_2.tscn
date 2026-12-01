@@ -2229,7 +2229,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052000318, 2.2003832, 7.267
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1232808268]
 physics_interpolation_mode = 1
-transform = Transform3D(0.5224985, 0, 0.8526402, 0, 1, 0, -0.8526402, 0, 0.5224985, 2.6902447, 3.2003832, 7.541932)
+transform = Transform3D(1, 0, 0, 0, 0.9999915, 0, 0, 0, 0.9999915, -7.2672853, 3.2003832, 8.051991)
 top_level = true
 projection = 1
 size = 10.0
