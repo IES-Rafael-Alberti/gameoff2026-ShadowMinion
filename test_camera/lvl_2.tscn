@@ -1612,7 +1612,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052000318, 2.2003832, 7.267
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1232808268]
 physics_interpolation_mode = 1
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.051991, 3.2003832, 7.267285)
+transform = Transform3D(1, 0, 0, 0, 0.9999915, 0, 0, 0, 0.9999915, -7.2672853, 3.2003832, 8.051991)
 top_level = true
 projection = 1
 size = 10.0
@@ -1637,6 +1637,8 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_tmnqu")
 camera_3d_resource = SubResource("Resource_vbeg1")
 follow_offset = Vector3(0, 1, 7)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="OutsideCamera" type="Node3D" parent="CameraManager" unique_id=1040067592 node_paths=PackedStringArray("follow_target")]
@@ -1648,6 +1650,8 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_22vjt")
 camera_3d_resource = SubResource("Resource_t0ydl")
 follow_offset = Vector3(0, 9.25, 6.5)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="InsideCamera" type="Node3D" parent="CameraManager" unique_id=1361394772]
