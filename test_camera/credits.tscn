@@ -31,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_c1t8d")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 6
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
