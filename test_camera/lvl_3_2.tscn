@@ -2395,7 +2395,7 @@ size = Vector3(180.18738, 0.123046875, 6.7217865)
 transform = Transform3D(-2.642361e-10, 3.1896785e-09, 0.0030038687, -4.2570656e-12, 0.08982422, -0.004560444, -0.0030000017, -6.287413e-06, 3.1930827e-07, -14.903526, 16.727129, -112.926285)
 
 [node name="checkpoint" parent="ganchos" unique_id=1413297851 instance=ExtResource("1_xha53")]
-transform = Transform3D(-1.9230771, 0, -1.6812066e-07, 0, 1.9230771, 0, 1.6812066e-07, 0, -1.9230771, 27.34307, 310.66846, -113.77464)
+transform = Transform3D(-1.9230771, 0, -1.6812061e-07, 0, 1.9230771, 0, 1.6812061e-07, 0, -1.9230771, 30.038103, 308.83917, -113.77464)
 
 [node name="fall_hazard" parent="ganchos" unique_id=1040016836 instance=ExtResource("2_vu8nk")]
 transform = Transform3D(-1.9230771, 0, -1.6812069e-07, 0, 1.9230771, 0, 1.6812069e-07, 0, -1.9230771, 86.80392, -33.733845, -104.58095)
@@ -2818,7 +2818,7 @@ shape = SubResource("ConcavePolygonShape3D_36mxk")
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_1c1li")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.45794, 1.668396, -61.9115)
 
-[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=1729494501]
+[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=382262127]
 bones/0/position = Vector3(0.07998321, -1.0989374, -3.0517577e-07)
 bones/0/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
 bones/1/position = Vector3(-0.017856307, 0.7159206, 1.29880856e-17)
@@ -2949,23 +2949,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.084469, -5.6327515, 27.855
 shape = SubResource("SphereShape3D_jyaov")
 
 [node name="punto_destino" type="Marker3D" parent="entrar_cueva" unique_id=986545235]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7054739, 162.14769, -22.636093)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.56963, 160.59953, -22.636093)
 
 [node name="salir_cueva" type="Node3D" parent="." unique_id=676159990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.845331, 0, 6.8586064e-07)
 script = ExtResource("9_a43gq")
 
 [node name="InteractionArea" type="Area3D" parent="salir_cueva" unique_id=907706980]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.28174, -9.698364, 5.5322653e-06)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.780006, -9.698364, 3.8273693e-06)
 script = ExtResource("8_cs12r")
 metadata/_custom_type_script = "uid://dkpdv1vixkxij"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="salir_cueva/InteractionArea" unique_id=1882298688]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.420265, 174.87524, -61.494946)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.822357, 175.14148, -61.49494)
 shape = SubResource("SphereShape3D_l7s6d")
 
 [node name="punto_destino" type="Marker3D" parent="salir_cueva" unique_id=2121100621]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4819522, 4.080187, -62.17662)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4819522, 3.9436803, -62.17662)
 
 [node name="Trampilla2" type="MeshInstance3D" parent="salir_cueva" unique_id=1120553520]
 transform = Transform3D(0.72, 0, 0, 0, 0.04, 0, 0, 0, 0.17, -73.67617, 166.73976, -61.90141)
@@ -3020,7 +3020,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 21.07272, -23.950825, -53.031
 mesh = SubResource("ArrayMesh_x1idt")
 
 [node name="dialogue_trigger" parent="." unique_id=56123754 instance=ExtResource("32_svrr3")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11.613964, 160.58328, -61.50858)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.45628, 160.58328, -63.27427)
 dialogo = "uid://dj1r8wr0mbjr0"
 
 [node name="dialogue_trigger2" parent="." unique_id=133248273 instance=ExtResource("32_svrr3")]
@@ -3028,7 +3028,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 61.1
 dialogo = "uid://bqqfiri82kbmm"
 
 [node name="dialogue_trigger3" parent="." unique_id=662745750 instance=ExtResource("32_svrr3")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.30776, 2.9124146, -61.97472)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.381212, 2.903039, -61.96224)
 dialogo = "uid://cvxlch86h3i55"
 
 [node name="Pinchos" type="Node" parent="." unique_id=492783326]
