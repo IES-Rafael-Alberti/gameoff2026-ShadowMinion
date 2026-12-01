@@ -10,8 +10,9 @@ seamless = true
 as_normal_map = true
 
 [resource]
+transparency = 1
 cull_mode = 2
-albedo_color = Color(0.15871862, 0.45955056, 0.46883363, 0.16862746)
+albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
 metallic = 0.5
 metallic_specular = 0.23
 roughness = 0.4

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c6notasypvblo" path="res://interaction/interaction area/interaction_area.tscn" id="2_t0ydl"]
 [ext_resource type="Script" uid="uid://b338xlofghkv" path="res://Scripts/cameraManager.gd" id="3_bmf8x"]
 [ext_resource type="Texture2D" uid="uid://cemawk0g8racb" path="res://Assets/Texturas/Suelos y paredes/Wood2.jpg" id="3_m6w8g"]
+[ext_resource type="Material" uid="uid://ce2ghdmth7cxh" path="res://Assets/Texturas/Agua.tres" id="3_op28j"]
 [ext_resource type="Script" uid="uid://dkpdv1vixkxij" path="res://Scripts/interactionArea.gd" id="3_t0ydl"]
 [ext_resource type="Script" uid="uid://cs6sh2ufs5bdt" path="res://Scripts/estanteria_3.gd" id="4_0a5a2"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_7rxco"]
@@ -1567,6 +1568,44 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_jeg4r")
 
+[sub_resource type="Animation" id="Animation_tsttd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Paredes, suelo etc/suelo3:material:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jeg4r"]
+resource_name = "agua"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Paredes, suelo etc/suelo3:material:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.005, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m15yq"]
+_data = {
+&"RESET": SubResource("Animation_tsttd"),
+&"agua": SubResource("Animation_jeg4r")
+}
+
 [node name="lvl 2" type="Node3D" unique_id=1950091141]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
@@ -1580,7 +1619,7 @@ size = Vector3(1.0153809, 20.047005, 0.73129296)
 material = SubResource("StandardMaterial3D_7gybj")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Paredes, suelo etc/suelo" unique_id=1876187970]
-transform = Transform3D(0.25, 0, -1.3322676e-15, 0, 4, 0, 2.4424907e-15, 0, 0.016, -0.001967783, 0.10987091, 0.2463176)
+transform = Transform3D(0.24947141, 0, -1.7763568e-15, 0, 3.9915426, 0, 2.6645353e-15, 0, 0.01596617, -0.001967783, 0.10987091, 0.2463176)
 operation = 2
 radius = 4.269513
 radial_segments = 10
@@ -1597,6 +1636,12 @@ material = SubResource("StandardMaterial3D_i672b")
 transform = Transform3D(0.99999857, 0, 1.2789769e-13, 0, 0.9999998, 0, 2.3092639e-14, 0, 1, -0.010509438, -16.88711, -1.0291007)
 size = Vector3(1.0153809, 20.047005, 1.312603)
 material = SubResource("StandardMaterial3D_evu1o")
+
+[node name="suelo3" type="CSGBox3D" parent="Paredes, suelo etc" unique_id=470187281]
+transform = Transform3D(0.99999857, 0, 1.2789769e-13, 0, 0.9999998, 0, 2.3092639e-14, 0, 1, -0.010509438, -9.210068, -1.0291007)
+layers = 3
+size = Vector3(1.0153809, 19.03925, 1.312603)
+material = ExtResource("3_op28j")
 
 [node name="checkpoint" parent="Paredes, suelo etc" unique_id=1413297851 instance=ExtResource("1_upqqq")]
 transform = Transform3D(-2.9140925e-09, 0, 0.06666664, 0, 1.3175229, 0, -0.014285714, 0, -6.2444805e-10, 0.012268022, 6.692097, -0.44002324)
@@ -1694,6 +1739,12 @@ shape = SubResource("ConcavePolygonShape3D_op28j")
 [node name="ParedInferior1" type="MeshInstance3D" parent="Paredes, suelo etc" unique_id=1640571154]
 transform = Transform3D(0.013333333, 0, 0, 0, 13.17523, 0, 1.3877788e-17, 0, 1.0285715, -0.5076666, -10.039701, -0.66002065)
 mesh = SubResource("ArrayMesh_qrltd")
+
+[node name="suelo4" type="CSGBox3D" parent="." unique_id=1138313927]
+transform = Transform3D(14.99995, 0, 4.5474735e-13, 0, 0.7589999, 0, 3.2969183e-12, 0, 11.780155, -0.16706757, -7.8292856, -0.36639452)
+layers = 2
+size = Vector3(1.0153809, 19.03925, 1.312603)
+material = ExtResource("3_op28j")
 
 [node name="Plataformas" type="CSGCombiner3D" parent="." unique_id=130011317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.401997e-09, 2.6411412, -6.7762375)
@@ -2706,6 +2757,13 @@ mesh = SubResource("ArrayMesh_cys4i")
 [node name="AlmejaCerradaGrande5" type="MeshInstance3D" parent="Pinchos" unique_id=1136635094]
 transform = Transform3D(-1.931881, 0.31451064, 0.4109979, 0.49722564, 1.5684943, 1.136922, -0.14353693, 1.2003782, -1.5932635, 77.17917, -5.805903, -5.338163)
 mesh = SubResource("ArrayMesh_cys4i")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1056094604]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=578510360]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1356962588]
+libraries/ = SubResource("AnimationLibrary_m15yq")
 
 [connection signal="body_entered" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_exited"]

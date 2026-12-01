@@ -1,39 +1,14 @@
 [gd_scene format=3 uid="uid://ca1wshwgurp0e"]
 
+[ext_resource type="Material" uid="uid://ce2ghdmth7cxh" path="res://Assets/Texturas/Agua.tres" id="1_rhggb"]
+
 [sub_resource type="SphereMesh" id="SphereMesh_x4ob8"]
 radius = 5.0
 height = 10.0
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_si781"]
-noise_type = 2
-frequency = 0.0161
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krpui"]
-noise = SubResource("FastNoiseLite_si781")
-seamless = true
-as_normal_map = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kddjp"]
-cull_mode = 2
-albedo_color = Color(0.15871862, 0.45955056, 0.46883363, 0.16862746)
-metallic = 0.5
-metallic_specular = 0.23
-roughness = 0.4
-normal_enabled = true
-normal_texture = SubResource("NoiseTexture2D_krpui")
-rim_enabled = true
-rim_tint = 0.25
-clearcoat_enabled = true
-clearcoat = 0.07
-clearcoat_roughness = 0.98
-anisotropy = -1.0
-refraction_enabled = true
-refraction_scale = 0.1
-uv1_scale = Vector3(2, 2, 2)
-uv1_triplanar = true
-
 [sub_resource type="Animation" id="Animation_seble"]
-length = 0.001
+length = 9.8
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -41,10 +16,10 @@ tracks/0/path = NodePath(".:surface_material_override/0:uv1_offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 9.79),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(1.015, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_qi1wl"]
@@ -81,7 +56,7 @@ light_energy = 2.513
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2118417481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8454485, 2.847912, -0.25555432)
 mesh = SubResource("SphereMesh_x4ob8")
-surface_material_override/0 = SubResource("StandardMaterial3D_kddjp")
+surface_material_override/0 = ExtResource("1_rhggb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MeshInstance3D" unique_id=2137672064]
 libraries/ = SubResource("AnimationLibrary_7wcun")
