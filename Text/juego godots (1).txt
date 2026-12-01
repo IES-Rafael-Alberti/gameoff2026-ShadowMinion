@@ -1,15 +1,8 @@
-el reloj de bolsillo se ira actualizando 
 
-Cuadros de diálogo:
 
-Inicio del juego:
--Pescar, esa sensación de libertad. La caña, la calma, la satisfacción de un trabajo bien hecho..
-- Y finalmente la recompensa de una gran paciencia y de un trabajo bien hecho.
+------------------------------------------------------------------------------
 
-- Que-....
-
-*en un fundido negro*
-- Adelante, recoge mi tesoro. Eres el elegido.
+- Adelante, recoge mi tesoro que yo no puedo. Eres el elegido.
 
 
 lvl 1:
@@ -17,8 +10,11 @@ lvl 1:
 *se desvela el mapa*
 -Y yo que pensaba que mi vida por fin seria tranquila, porque me tiene que tocar a mi. 
 
-*encuentro con caja 1* 
--Pulsa barra espaciadora para saltar.
+*delante de la cancela*
+-Pulsa espacio para saltar
+
+*cuando te pones al lado de la roca tras la caja* 
+M.Row -Te voy a abrir una nueva dimensión, pulsa "shift" para mover esa caja.
 
 *cuando subes al muro-arbusto*
 Caronte/gusano: -quieres descubrir un nuevo mundo? "pulsa shift" y cógeme eso, yo te muevo la plataforma.
@@ -29,6 +25,8 @@ Caronte/gusano: -quieres descubrir un nuevo mundo? "pulsa shift" y cógeme eso, 
 
 *al entrar al segundo nivel*
 -porque tengo que pasar por esto...
+
+*cuando veas oportuno necesario el doble salto*
 
 *frente al gancho*
 -ya te has dado cuenta que te estoy dejando hacer cosas que no podías verdad?, anda usa tu caña con "X" y avanza el gancho a ver si puedes.
@@ -69,7 +67,7 @@ lvl 3
 
 *que es esto ahora...*
 
--tu sigue, yo te ayudare a seguir avanzando, por ahora te voy a dejar salatr
+-tu sigue, yo te ayudare a seguir avanzando, por ahora te voy a dejar saltar
 
 *tras bajar por la trampilla*
 -que sitio mas lúgubre
@@ -86,7 +84,7 @@ gusano: -no tiene que tener sentido
 *al interactuar con el espejo*
 -para que se supone que necesitas que recoja todas estas monedas
 
-gusano:- son doblones, y el tuyo lo tengo yo ahora mismo
+gusano:- son doblones, y el tuyo lo acabaré teniendo tambien
 
 -como?
 
@@ -97,24 +95,6 @@ gusano:-continua
 -como se supone que estoy al lado de la entrada?
 
 gusano:- ya te he dicho que no tiene porque tener sentido para ti
-
-*al llegar a las plataformas en orden*
-
-gusano:- que sepas que si pulsas "x" después de "shift" deberías ser capaz de cambiar el lugar al que regresas.
-
--esa información me habría sido útil antes...
-
-lvl 4
-
-*al aparecer*
-
--oye esto parece infinito, no puedes llevarme hacia allí directamente?
-
-"gusano" -tienes que continuar el camino, ni siquiera yo puedo hacer eso aquí.
-
--pues vaya...
-
-"gusano" -no te preocupes pulsa "x" para hacer un "dash".
 
 *al llegar a la puerta de final de nivel*
 
@@ -136,11 +116,9 @@ gusano: -ha llegado el momento, dame tu moneda.
 
 gusano: -en tu ojo
 
-cinematica
+*cinematica*
 
 gusano: muy bien, ya puedes pasar
-
-cinematica jano
 
 *al acercarte al arbol o el ataud e interaccionar*
 
@@ -150,14 +128,18 @@ cinematica jano
 
 -no parece que se abra.
 
-*al interactuar con la estantería*
+*al interactuar con el cuadro*
 
 -"germinar de una semilla, ese tramo de idea a dibujo, plasmar en el vacío del caos la complejidad de la vida, el orden, el cosmos."
 
 -que se supone que me está contando?
 
 *elección*
+
 -aparecer -crear -nacer
+
+gusano *emujame hasta el árbol*
+
 
 *al interactuar con el árbol*
 
@@ -181,7 +163,10 @@ que se supone que tengo que contestar?
 
 *insertar texto*
 
+gusano: -sigue empujandome
+
 *al interactuar con el ataud*
+
 en el mundo no existe mas que un cambio inmutable.
 
 *elección*
@@ -192,14 +177,25 @@ en el mundo no existe mas que un cambio inmutable.
 
 -no abre?
 
+-esta tampoco?
+
+-ni esta?
+
 *al haber intentado las 3*
 
-gusano -es momento de volver
+gusano -es momento de volver por donde hemos venido.
 
-*al volver a la puerta por la que entramos*
+*pasas por el bote de vuelta*
 
-gusano -Por fin, eres mio
+gusano: -aqui tienes tu alma de vuelta, ahora vuelve por la trampilla
 
+*cinemática*
+
+prota: -uohh con que era esto.... espera, que haces...
+
+*aparece el png del gusano*
+
+*pantalla de créditos*
 
 
 
