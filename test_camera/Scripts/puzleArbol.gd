@@ -16,12 +16,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _on_interact()->void:
-	if ridle:
+	if ridle or not objectIn:
 		print("return")
 		return
-		
-	print("not return")
-	await Dialogic.start("lvl5Arbol")
+	
+	elif objectIn:	
+		print("not return")
+		await Dialogic.start("lvl5Arbol")
 
 func _on_dialogic_signal(arg: String)->void:
 	if arg == "lvl5Arbol":
@@ -37,6 +38,7 @@ func _on_dialogic_signal(arg: String)->void:
 
 func _on_detect_object_zone_body_entered(body: Node3D) -> void:
 	object.freeze = true
+	objectIn = true
 	print("object enter")
 
 
