@@ -75,7 +75,7 @@ var in_maze: bool = false
 # Cambio de dimensión: cooldown y aturdimiento con la animación Shift
 @export var mode_switch_cooldown: float = 3.0
 ## Cuánto dura el modo 3D manual antes de volver solo a 2D.
-@export var mode_3d_duration: float = 10.0
+@export var mode_3d_duration: float = 17.0
 ## StartShift se corta a los X segundos y entonces entra ShiftForm.
 @export var shift_start_seconds: float = 2.6
 @export var mode_switch_stun_min: float = 0.5
@@ -128,6 +128,15 @@ var fixedZ: float
 var debugMode = false
 
 func _physics_process(delta: float) -> void:
+	# Mientras la pantalla de carga esté visible, el jugador no se mueve.
+	if FadeManager.is_loading:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		move_and_slide()
+		return
+
 	mode_switch_cooldown_left = maxf(0.0, mode_switch_cooldown_left - delta)
 	stunned_left = maxf(0.0, stunned_left - delta)
 	if stunned_left <= 0.0 and shift_animation_player != null and shift_animation_player.is_playing():
@@ -493,6 +502,10 @@ func changeMovementController(force: bool = false) -> void:
 		stunned_left = clip.length / speed
 	else:
 		stunned_left = mode_switch_stun_min
+
+	# Al volver a 2D el mareo dura 2 s más.
+	if not entering_3d:
+		stunned_left += 2.0
 
 func _ready() -> void:
 	

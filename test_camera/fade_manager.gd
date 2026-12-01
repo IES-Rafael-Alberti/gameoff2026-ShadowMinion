@@ -24,6 +24,7 @@ var _busy := false
 var _auto_fade_in := false
 var _loading_waiting_for_input := false
 var _loading_dismiss_requested := false
+var is_loading := false
 
 
 func _ready() -> void:
@@ -175,6 +176,7 @@ func _show_loading(path: String) -> void:
 
 	_loading.modulate.a = 0.0
 	_loading.visible = true
+	is_loading = true
 
 
 func _fade_loading(to_alpha: float, duration: float) -> void:
@@ -191,6 +193,7 @@ func _hide_loading() -> void:
 	if _loading.visible:
 		await _fade_loading(0.0, LOADING_FADE_DURATION)
 	_loading.visible = false
+	is_loading = false
 
 
 ## Hace fade out, ejecuta la acción (recargar/scene change) y hace fade in

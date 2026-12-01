@@ -49,7 +49,7 @@ func _onInteract():
 		print("back colliding")
 	
 	if right_ray_cast.is_colliding() or left_ray_cast.is_colliding() or front_ray_cast.is_colliding() or back_ray_cast.is_colliding():
-		SfxManager.play(SfxManager.PUSH_BOX)
+		SfxManager.play_push_box()
 
 	if right_ray_cast.is_colliding() or left_ray_cast.is_colliding():
 		#lerp(self.linear_velocity, self.linear_velocity + pushDirection, 0.5)

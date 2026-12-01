@@ -7,6 +7,7 @@ extends CanvasLayer
 
 func _ready() -> void:
 	settings_menu.closed.connect(_on_settings_closed)
+	MusicManager.play_main_menu_music()
 	
 	 
 	
@@ -22,16 +23,17 @@ func _ready() -> void:
 		efecto.set_anchors_preset(Control.PRESET_TOP_LEFT)
 
 func _on_start_pressed() -> void:
-	SfxManager.play(SfxManager.CLICK)
+	SfxManager.play_click()
+	MusicManager.stop_main_menu_music()
 	FadeManager.change_scene_with_loading("res://lvl_1.tscn", 1.0, true)
 
 func _on_options_pressed() -> void:
-	SfxManager.play(SfxManager.CLICK)
+	SfxManager.play_click()
 	button_manager.hide()
 	settings_menu.open()
 
 func _on_exit_pressed() -> void:
-	SfxManager.play(SfxManager.CLICK)
+	SfxManager.play_click()
 	get_tree().quit()
 
 func _on_settings_closed() -> void:

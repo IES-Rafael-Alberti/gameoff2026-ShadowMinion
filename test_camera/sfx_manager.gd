@@ -26,6 +26,10 @@ func _ready() -> void:
 	call_deferred("_connect_dialogic")
 
 
+const CLICK_VOLUME_DB := -7.0
+const MENU_VOLUME_DB := -9.0
+const PUSH_BOX_VOLUME_DB := -6.0
+
 func play(sfx_name: String, volume_db: float = 0.0) -> void:
 	var stream := _get_stream(sfx_name)
 	if stream == null:
@@ -39,6 +43,18 @@ func play(sfx_name: String, volume_db: float = 0.0) -> void:
 	_players.append(player)
 	player.finished.connect(_on_player_finished.bind(player))
 	player.play()
+
+
+func play_click() -> void:
+	play(CLICK, CLICK_VOLUME_DB)
+
+
+func play_menu() -> void:
+	play(MENU_OPEN_CLOSE, MENU_VOLUME_DB)
+
+
+func play_push_box() -> void:
+	play(PUSH_BOX, PUSH_BOX_VOLUME_DB)
 
 
 func _get_stream(sfx_name: String) -> AudioStreamMP3:

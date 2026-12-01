@@ -25,6 +25,7 @@ func _input(event: InputEvent) -> void:
 	if settings_menu.visible:
 		return
 	if Input.is_action_just_pressed("pause"):
+		SfxManager.play_menu()
 		set_paused(not get_tree().paused)
 		#if get_tree().paused:
 			#visible = false
@@ -44,7 +45,6 @@ func set_paused(is_paused: bool) -> void:
 	if f != null:
 		f.visible = not is_paused
 	if state_changed:
-		SfxManager.play(SfxManager.MENU_OPEN_CLOSE)
 		if is_paused:
 			MusicManager.play_pause_music()
 		else:
@@ -69,12 +69,12 @@ func _find_screen_filter() -> CanvasItem:
 
 
 func _on_resume_pressed() -> void:
-	SfxManager.play(SfxManager.CLICK)
+	SfxManager.play_click()
 	set_paused(false)
 
 
 func _on_return_to_last_checkpoint_pressed() -> void:
-	SfxManager.play(SfxManager.CLICK)
+	SfxManager.play_click()
 	set_paused(false)
 	
 	var player = get_tree().get_first_node_in_group("player")
@@ -84,14 +84,14 @@ func _on_return_to_last_checkpoint_pressed() -> void:
 
 
 func _on_return_to_title_screen_pressed() -> void:
-	SfxManager.play(SfxManager.CLICK)
+	SfxManager.play_click()
 	set_paused(false) 
 	FadeManager.change_scene("res://Scenes/main_menu.tscn")
 
 
 
 func _on_options_pressed() -> void:
-	SfxManager.play(SfxManager.CLICK)
+	SfxManager.play_click()
 	color_rect.hide()
 	settings_menu.open()
 
