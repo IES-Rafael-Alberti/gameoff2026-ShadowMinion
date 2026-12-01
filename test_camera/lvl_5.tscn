@@ -1989,6 +1989,35 @@ size = Vector3(0.68051565, 1.2139893, 0.64268064)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jg31g"]
 size = Vector3(0.66656494, 1.2159424, 0.6477051)
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fay8q"]
+noise_type = 2
+frequency = 0.0161
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krpui"]
+noise = SubResource("FastNoiseLite_fay8q")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iw66y"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
+metallic = 0.5
+metallic_specular = 0.23
+roughness = 0.4
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_krpui")
+rim_enabled = true
+rim_tint = 0.25
+clearcoat_enabled = true
+clearcoat = 0.07
+clearcoat_roughness = 0.98
+anisotropy = -1.0
+refraction_enabled = true
+refraction_scale = 0.1
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+
 [node name="lvl 5" type="Node3D" unique_id=796736418]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
@@ -2008,7 +2037,7 @@ script = ExtResource("1_43e0g")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1428436002]
 physics_interpolation_mode = 1
-transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 1, -9.740151, 1.9731967, 26.077)
+transform = Transform3D(0.809017, 0, 0.58778524, 0, 1, 0, -0.58778524, 0, 0.809017, -5.8440905, 1.9731967, 15.646202)
 top_level = true
 projection = 1
 size = 8.0
@@ -2083,10 +2112,10 @@ operation = 2
 size = Vector3(1.3903198, 1, 1.2914429)
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=895785235]
-transform = Transform3D(0.9999984, 0, -2.2382096e-12, 0, 10, 0, 2.2382096e-12, 0, 0.9999984, -54.654606, -32.931557, -7.9069753)
+transform = Transform3D(0.9999984, 0, -2.2382096e-12, 0, 10, 0, 2.2382096e-12, 0, 0.9999984, -54.431217, -32.931557, -7.9069753)
 operation = 2
 use_collision = true
-size = Vector3(51.790047, 6.5654297, 34.788326)
+size = Vector3(51.343266, 6.5654297, 34.788326)
 material = SubResource("StandardMaterial3D_q0ktd")
 
 [node name="Estanteria 1" type="CSGCombiner3D" parent="." unique_id=917332602]
@@ -2206,7 +2235,7 @@ mesh = SubResource("BoxMesh_jyaov")
 libraries/ = SubResource("AnimationLibrary_ynq33")
 
 [node name="CuadroAmanecer" type="MeshInstance3D" parent="." unique_id=950455879]
-transform = Transform3D(3.4449669e-15, -7.881161e-08, 3.2229996, -1.803, -7.881163e-08, 1.1353807e-21, 7.881162e-08, -1.8029997, -1.4088175e-07, -44.66774, 18.487783, 9.186987)
+transform = Transform3D(4.524506e-15, -1.0350857e-07, 4.24, -2.368, -1.0350857e-07, 5.1336974e-21, 1.0350857e-07, -2.368, -1.8533629e-07, -44.66774, 19.32126, 9.186987)
 mesh = SubResource("ArrayMesh_5xncm")
 
 [node name="puzleCuadroVida" type="Node3D" parent="." unique_id=524425302]
@@ -2731,7 +2760,7 @@ transform = Transform3D(3.016086e-08, 0, -0.545, 0, 0.3, 0, 0.23, 0, 7.146812e-0
 mesh = SubResource("ArrayMesh_v8bhp")
 
 [node name="CuadroB" type="MeshInstance3D" parent="Mobiliario" unique_id=659022742]
-transform = Transform3D(-1.7196168e-14, 2.6200604e-07, -1.998, -3, -8.733535e-08, -2.3461476e-22, -1.3113416e-07, 1.998, 2.6200604e-07, 71.9987, 20.55776, -9.194115)
+transform = Transform3D(-6.40223e-15, 9.799627e-08, -1.298, -1.94, -5.673738e-08, 5.5035743e-22, -8.480009e-08, 1.298, 9.799627e-08, 71.9987, 19.710703, -9.194115)
 mesh = SubResource("ArrayMesh_6un0b")
 
 [node name="AlfombraB" type="MeshInstance3D" parent="Mobiliario" unique_id=399536314]
@@ -2843,6 +2872,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.484575, 0.44924927, 6.7953
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1323390757]
 transform = Transform3D(0.8241262, 0, 0.56640625, 0, 1, 0, -0.56640625, 0, 0.8241262, -0.09657383, 0.10797119, -0.0022068024)
 shape = SubResource("BoxShape3D_jg31g")
+
+[node name="suelo4" type="CSGBox3D" parent="." unique_id=1735873950]
+transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e-08, 0, -1, -12.0059185, -29.525978, -3.5029345)
+layers = 3
+size = Vector3(33.42724, 57.888996, 44.238106)
+material = SubResource("StandardMaterial3D_iw66y")
 
 [connection signal="body_entered" from="OBJETO MOVIBLE PUZLE VIDA MUERTE/InteractionArea" to="OBJETO MOVIBLE PUZLE VIDA MUERTE/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="OBJETO MOVIBLE PUZLE VIDA MUERTE/InteractionArea" to="OBJETO MOVIBLE PUZLE VIDA MUERTE/InteractionArea" method="_on_body_exited"]
