@@ -45,7 +45,6 @@
 [ext_resource type="Texture2D" uid="uid://v3p8dnn11v3s" path="res://Assets/Texturas/Cueva/dark_rock_02_diff_1k.jpg" id="43_oek2m"]
 [ext_resource type="Texture2D" uid="uid://ybthwnop163j" path="res://Assets/Texturas/Arbol/7462db32c7f50d69322cab37e8b2c381.webp" id="44_o2311"]
 [ext_resource type="Texture2D" uid="uid://8hnjnk5eqdbu" path="res://Assets/Texturas/Ladder/il_1588xN.6664743474_5f6r.webp" id="45_v0fgq"]
-[ext_resource type="Material" uid="uid://ce2ghdmth7cxh" path="res://Assets/Texturas/Agua.tres" id="46_w2eqr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t6wp4"]
 
@@ -2153,6 +2152,35 @@ size = Vector3(2.0000002, 2.0000002, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_sk15t"]
 size = Vector3(2.0000002, 2.0000002, 2)
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_si781"]
+noise_type = 2
+frequency = 0.0161
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krpui"]
+noise = SubResource("FastNoiseLite_si781")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w2eqr"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
+metallic = 0.5
+metallic_specular = 0.23
+roughness = 0.4
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_krpui")
+rim_enabled = true
+rim_tint = 0.25
+clearcoat_enabled = true
+clearcoat = 0.07
+clearcoat_roughness = 0.98
+anisotropy = -1.0
+refraction_enabled = true
+refraction_scale = 0.1
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+
 [node name="LVL 1" type="Node3D" unique_id=421194337]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
@@ -2178,7 +2206,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(0.72537434, 0, 0.6883547, 0, 1, 0, -0.6883547, 0, 0.72537434, 7.3637276, 1.353095, 23.90629)
+transform = Transform3D(0.6883545, 0, 0.7253744, 0, 1, 0, -0.7253744, 0, 0.6883545, 8.939365, 1.353095, 23.362854)
 top_level = true
 projection = 1
 size = 10.0
@@ -3798,7 +3826,7 @@ shape = SubResource("BoxShape3D_sk15t")
 transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e-08, 0, -1, 68.64817, -16.822985, -79.45703)
 layers = 3
 size = Vector3(430.0463, 32.384857, 208.7858)
-material = ExtResource("46_w2eqr")
+material = SubResource("StandardMaterial3D_w2eqr")
 
 [connection signal="body_entered" from="LvlManager/coleccionable dobón puerta" to="LvlManager" method="_on_coleccionable_dobón_puerta_body_entered"]
 [connection signal="body_entered" from="Caja movible/InteractionArea" to="Caja movible/InteractionArea" method="_on_body_entered"]

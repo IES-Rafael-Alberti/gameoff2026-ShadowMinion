@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://c6notasypvblo" path="res://interaction/interaction area/interaction_area.tscn" id="2_t0ydl"]
 [ext_resource type="Script" uid="uid://b338xlofghkv" path="res://Scripts/cameraManager.gd" id="3_bmf8x"]
 [ext_resource type="Texture2D" uid="uid://cemawk0g8racb" path="res://Assets/Texturas/Suelos y paredes/Wood2.jpg" id="3_m6w8g"]
-[ext_resource type="Material" uid="uid://ce2ghdmth7cxh" path="res://Assets/Texturas/Agua.tres" id="3_op28j"]
 [ext_resource type="Script" uid="uid://dkpdv1vixkxij" path="res://Scripts/interactionArea.gd" id="3_t0ydl"]
 [ext_resource type="Script" uid="uid://cs6sh2ufs5bdt" path="res://Scripts/estanteria_3.gd" id="4_0a5a2"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_7rxco"]
@@ -57,6 +56,36 @@ albedo_texture = ExtResource("2_gyium")
 uv1_scale = Vector3(0.275, 0.275, 0.275)
 uv1_triplanar = true
 uv1_world_triplanar = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_si781"]
+noise_type = 2
+frequency = 0.0161
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krpui"]
+noise = SubResource("FastNoiseLite_si781")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrmy2"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
+metallic = 0.5
+metallic_specular = 0.23
+roughness = 0.4
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_krpui")
+rim_enabled = true
+rim_tint = 0.25
+clearcoat_enabled = true
+clearcoat = 0.07
+clearcoat_roughness = 0.98
+anisotropy = -1.0
+refraction_enabled = true
+refraction_scale = 0.1
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_rrg1h"]
 data = PackedVector3Array(-1, -0.7, 1, -1, 1, -1, -1, 1, 1, -1, -0.7, 1, -1, -0.7, -1, -1, 1, -1, -1, -0.7, -1, 1, 1, -1, -1, 1, -1, -1, -0.7, -1, 1, -0.7, -1, 1, 1, -1, 1, -0.7, -1, 1, 1, 1, 1, 1, -1, 1, -0.7, -1, 1, -0.7, 1, 1, 1, 1, 1, -0.7, 1, -1, 1, 1, 1, 1, 1, 1, -0.7, 1, -1, -0.7, 1, -1, 1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, 1, -1, -0.7, 1, 1, -0.7, 1, 1, -1, 1, -1, -1, 1, -1, -0.7, 1, 1, -1, -1, 1, -0.7, 1, 1, -0.7, -1, 1, -1, -1, 1, -1, 1, 1, -0.7, 1, -1, -1, -1, 1, -0.7, -1, -1, -0.7, -1, -1, -1, -1, 1, -1, -1, 1, -0.7, -1, -1, -1, 1, -1, -0.7, -1, -1, -0.7, 1, -1, -1, 1, -1, -1, -1, -1, -0.7, -1)
@@ -609,6 +638,26 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xb01k")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mwmu6"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.15686275, 0.45882353, 0.47058824, 0.21960784)
+metallic = 0.5
+metallic_specular = 0.23
+roughness = 0.4
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_krpui")
+rim_enabled = true
+rim_tint = 0.25
+clearcoat_enabled = true
+clearcoat = 0.07
+clearcoat_roughness = 0.98
+anisotropy = -1.0
+refraction_enabled = true
+refraction_scale = 0.1
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyk6w"]
 albedo_texture = ExtResource("3_m6w8g")
@@ -1641,7 +1690,7 @@ material = SubResource("StandardMaterial3D_evu1o")
 transform = Transform3D(0.99999857, 0, 1.2789769e-13, 0, 0.9999998, 0, 2.3092639e-14, 0, 1, -0.010509438, -9.210068, -1.0291007)
 layers = 3
 size = Vector3(1.0153809, 19.03925, 1.312603)
-material = ExtResource("3_op28j")
+material = SubResource("StandardMaterial3D_wrmy2")
 
 [node name="checkpoint" parent="Paredes, suelo etc" unique_id=1413297851 instance=ExtResource("1_upqqq")]
 transform = Transform3D(-2.9140925e-09, 0, 0.06666664, 0, 1.3175229, 0, -0.014285714, 0, -6.2444805e-10, 0.012268022, 6.692097, -0.44002324)
@@ -1744,7 +1793,7 @@ mesh = SubResource("ArrayMesh_qrltd")
 transform = Transform3D(14.99995, 0, 4.5474735e-13, 0, 0.7589999, 0, 3.2969183e-12, 0, 11.780155, -0.16706757, -7.8292856, -0.36639452)
 layers = 2
 size = Vector3(1.0153809, 19.03925, 1.312603)
-material = ExtResource("3_op28j")
+material = SubResource("StandardMaterial3D_mwmu6")
 
 [node name="Plataformas" type="CSGCombiner3D" parent="." unique_id=130011317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.401997e-09, 2.6411412, -6.7762375)
@@ -2180,7 +2229,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052000318, 2.2003832, 7.267
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1232808268]
 physics_interpolation_mode = 1
-transform = Transform3D(0.89100647, 0, 0.45399055, 0, 1, 0, -0.45399055, 0, 0.89100647, -2.671502, 3.2003832, 7.8165793)
+transform = Transform3D(0.5224985, 0, 0.8526402, 0, 1, 0, -0.8526402, 0, 0.5224985, 2.6902447, 3.2003832, 7.541932)
 top_level = true
 projection = 1
 size = 10.0
