@@ -56,6 +56,7 @@ sky_material = SubResource("ProceduralSkyMaterial_t6wp4")
 background_mode = 2
 sky = SubResource("Sky_v6ada")
 glow_enabled = true
+volumetric_fog_enabled = true
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_x5umw"]
 height = 0.05
@@ -2237,13 +2238,21 @@ transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4
 transform = Transform3D(1.375, 0, 0, 0, 3.541, 0, 0, 0, 1.322, 5.9604645e-07, -1.5422573, 0.21742249)
 shape = SubResource("CylinderShape3D_x5umw")
 
+[node name="AreaLight3D" type="AreaLight3D" parent="LvlManager/coleccionable dobón puerta/CollisionShape3D" unique_id=1834252520]
+transform = Transform3D(0.7272726, -8.4703295e-22, 7.1054274e-15, -4.440892e-15, -3.306457e-08, 0.28240606, -1.0587912e-22, -0.75642955, -8.8564036e-08, 0.2782067, 0, -0.17688751)
+light_color = Color(0.4685529, 0.44862467, 0.22829214, 1)
+light_energy = 2.584
+
+[node name="SpotLight3D" type="SpotLight3D" parent="LvlManager/coleccionable dobón puerta/CollisionShape3D/AreaLight3D" unique_id=1827610078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -90.059555, -1.4543533e-05)
+
 [node name="Moneda" type="MeshInstance3D" parent="LvlManager/coleccionable dobón puerta" unique_id=103163323]
 transform = Transform3D(-1.3113416e-07, 3, 0, -3, -1.3113416e-07, 0, 0, 0, 3, 1.1920929e-07, -1.5458634, 0.23988342)
 mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.999489, 1.353095, 31.786118)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31.786118, 1.353095, 16.999487)
 top_level = true
 projection = 1
 size = 10.0
@@ -2268,8 +2277,6 @@ tween_resource = SubResource("Resource_a1bqk")
 camera_3d_resource = SubResource("Resource_bcbm8")
 follow_distance = 15.0
 spring_length = 15.0
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="OutsideCamera" type="Node3D" parent="CameraManager" unique_id=563448195 node_paths=PackedStringArray("follow_target")]
@@ -2281,8 +2288,6 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_clg6b")
 camera_3d_resource = SubResource("Resource_31jyx")
 follow_offset = Vector3(0, 10.92, 15)
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="InsideCamera" type="Node3D" parent="CameraManager" unique_id=1649322412]
