@@ -73,6 +73,9 @@ sky_material = SubResource("ProceduralSkyMaterial_rvxav")
 [sub_resource type="Environment" id="Environment_jyaov"]
 background_mode = 2
 sky = SubResource("Sky_l7s6d")
+ssao_enabled = true
+sdfgi_enabled = true
+volumetric_fog_enabled = true
 
 [sub_resource type="Resource" id="Resource_yfixo"]
 script = ExtResource("3_33ycm")
@@ -2729,6 +2732,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.437, 0.04410392, -15.8)
 transform = Transform3D(-8.742276e-08, 0, 4.8, 0, 2, 0, -2, 0, -2.0981466e-07, 2.5749207e-05, 0.5844701, -0.081731796)
 mesh = SubResource("ArrayMesh_2h26n")
 
+[node name="SpotLight3D(barca)" type="SpotLight3D" parent="StaticBody3D4/Barco" unique_id=734736580]
+transform = Transform3D(6.556708e-08, -0.5, -2.1855694e-08, 0, -2.1855694e-08, 0.5, -0.20833333, -2.7319615e-08, -1.1941783e-15, -0.21084118, 1.7806971, -0.04049322)
+
 [node name="PassRiver" type="Node3D" parent="StaticBody3D4" unique_id=943342702]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.7345009, -0.04410392, -0.23056507)
 script = ExtResource("7_mv8lu")
@@ -2907,6 +2913,50 @@ transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e
 layers = 3
 size = Vector3(33.42724, 57.888996, 44.238106)
 material = SubResource("StandardMaterial3D_iw66y")
+
+[node name="Iluminacion" type="Node" parent="." unique_id=814344851]
+
+[node name="SpotLight" type="Node" parent="Iluminacion" unique_id=552592570]
+
+[node name="SpotLight3D(puertas)" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=947150128]
+transform = Transform3D(-0.25881907, 0.6830127, -0.6830127, 3.090862e-08, 0.7071068, 0.7071068, 0.9659258, 0.18301272, -0.18301275, 71.37457, 25.078424, 1.3971815)
+
+[node name="SpotLight3D(puertas)2" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=1337152546]
+transform = Transform3D(-3.090862e-08, 0.7071068, -0.7071068, 3.090862e-08, 0.7071068, 0.7071068, 1, 0, -4.3711392e-08, 71.37457, 25.078424, 6.9909735)
+
+[node name="SpotLight3D(puertas)3" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=2036271233]
+transform = Transform3D(0.25881904, 0.6830127, -0.6830127, 3.0908623e-08, 0.7071068, 0.7071068, 0.9659259, -0.18301272, 0.1830127, 71.37457, 25.078424, 13.765436)
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=911553572]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -10.052228, 5.0424857, 10.298281)
+
+[node name="AreaLight" type="Node" parent="Iluminacion" unique_id=926478802]
+
+[node name="AreaLight3D(Cuadro)" type="AreaLight3D" parent="Iluminacion/AreaLight" unique_id=1952443864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.617615, 18.696453, -5.2775955)
+light_color = Color(1, 1, 0, 1)
+light_energy = 4.0
+
+[node name="AreaLight3D2(Arbol)" type="AreaLight3D" parent="Iluminacion/AreaLight" unique_id=588316007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.43148, 10.197197, 15.413727)
+light_color = Color(0, 1, 0, 1)
+light_energy = 4.0
+
+[node name="AreaLight3D3(Ataud)" type="AreaLight3D" parent="Iluminacion/AreaLight" unique_id=674633225]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 39.294037, 5.4233875, 21.610994)
+light_color = Color(0.43529412, 0.30588236, 0.21568628, 1)
+light_energy = 4.0
+
+[node name="AreaLight3D(agua)" type="AreaLight3D" parent="Iluminacion/AreaLight" unique_id=279221717]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 11.703526, 1.9037056, 11.048351)
+
+[node name="OmniLight" type="Node" parent="Iluminacion" unique_id=814468052]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Iluminacion/OmniLight" unique_id=1594960496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.550606, 1.7572508, -6.6538963)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Iluminacion/OmniLight" unique_id=1794449431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.46023, 16.045938, -6.7371283)
 
 [connection signal="body_entered" from="OBJETO MOVIBLE PUZLE VIDA MUERTE/InteractionArea" to="OBJETO MOVIBLE PUZLE VIDA MUERTE/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="OBJETO MOVIBLE PUZLE VIDA MUERTE/InteractionArea" to="OBJETO MOVIBLE PUZLE VIDA MUERTE/InteractionArea" method="_on_body_exited"]

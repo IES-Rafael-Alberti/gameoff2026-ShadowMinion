@@ -59,6 +59,7 @@ sky = SubResource("Sky_jdlhp")
 ssao_enabled = true
 sdfgi_enabled = true
 glow_enabled = true
+volumetric_fog_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22xjm"]
 resource_name = "Cliff"
@@ -2820,7 +2821,7 @@ shape = SubResource("ConcavePolygonShape3D_36mxk")
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_1c1li")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.45794, 1.668396, -61.9115)
 
-[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=1729494501]
+[node name="Skeleton3D" parent="Player/Mesh/Neutral Idle" parent_id_path=PackedInt32Array(1352346882, 1352697370) index="0" unique_id=310630140]
 bones/0/position = Vector3(0.07998321, -1.0989374, -3.0517577e-07)
 bones/0/rotation = Quaternion(0, 0.70710677, 0, 0.70710677)
 bones/1/position = Vector3(-0.017856307, 0.7159206, 1.29880856e-17)
@@ -3674,18 +3675,38 @@ dialogo = "uid://d2hi4brks8ac4"
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=1638717795]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -57.709686, 7.32207, 62.127518)
+light_color = Color(0.31757993, 0.50214857, 0.85281247, 1)
+light_energy = 10.188
+spot_range = 6.9532323
+spot_angle = 23.279003
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=1923997194]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -14.1504965, 6.9752026, 62.127518)
+[node name="SpotLight3D2" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=2107817627]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -14.216798, 7.127289, 62.127518)
+light_color = Color(0.31757993, 0.50214857, 0.85281247, 1)
+light_energy = 10.188
+spot_range = 6.9532323
+spot_angle = 23.279003
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=1773563707]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 17.207212, 9.971715, 62.127518)
+[node name="SpotLight3D6" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=1966418912]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 17.242542, 9.914263, 62.127518)
+light_color = Color(0.31757993, 0.50214857, 0.85281247, 1)
+light_energy = 10.188
+spot_range = 6.9532323
+spot_angle = 23.279003
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=91004864]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 12.505106, 164.90451, 62.127518)
+[node name="SpotLight3D7" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=1383601637]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 12.449122, 164.97566, 62.127518)
+light_color = Color(0.31757993, 0.50214857, 0.85281247, 1)
+light_energy = 10.188
+spot_range = 6.9532323
+spot_angle = 23.279003
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=372658711]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 37.61588, 164.5202, 62.127518)
+[node name="SpotLight3D8" type="SpotLight3D" parent="Iluminacion/SpotLight" unique_id=895808809]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 37.615982, 164.70512, 62.127518)
+light_color = Color(0.31757993, 0.50214857, 0.85281247, 1)
+light_energy = 10.188
+spot_range = 6.9532323
+spot_angle = 23.279003
 
 [node name="AreaLight" type="Node" parent="." unique_id=652875414]
 
@@ -3718,6 +3739,69 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 41.9
 
 [node name="AreaLight3D17" type="AreaLight3D" parent="AreaLight" unique_id=1260651100]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.7818074, 161.09644, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D34" type="AreaLight3D" parent="AreaLight" unique_id=411567883]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.262546, 161.863, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D35" type="AreaLight3D" parent="AreaLight" unique_id=1060584177]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18.95379, 161.82056, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D36" type="AreaLight3D" parent="AreaLight" unique_id=1009280419]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 23.006971, 162.91226, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D37" type="AreaLight3D" parent="AreaLight" unique_id=310468140]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 27.120092, 162.3057, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D38" type="AreaLight3D" parent="AreaLight" unique_id=477039915]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 29.846746, 163.44351, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D39" type="AreaLight3D" parent="AreaLight" unique_id=1513099275]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 32.66564, 161.10136, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D40" type="AreaLight3D" parent="AreaLight" unique_id=1897453379]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 42.363464, 160.91258, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D41" type="AreaLight3D" parent="AreaLight" unique_id=265009447]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 53.58208, 160.86436, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D42" type="AreaLight3D" parent="AreaLight" unique_id=1693288833]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 60.24307, 161.37016, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D43" type="AreaLight3D" parent="AreaLight" unique_id=1358913163]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 63.132008, 161.79706, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D44" type="AreaLight3D" parent="AreaLight" unique_id=1017617237]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 65.61796, 162.63942, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D45" type="AreaLight3D" parent="AreaLight" unique_id=2041114557]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 68.08344, 163.59618, 62.039383)
+light_energy = 4.802
+
+[node name="AreaLight3D46" type="AreaLight3D" parent="AreaLight" unique_id=1525354445]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 70.29494, 164.67607, 63.58245)
+light_energy = 4.802
+
+[node name="AreaLight3D32" type="AreaLight3D" parent="AreaLight" unique_id=1805200062]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -12.36939, 161.09644, 61.079308)
+light_color = Color(0.57724595, 0.35742718, 0.25081074, 1)
+light_energy = 4.01
+
+[node name="AreaLight3D33" type="AreaLight3D" parent="AreaLight" unique_id=548875505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.065786, 161.78561, 61.079308)
+light_color = Color(0.6503019, 0.7512149, 0.80855125, 1)
+light_energy = 4.01
 
 [node name="AreaLight3D18" type="AreaLight3D" parent="AreaLight" unique_id=959250703]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.388443, 162.03548, 62.039383)
@@ -3731,11 +3815,11 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 26.7
 [node name="AreaLight3D21" type="AreaLight3D" parent="AreaLight" unique_id=441520895]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 23.091478, 162.96931, 62.039383)
 
-[node name="AreaLight3D22" type="AreaLight3D" parent="AreaLight" unique_id=191542162]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 29.548582, 163.59589, 62.039383)
-
 [node name="AreaLight3D23" type="AreaLight3D" parent="AreaLight" unique_id=1684691899]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 32.698814, 161.29848, 62.039383)
+
+[node name="AreaLight3D22" type="AreaLight3D" parent="AreaLight" unique_id=191542162]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 29.548582, 163.59589, 62.039383)
 
 [node name="AreaLight3D24" type="AreaLight3D" parent="AreaLight" unique_id=885067798]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 42.288742, 161.14183, 62.039383)
@@ -3781,6 +3865,13 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -47.
 
 [node name="AreaLight3D3" type="AreaLight3D" parent="AreaLight" unique_id=791314264]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -61.23056, 1.6995237, 62.039383)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1451003341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.000007, 135, -81)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1998359019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.413338, 164.59052, -82.5005)
+size = Vector3(113.82666, 18, 0.001)
 
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]
