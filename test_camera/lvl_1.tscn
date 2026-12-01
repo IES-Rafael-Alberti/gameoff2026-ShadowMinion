@@ -1932,7 +1932,7 @@ size = Vector3(1, 0, 1.695)
 size = Vector3(1, 0.142, 1.695)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eeta5"]
-size = Vector3(1, 0, 1.98)
+size = Vector3(1, 0, 2.09)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b3iwt"]
 size = Vector3(1, 0.142, 1.98)
@@ -2257,7 +2257,7 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 script = ExtResource("3_t6wp4")
 
 [node name="2DCamera" type="Node3D" parent="CameraManager" unique_id=859734584 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.769115, 1.353095, 31.786118)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.999489, 1.353095, 31.786118)
 top_level = true
 script = ExtResource("4_bcbm8")
 priority = 1
@@ -2272,7 +2272,7 @@ align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="OutsideCamera" type="Node3D" parent="CameraManager" unique_id=563448195 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(1, 0, 0, 0, 0.8394176, 0.5434871, 0, -0.5434871, 0.8394176, 60.769115, 12.816582, 32.625534)
+transform = Transform3D(1, 0, 0, 0, 0.8394176, 0.5434871, 0, -0.5434871, 0.8394176, -16.999489, 12.816582, 32.625534)
 top_level = true
 script = ExtResource("4_bcbm8")
 follow_mode = 5
@@ -2698,7 +2698,7 @@ transform = Transform3D(-8.742278e-09, 0, 7.5, 0, 10, 0, -0.2, 0, -3.278354e-07,
 mesh = SubResource("ArrayMesh_f8y3e")
 
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_6mpcb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.786116, 1.353095, -60.769115)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.786118, 1.353095, 16.999489)
 collision_layer = 3
 
 [node name="passLevel" type="Node3D" parent="." unique_id=1260135198]
@@ -3198,6 +3198,7 @@ transform = Transform3D(1.5250286, 0, -0.94830453, 0, 1.0924555, 0, 1.1981423, 0
 mesh = SubResource("ArrayMesh_k161e")
 
 [node name="Node3D3" type="RigidBody3D" parent="Cliffs" unique_id=30827365]
+transform = Transform3D(1, 0, 0, 0, 0.92, 0, 0, 0, 1, 0, 0, 0)
 lock_rotation = true
 freeze = true
 
@@ -3264,6 +3265,7 @@ mesh = SubResource("ArrayMesh_l3h3x")
 
 [node name="Cylinder_004" type="MeshInstance3D" parent="Cliffs" unique_id=440429430]
 transform = Transform3D(-0.27851632, 0, -1.3217806, 0, 2.439, 0, 1.5481465, 0, -0.2377924, -8.442349, 2.225507, 13.650408)
+visible = false
 mesh = SubResource("ArrayMesh_wvrmt")
 
 [node name="PlataformaRocaXL" type="MeshInstance3D" parent="Cliffs" unique_id=1347913055]
@@ -3329,7 +3331,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("BoxShape3D_1clgq")
 
 [node name="RockPlatform4" type="RigidBody3D" parent="." unique_id=671347249]
-transform = Transform3D(1, 4.6566133e-09, 6.4584853e-09, -2.9802322e-08, 1, 0, -1.3909066e-08, 7.450581e-09, 1, 16.682, 4.660521, 8.799)
+transform = Transform3D(1, 4.6566133e-09, 6.4584853e-09, -2.9802322e-08, 1, 0, -1.3909066e-08, 7.450581e-09, 1, 16.682, 4.314, 8.799)
 lock_rotation = true
 freeze = true
 script = ExtResource("1_bcbm8")
@@ -3588,7 +3590,7 @@ transform = Transform3D(-6.775265e-08, 0.35364458, -1.5091174, 0, 1.5091174, 0.3
 mesh = SubResource("ArrayMesh_1echs")
 
 [node name="RigidBody3D2" type="RigidBody3D" parent="ArbolesdeArbustos" unique_id=1960689381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.17, 4.433, 10.54)
+transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, 94.17, 4.685051, 10.54)
 lock_rotation = true
 freeze = true
 
@@ -3659,14 +3661,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("BoxShape3D_xgbce")
 
 [node name="Tree2DPlatform2" type="RigidBody3D" parent="." unique_id=318993294]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 1, 16.78, 5.857, -94.24)
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 1, 16.78, 5.866, -94.24)
 lock_rotation = true
 freeze = true
 script = ExtResource("1_bcbm8")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Tree2DPlatform2" unique_id=1672163599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33651066, 0)
 shape = SubResource("BoxShape3D_eeta5")
-disabled = true
 
 [node name="Area3D" type="Area3D" parent="Tree2DPlatform2" unique_id=698105897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -3675,7 +3677,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("BoxShape3D_b3iwt")
 
 [node name="Tree2DPlatform3" type="RigidBody3D" parent="." unique_id=2124173353]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 1, 16.78, 7.058, -103.464)
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 0.99999994, 0, 3.5527137e-15, 0, 1, 16.78, 6.971496, -103.464)
 lock_rotation = true
 freeze = true
 script = ExtResource("1_bcbm8")
