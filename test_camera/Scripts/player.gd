@@ -506,9 +506,9 @@ func changeMovementController(force: bool = false) -> void:
 	else:
 		stunned_left = mode_switch_stun_min
 
-	# Al volver a 2D el mareo dura 2 s más.
+	# Al volver a 2D el mareo dura 1 s más.
 	if not entering_3d:
-		stunned_left += 2.0
+		stunned_left += 1.0
 
 func _ready() -> void:
 	
