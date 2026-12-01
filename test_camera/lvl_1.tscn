@@ -45,6 +45,7 @@
 [ext_resource type="Texture2D" uid="uid://v3p8dnn11v3s" path="res://Assets/Texturas/Cueva/dark_rock_02_diff_1k.jpg" id="43_oek2m"]
 [ext_resource type="Texture2D" uid="uid://ybthwnop163j" path="res://Assets/Texturas/Arbol/7462db32c7f50d69322cab37e8b2c381.webp" id="44_o2311"]
 [ext_resource type="Texture2D" uid="uid://8hnjnk5eqdbu" path="res://Assets/Texturas/Ladder/il_1588xN.6664743474_5f6r.webp" id="45_v0fgq"]
+[ext_resource type="Material" uid="uid://ce2ghdmth7cxh" path="res://Assets/Texturas/Agua.tres" id="46_w2eqr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_t6wp4"]
 
@@ -2177,7 +2178,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31.786118, 1.353095, 15.483026)
+transform = Transform3D(0.72537434, 0, 0.6883547, 0, 1, 0, -0.6883547, 0, 0.72537434, 7.3637276, 1.353095, 23.90629)
 top_level = true
 projection = 1
 size = 10.0
@@ -2202,6 +2203,8 @@ tween_resource = SubResource("Resource_a1bqk")
 camera_3d_resource = SubResource("Resource_bcbm8")
 follow_distance = 15.0
 spring_length = 15.0
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="OutsideCamera" type="Node3D" parent="CameraManager" unique_id=563448195 node_paths=PackedStringArray("follow_target")]
@@ -2213,6 +2216,8 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_clg6b")
 camera_3d_resource = SubResource("Resource_31jyx")
 follow_offset = Vector3(0, 10.92, 15)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="InsideCamera" type="Node3D" parent="CameraManager" unique_id=1649322412]
@@ -3786,6 +3791,14 @@ mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Decoracion/ArbustoD32/StaticBody3D" unique_id=292184301]
 shape = SubResource("BoxShape3D_sk15t")
+
+[node name="Agua" type="Node" parent="." unique_id=44859228]
+
+[node name="suelo4" type="CSGBox3D" parent="Agua" unique_id=1147093182]
+transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e-08, 0, -1, 68.64817, -16.822985, -79.45703)
+layers = 3
+size = Vector3(430.0463, 32.384857, 208.7858)
+material = ExtResource("46_w2eqr")
 
 [connection signal="body_entered" from="LvlManager/coleccionable dobón puerta" to="LvlManager" method="_on_coleccionable_dobón_puerta_body_entered"]
 [connection signal="body_entered" from="Caja movible/InteractionArea" to="Caja movible/InteractionArea" method="_on_body_entered"]

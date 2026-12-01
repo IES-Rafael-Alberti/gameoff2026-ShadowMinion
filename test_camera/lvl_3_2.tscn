@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://c8faygcqs02mk" path="res://Assets/Texturas/Libros/91LxwU-mKmL.webp" id="41_p88fd"]
 [ext_resource type="Texture2D" uid="uid://cgk5301r31goi" path="res://Assets/Texturas/Libros/91H4e5L1WLL.webp" id="42_bce4a"]
 [ext_resource type="Texture2D" uid="uid://bob8fritgec1i" path="res://Assets/Texturas/Barril/barril-de-vino-de-madera-viejo.webp" id="43_gdv34"]
+[ext_resource type="Material" uid="uid://ce2ghdmth7cxh" path="res://Assets/Texturas/Agua.tres" id="44_m8a37"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8epcf"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -2459,51 +2460,54 @@ material = SubResource("StandardMaterial3D_osqvd")
 transform = Transform3D(1, 0, 0, 0, 1.115, 0, 0, 0, 1, 0, -0.36569786, 0)
 
 [node name="PlataformaRocaL1" type="MeshInstance3D" parent="Ultima zona underground/StaticBody3D" unique_id=2065016132]
-transform = Transform3D(1.430513, 0, -0.41696125, 0, 3.831, 0, 0.45125675, 0, 1.321794, 2.4999404, 0.14431691, -62.146168)
+transform = Transform3D(1.430513, 0, -0.41696125, 0, 4.6509995, 0, 0.45125675, 0, 1.321794, 2.4999404, -1.0701004, -62.146168)
 mesh = SubResource("ArrayMesh_8jpos")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ultima zona underground/StaticBody3D" unique_id=532235694]
-transform = Transform3D(1.430513, 0, -0.41696125, 0, 3.831, 0, 0.45125675, 0, 1.321794, 2.4999404, 0.14431691, -62.146168)
+transform = Transform3D(1.430513, 0, -0.41696125, 0, 4.6509995, 0, 0.45125675, 0, 1.321794, 2.4999404, -1.0701004, -62.146168)
 shape = SubResource("ConcavePolygonShape3D_j8d86")
 
 [node name="StaticBody3D2" type="StaticBody3D" parent="Ultima zona underground" unique_id=672910632]
 
 [node name="PlataformaRocaL2" type="MeshInstance3D" parent="Ultima zona underground/StaticBody3D2" unique_id=202296171]
-transform = Transform3D(0.8583078, 0, -0.25029707, 0, 3.831, 0, 0.27075404, 0, 0.79345787, -6.4774184, 0.40344167, -61.95519)
+transform = Transform3D(0.8583078, 0, -0.25029707, 0, 5.861, 0, 0.27075404, 0, 0.79345787, -6.4774184, -2.2615433, -61.95519)
 mesh = SubResource("ArrayMesh_8jpos")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ultima zona underground/StaticBody3D2" unique_id=688240804]
-transform = Transform3D(0.8583078, 0, -0.25029707, 0, 3.831, 0, 0.27075404, 0, 0.79345787, -6.4774184, 0.40344167, -61.95519)
+transform = Transform3D(0.8583078, 0, -0.25029707, 0, 5.861, 0, 0.27075404, 0, 0.79345787, -6.4774184, -2.2615433, -61.95519)
 shape = SubResource("ConcavePolygonShape3D_vhe4g")
 
 [node name="StaticBody3D3" type="StaticBody3D" parent="Ultima zona underground" unique_id=183057629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4441645, 0)
 
 [node name="PlataformaRocaXL2" type="MeshInstance3D" parent="Ultima zona underground/StaticBody3D3" unique_id=77256448]
-transform = Transform3D(2, 0, 0, 0, 3.6, 0, 0, 0, 2, -9.692321, 1.2604165, -61.986107)
+transform = Transform3D(2, 0, 0, 0, 6.2, 0, 0, 0, 2, -9.692321, -1.0390372, -61.986107)
 mesh = SubResource("ArrayMesh_mwiqa")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ultima zona underground/StaticBody3D3" unique_id=1928098353]
-transform = Transform3D(2, 0, 0, 0, 3.6, 0, 0, 0, 2, -9.692321, 1.2604165, -61.986107)
+transform = Transform3D(2, 0, 0, 0, 6.2, 0, 0, 0, 2, -9.692321, -1.0390372, -61.986107)
 shape = SubResource("ConcavePolygonShape3D_x1idt")
 
 [node name="StaticBody3D4" type="StaticBody3D" parent="Ultima zona underground" unique_id=1865944979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4441645, 0)
 
 [node name="PlataformaRocaL3" type="MeshInstance3D" parent="Ultima zona underground/StaticBody3D4" unique_id=203093717]
-transform = Transform3D(0.8583078, 0, -0.25029707, 0, 3.831, 0, 0.27075404, 0, 0.79345787, -13.006674, 1.7778957, -61.9486)
+transform = Transform3D(0.8583078, 0, -0.25029707, 0, 6.021, 0, 0.27075404, 0, 0.79345787, -13.006674, -0.1261003, -61.9486)
 mesh = SubResource("ArrayMesh_8jpos")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ultima zona underground/StaticBody3D4" unique_id=86243496]
-transform = Transform3D(0.8583078, 0, -0.25029707, 0, 3.831, 0, 0.27075404, 0, 0.79345787, -13.006674, 1.7778957, -61.9486)
+transform = Transform3D(0.8583078, 0, -0.25029707, 0, 6.021, 0, 0.27075404, 0, 0.79345787, -13.006674, -0.1261003, -61.9486)
 shape = SubResource("ConcavePolygonShape3D_4hmvp")
 
 [node name="StaticBody3D5" type="StaticBody3D" parent="Ultima zona underground" unique_id=259604154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4441645, 0)
 
 [node name="PlataformaRocaL4" type="MeshInstance3D" parent="Ultima zona underground/StaticBody3D5" unique_id=900117255]
-transform = Transform3D(0.8583078, 0, -0.25029707, 0, 3.831, 0, 0.27075404, 0, 0.79345787, -15.674153, 2.4185855, -61.9486)
+transform = Transform3D(0.8583078, 0, -0.25029707, 0, 8.106, 0, 0.27075404, 0, 0.79345787, -15.674153, -1.3960004, -61.9486)
 mesh = SubResource("ArrayMesh_8jpos")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ultima zona underground/StaticBody3D5" unique_id=1704713644]
-transform = Transform3D(0.8583078, 0, -0.25029707, 0, 3.831, 0, 0.27075404, 0, 0.79345787, -15.674153, 2.4185855, -61.9486)
+transform = Transform3D(0.8583078, 0, -0.25029707, 0, 8.106, 0, 0.27075404, 0, 0.79345787, -15.674153, -1.3960004, -61.9486)
 shape = SubResource("ConcavePolygonShape3D_36mxk")
 
 [node name="Player" parent="." unique_id=1352346882 instance=ExtResource("1_1c1li")]
@@ -3048,9 +3052,17 @@ mesh = SubResource("ArrayMesh_ampbj")
 
 [node name="Agua" type="Node" parent="." unique_id=433927914]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Agua" unique_id=1923673889]
-transform = Transform3D(5.33, 0, 0, 0, 5.33, 0, 0, 0, 5.33, -22.742754, -19.70925, 62.30966)
-size = Vector3(20.767242, 5.8774414, 5.5301514)
+[node name="suelo3" type="CSGBox3D" parent="Agua" unique_id=356781326]
+transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e-08, 0, -1, -26.246002, -13.679007, 65.47487)
+layers = 3
+size = Vector3(109.45027, 19.03925, 65.07635)
+material = ExtResource("44_m8a37")
+
+[node name="suelo4" type="CSGBox3D" parent="Agua" unique_id=1801605945]
+transform = Transform3D(-0.99999857, 0, 8.74228e-08, 0, 0.9999998, 0, -8.742267e-08, 0, -1, 37.71673, 135.2875, 55.46618)
+layers = 3
+size = Vector3(74.812515, 32.384857, 21.487104)
+material = ExtResource("44_m8a37")
 
 [connection signal="body_entered" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Elementos underground/palanca/InteractionArea" to="Elementos underground/palanca/InteractionArea" method="_on_body_exited"]
