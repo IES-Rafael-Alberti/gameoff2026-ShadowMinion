@@ -657,7 +657,7 @@ size = Vector3(5.015, 1.5, 16.755)
 size = Vector3(6.675, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wm6ej"]
-size = Vector3(16.48, 0.15, 1)
+size = Vector3(6.675, 0, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_l7s6d"]
 radius = 1.5086737
@@ -2161,7 +2161,7 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Plataforma2D" type="StaticBody3D" parent="OBJETO MOVIBLE PUZLE VIDA MUERTE" unique_id=1555797084]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, -19.134)
+transform = Transform3D(0.9999999, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 0.9999999, 0, 0.181, -19.134)
 axis_lock_linear_y = true
 axis_lock_linear_z = true
 axis_lock_angular_x = true
@@ -2175,7 +2175,7 @@ shape = SubResource("BoxShape3D_uyqqs")
 disabled = true
 
 [node name="ObstacleVisibility" type="RayCast3D" parent="OBJETO MOVIBLE PUZLE VIDA MUERTE/Plataforma2D" unique_id=1792684255]
-transform = Transform3D(0.99999994, 0, 0, 0, -4.371139e-08, 1, 0, -0.99999994, -4.3711385e-08, 0, 0, 0)
+transform = Transform3D(0.99999994, 0, 0, 0, -4.371139e-08, 1, 0, -0.99999994, -4.3711385e-08, 0, -0.24301147, 1.0622368e-08)
 target_position = Vector3(0, -30.04, 0)
 collision_mask = 4
 script = ExtResource("11_10k7t")
