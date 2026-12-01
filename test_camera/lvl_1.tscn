@@ -2476,7 +2476,7 @@ transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.03
 target_position = Vector3(0, -2, 0)
 
 [node name="Plataforma2D" type="StaticBody3D" parent="Caja movible" unique_id=528722807]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.084, 1.406, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1454287, 1.4060001, 0)
 axis_lock_linear_y = true
 axis_lock_linear_z = true
 script = ExtResource("4_x5umw")
