@@ -50,9 +50,61 @@ func _player_move_lever() -> void:
 			elif ap.has_animation("abrir_puerta"):
 				ap.play("abrir_puerta")
 	
+	# Si ya se interactuó con la palanca y el diálogo de la puerta (lvl3_door_lever)
+	# no se ha activado todavía, se elimina su dialogue_trigger.
+	_remove_door_lever_trigger_if_palanca_done()
+
 	#Desactivar detector para que no vuelva a saltar
 	interaction_area.set_deferred("monitoring", false)
 	interaction_area.queue_free()
+
+	# Lanzar el diálogo del espejo.
+	await Dialogic.start("lvl3_painting_mirror")
+
+
+func _palanca_interacted() -> bool:
+	var palanca := _find_node_by_name(get_tree().current_scene, "palanca")
+	if palanca != null and "ya_activado" in palanca:
+		return bool(palanca.get("ya_activado"))
+	return false
+
+
+func _remove_door_lever_trigger_if_palanca_done() -> void:
+	if not _palanca_interacted():
+		return
+	for trigger in _find_door_lever_triggers():
+		if is_instance_valid(trigger) and not (trigger.get("played") if "played" in trigger else false):
+			trigger.queue_free()
+
+
+func _find_door_lever_triggers() -> Array:
+	var result: Array = []
+	var root := get_tree().current_scene
+	if root == null:
+		return result
+	_collect_door_lever_triggers(root, result)
+	return result
+
+
+func _collect_door_lever_triggers(node: Node, result: Array) -> void:
+	if node != null and str(node.name).begins_with("dialogue_trigger"):
+		var d = node.get("dialogo")
+		if d != null and str(d).find("d2hi4brks8ac4") != -1:
+			result.append(node)
+	for c in node.get_children():
+		_collect_door_lever_triggers(c, result)
+
+
+func _find_node_by_name(node: Node, target: String) -> Node:
+	if node == null:
+		return null
+	if str(node.name).to_lower() == target.to_lower():
+		return node
+	for c in node.get_children():
+		var found := _find_node_by_name(c, target)
+		if found != null:
+			return found
+	return null
 
 
 func _find_animation_players(node: Node) -> Array[AnimationPlayer]:

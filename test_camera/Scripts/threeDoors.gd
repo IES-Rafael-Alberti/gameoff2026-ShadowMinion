@@ -20,7 +20,7 @@ func _on_interact()->void:
 		print("not return")
 		await Dialogic.start("lvl5ThreeDoors")
 	else: 
-		print("return")
+		await Dialogic.start("lvl5ThreeDoorsLocked")
 		return
 
 func _on_dialogic_signal(arg: String)->void:

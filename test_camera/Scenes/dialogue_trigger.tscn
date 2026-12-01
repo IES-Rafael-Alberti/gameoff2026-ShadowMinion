@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://da7g206xo1qom" path="res://dialogue_trigger.gd" id="1_mui1w"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_jyaov"]
-radius = 1.0146301
+radius = 2.0
 
 [node name="dialogue_trigger" type="Node3D" unique_id=56123754]
 script = ExtResource("1_mui1w")

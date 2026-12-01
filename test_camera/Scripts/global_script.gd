@@ -3,6 +3,9 @@ extends Node
 var checkpoint_pos: Vector3 = Vector3(-999, -999, -999)
 var previous_checkpoint_node: Area3D = null
 var intro_dialogue_seen: bool = false
+# Diálogos (dialogue_trigger) ya reproducidos; persisten entre muertes y
+# reapariciones en checkpoint para no repetirse.
+var played_dialogs: Array[String] = []
 var is_3d_mode: bool = false
 var next_spawn_pos: Vector3 = Vector3.ZERO
 var use_next_spawn: bool = false
@@ -53,6 +56,15 @@ func _esconder_gancho(nodo: Node) -> void:
 		nodo.set("material", _get_hook_hidden_material())
 	if "material_override" in nodo:
 		nodo.set("material_override", _get_hook_hidden_material())
+
+func is_dialog_played(id: String) -> bool:
+	return id in played_dialogs
+
+
+func mark_dialog_played(id: String) -> void:
+	if id not in played_dialogs:
+		played_dialogs.append(id)
+
 
 func set_3d_mode(active: bool) -> void:
 	is_3d_mode = active

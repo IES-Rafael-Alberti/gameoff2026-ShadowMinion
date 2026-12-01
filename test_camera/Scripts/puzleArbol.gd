@@ -18,6 +18,7 @@ func _ready() -> void:
 func _on_interact()->void:
 	if ridle or not objectIn:
 		print("return")
+		await Dialogic.start("lvl5ArbolLocked")
 		return
 	
 	elif objectIn:	
