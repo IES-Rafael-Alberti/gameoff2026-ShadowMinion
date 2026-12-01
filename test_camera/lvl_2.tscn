@@ -3028,8 +3028,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.002236, 7.259101, -70.36041
 light_energy = 0.366
 
 [node name="fall_hazard2" parent="." unique_id=1211858951 instance=ExtResource("19_7gybj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7300593e-07, 22.596014, -13.108848)
 
 [node name="CollisionShape3D" parent="fall_hazard2" index="0" unique_id=2004253590]
+transform = Transform3D(13.212169, 0, 2.2737368e-13, 0, 1, 0, -5.684342e-14, 0, 35.593372, -1.6425946e-07, -6.3272953, -3.7578192)
+shape = SubResource("BoxShape3D_kfo84")
+
+[node name="fall_hazard3" parent="." unique_id=1707430216 instance=ExtResource("19_7gybj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7300593e-07, 22.596014, -13.108848)
+
+[node name="CollisionShape3D" parent="fall_hazard3" index="0" unique_id=2004253590]
+transform = Transform3D(13.212168, 0, 1.4210855e-14, 0, 4.180776, 0, -5.684342e-14, 0, 1.5788502, -9.3990303e-07, -5.0863914, -21.502472)
 shape = SubResource("BoxShape3D_kfo84")
 
 [connection signal="body_entered" from="Plataformas/Estanteria 3/InteractionArea" to="Plataformas/Estanteria 3/InteractionArea" method="_on_body_entered"]
@@ -3041,3 +3050,4 @@ shape = SubResource("BoxShape3D_kfo84")
 
 [editable path="Plataformas ajedrez/level_trigger"]
 [editable path="fall_hazard2"]
+[editable path="fall_hazard3"]
