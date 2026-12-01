@@ -2,38 +2,55 @@
 
 [ext_resource type="Texture2D" uid="uid://b5lqlu76koif5" path="res://Assets/credits.png" id="1_c1t8d"]
 [ext_resource type="FontFile" uid="uid://bihn43puqusc5" path="res://Crimson Horror One.ttf" id="2_g4wvt"]
+[ext_resource type="Script" path="res://credits.gd" id="3_credits"]
 
-[node name="credits" type="Control" unique_id=99582135]
+[node name="credits" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1153.0
-offset_bottom = 657.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_credits")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=696046203]
-layout_mode = 0
-offset_right = 1151.0
-offset_bottom = 649.0
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1280088523]
-layout_mode = 0
-offset_left = -63.0
-offset_top = -57.0
-offset_right = 1235.0
-offset_bottom = 713.0
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_c1t8d")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 60
 theme_override_constants/margin_top = 60
 theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 60
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1026936447]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
-texture = ExtResource("1_c1t8d")
+size_flags_vertical = 4
+alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=336149840]
-layout_mode = 2
-
-[node name="RichTextLabel6" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1312125263]
+[node name="Title" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_g4wvt")
 theme_override_font_sizes/normal_font_size = 128
@@ -41,42 +58,42 @@ text = "Credits"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1987918693]
+[node name="Coding1" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_g4wvt")
 theme_override_font_sizes/normal_font_size = 48
 text = "- Marcoantonio305: Coding"
 fit_content = true
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=724910523]
+[node name="Coding2" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_g4wvt")
 theme_override_font_sizes/normal_font_size = 48
 text = "- Tatsushiro: Coding"
 fit_content = true
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=571418741]
+[node name="Shiryu" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_g4wvt")
 theme_override_font_sizes/normal_font_size = 48
 text = "- Shiryupng: 3D Models, Music, SFX and Producer"
 fit_content = true
 
-[node name="RichTextLabel4" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=720834353]
+[node name="NekroVodka" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_g4wvt")
 theme_override_font_sizes/normal_font_size = 48
 text = "- NekroVodka: 3D Models and Textures"
 fit_content = true
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1245490014]
+[node name="Chocobeibi" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_g4wvt")
 theme_override_font_sizes/normal_font_size = 48
 text = "- Chocobeibi: 3D Models, 2D Art and Narrative"
 fit_content = true
 
-[node name="RichTextLabel7" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1149798430]
+[node name="Thanks" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_g4wvt")
 theme_override_font_sizes/normal_font_size = 48
