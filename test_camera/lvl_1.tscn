@@ -2177,7 +2177,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4830265, 1.353095, 31.786118)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31.786118, 1.353095, 15.483026)
 top_level = true
 projection = 1
 size = 10.0
@@ -2202,8 +2202,6 @@ tween_resource = SubResource("Resource_a1bqk")
 camera_3d_resource = SubResource("Resource_bcbm8")
 follow_distance = 15.0
 spring_length = 15.0
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="OutsideCamera" type="Node3D" parent="CameraManager" unique_id=563448195 node_paths=PackedStringArray("follow_target")]
@@ -2215,8 +2213,6 @@ follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_clg6b")
 camera_3d_resource = SubResource("Resource_31jyx")
 follow_offset = Vector3(0, 10.92, 15)
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="InsideCamera" type="Node3D" parent="CameraManager" unique_id=1649322412]
@@ -2472,7 +2468,7 @@ collide_with_bodies = false
 script = ExtResource("5_g81ij")
 
 [node name="farola" type="CSGCylinder3D" parent="." unique_id=701838425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.555666, 4.067749, -45.195206)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.34272, 4.067749, -45.195206)
 visible = false
 use_collision = true
 height = 8.135498

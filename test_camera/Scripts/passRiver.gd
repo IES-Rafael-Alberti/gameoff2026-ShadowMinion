@@ -2,8 +2,10 @@ extends Node3D
 
 @onready var interactionArea: InteractionArea = $InteractionArea
 @onready var player: Player = $"../Player"
+@onready var animationPlayer: AnimationPlayer = $"../AnimationPlayer"
 
 var answer: bool = false
+var goIn: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,9 +24,9 @@ func _on_interact()->void:
 
 func _on_dialogic_signal(arg: String)->void:
 	if arg == "PassRiver" and not answer:
-		answer = true
-		player.position = Vector3(-19.1, 0.464, -16)
-	
-		if interactionArea:
-			interactionArea.monitoring = false
-			interactionArea.queue_free()
+		if goIn:
+			animationPlayer.play("goBack")
+			goIn = false
+		else:
+			animationPlayer.play("goIn")
+			goIn = true
