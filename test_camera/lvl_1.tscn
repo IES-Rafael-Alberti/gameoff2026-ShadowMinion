@@ -2178,7 +2178,7 @@ mesh = SubResource("ArrayMesh_0poot")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=2655336]
 physics_interpolation_mode = 1
-transform = Transform3D(0.72537434, 0, 0.6883547, 0, 1, 0, -0.6883547, 0, 0.72537434, 7.3637276, 1.353095, 23.90629)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4830265, 1.353095, 31.786118)
 top_level = true
 projection = 1
 size = 10.0
@@ -2462,6 +2462,7 @@ disabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Caja movible/Plataforma2D/Area3D" unique_id=945228038]
+transform = Transform3D(1.3073679, 0, 0, 0, 1, 0, 0, 0, 1, 1.0889845, -2.100531, 0)
 shape = SubResource("BoxShape3D_exqi3")
 
 [node name="ObstacleVisibility" type="RayCast3D" parent="Caja movible/Plataforma2D" unique_id=599098119]
@@ -3522,7 +3523,7 @@ material = SubResource("StandardMaterial3D_jyaov")
 [node name="pause_menu" parent="." unique_id=291129629 instance=ExtResource("42_jw28h")]
 
 [node name="Cueva" type="MeshInstance3D" parent="." unique_id=768754025]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, -41.75555, -50)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.0667963, -41.75555, -50.601173)
 mesh = SubResource("ArrayMesh_6mlon")
 
 [node name="ArbolA" type="MeshInstance3D" parent="." unique_id=1343930868]
@@ -3559,7 +3560,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_wksn8")
 
 [node name="ArbustoD7" type="MeshInstance3D" parent="Decoracion" unique_id=1992665535]
-transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 77.741844, 2.153595, 6.8270407)
+transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 77.93823, 2.153595, 7.4653063)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD7" unique_id=1107437443]
@@ -3631,7 +3632,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_8c5q8")
 
 [node name="ArbustoD15" type="MeshInstance3D" parent="Decoracion" unique_id=961896042]
-transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 4.87363, 112.47254, 2.153595, 7.1759443)
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 4.222831, 112.52164, 2.153595, 7.765112)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD15" unique_id=1747219755]
@@ -3640,7 +3641,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_sltpo")
 
 [node name="ArbustoD21" type="MeshInstance3D" parent="Decoracion" unique_id=1106365002]
-transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 2.5415769, 98.44372, 2.153595, 0.016087532)
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 3.1366785, 102.32242, 2.153595, -3.7153141)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD21" unique_id=1146108413]
@@ -3658,7 +3659,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_6p75f")
 
 [node name="ArbustoD25" type="MeshInstance3D" parent="Decoracion" unique_id=1564229511]
-transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 2.5415769, 81.95679, 2.153595, 5.0453534)
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 2.06607, 83.135124, 2.153595, 6.3218856)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD25" unique_id=1944250691]
@@ -3667,7 +3668,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_tj8kp")
 
 [node name="ArbustoD27" type="MeshInstance3D" parent="Decoracion" unique_id=872379242]
-transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 2.5415769, 72.84361, 2.153595, 0.09171486)
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 3.3414228, 72.79452, 2.153595, 2.3010988)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD27" unique_id=2142679826]
@@ -3730,7 +3731,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_umv86")
 
 [node name="ArbustoD24" type="MeshInstance3D" parent="Decoracion" unique_id=907909005]
-transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 109.4485, 2.153595, 1.5556164)
+transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 109.4485, 2.153595, 2.3902717)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD24" unique_id=607630324]
@@ -3739,7 +3740,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_mumxj")
 
 [node name="ArbustoD26" type="MeshInstance3D" parent="Decoracion" unique_id=78055304]
-transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 117.21122, 2.153595, 1.5556164)
+transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 117.21122, 2.153595, 2.3902717)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD26" unique_id=952359344]
@@ -3748,7 +3749,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_k1t4o")
 
 [node name="ArbustoD28" type="MeshInstance3D" parent="Decoracion" unique_id=561798310]
-transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 101.457825, 2.153595, 1.5556164)
+transform = Transform3D(0.9999942, 0, 0.009871691, 0, 2, 0, -0.0034364983, 0, 2.8725872, 97.53003, 2.153595, 2.9303424)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD28" unique_id=1093021510]
@@ -3757,7 +3758,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_ns6ev")
 
 [node name="ArbustoD29" type="MeshInstance3D" parent="Decoracion" unique_id=1987532059]
-transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 93.740036, 2.153595, -1.5224314)
+transform = Transform3D(-1.0036191, 0, -0.019588476, 0, 2, 0, 0.006010282, 0, -3.270957, 90.64691, 2.153595, -3.731814)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD29" unique_id=2089085484]
@@ -3775,7 +3776,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_xiv4s")
 
 [node name="ArbustoD31" type="MeshInstance3D" parent="Decoracion" unique_id=497824217]
-transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 77.78253, 2.153595, -1.5224314)
+transform = Transform3D(-0.9924561, 0, -0.058027238, 0, 2, 0, 0.01841157, 0, -3.1278977, 80.482895, 2.153595, -3.6336198)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD31" unique_id=435690019]
@@ -3784,7 +3785,7 @@ mesh = SubResource("ArrayMesh_utrhl")
 shape = SubResource("BoxShape3D_pliij")
 
 [node name="ArbustoD32" type="MeshInstance3D" parent="Decoracion" unique_id=1790169141]
-transform = Transform3D(-4.371139e-08, 0, -4, 0, 2, 0, 1, 0, -1.7484555e-07, 86.06379, 2.153595, 3.4312048)
+transform = Transform3D(-4.371139e-08, 0, -3.308184, 0, 2, 0, 1, 0, -1.4460531e-07, 85.27824, 2.153595, 3.3330083)
 mesh = SubResource("ArrayMesh_utrhl")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Decoracion/ArbustoD32" unique_id=115391671]
