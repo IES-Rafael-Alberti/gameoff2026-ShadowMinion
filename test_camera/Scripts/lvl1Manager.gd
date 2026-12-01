@@ -9,10 +9,12 @@ var coinPicked: bool = false
 
 func _on_scissor_body_entered(body: Node3D) -> void:
 	scissorPicked = true
+	SfxManager.play(SfxManager.GET_OBJECT)
 	scissor.queue_free()
 	animationPlayer.play("move")
 
 
 func _on_coleccionable_dobón_puerta_body_entered(body: Node3D) -> void:
 	coinPicked = true
+	SfxManager.play(SfxManager.GET_OBJECT)
 	coleccionable_dobón_puerta.queue_free()

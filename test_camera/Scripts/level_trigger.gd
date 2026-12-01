@@ -29,7 +29,10 @@ func _on_body_entered(body: Node3D) -> void:
 	# Se limpia el checkpoint anterior para que no interfiera
 	GlobalScript.checkpoint_pos = Vector3(-999, -999, -999) 
 	
-	FadeManager.transition(_change_level)
+	if FadeManager.has_loading_screen(target_level_path):
+		FadeManager.change_scene_with_loading(target_level_path)
+	else:
+		FadeManager.transition(_change_level)
 
 
 func _change_level() -> void:

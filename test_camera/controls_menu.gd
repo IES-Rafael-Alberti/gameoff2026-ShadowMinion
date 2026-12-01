@@ -23,6 +23,7 @@ func close() -> void:
 
 
 func _on_back_pressed() -> void:
+	SfxManager.play_click()
 	close()
 
 

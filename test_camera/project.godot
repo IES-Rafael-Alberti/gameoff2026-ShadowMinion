@@ -25,6 +25,7 @@ Dialogic="*uid://ds2q0uclmolvu"
 MusicManager="*uid://bt4f6mbxpt6xr"
 FadeManager="*res://fade_manager.gd"
 SettingsManager="*res://settings_manager.gd"
+SfxManager="*res://sfx_manager.gd"
 
 [dialogic]
 
@@ -47,7 +48,9 @@ directories/dtl_directory={
 "lvl4_ending": "res://lvl4_ending.dtl",
 "lvl5Arbol": "res://lvl5Arbol.dtl",
 "lvl5Ataud": "res://lvl5Ataud.dtl",
+"lvl5Completed": "res://lvl5Completed.dtl",
 "lvl5Cuadro": "res://lvl5Cuadro.dtl",
+"lvl5Incompleted": "res://lvl5Incompleted.dtl",
 "lvl5PassRiver": "res://lvl5PassRiver.dtl",
 "lvl5ThreeDoors": "res://lvl5ThreeDoors.dtl",
 "lvl_2_door_closed": "res://lvl_2_door_closed.dtl",
@@ -106,6 +109,10 @@ audio/channel_defaults={
 animations/join_default="Instant In"
 animations/leave_default="Instant Out"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
@@ -155,8 +162,7 @@ ChangePerpective={
 }
 Dash={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":81,"key_label":0,"unicode":113,"location":0,"echo":false,"script":null)
-]
+"events": []
 }
 grapple={
 "deadzone": 0.2,
@@ -170,7 +176,7 @@ interact={
 }
 pause={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194306,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 dialogic_default_action={

@@ -65,6 +65,8 @@ func _sortByDistanceToPlayer(area1, area2):
 
 func _input(event):
 	# is_echo evita que mantener R dispare varias veces seguidas.
+	if FadeManager.is_loading:
+		return
 	if event.is_echo() or not event.is_action_pressed("interact") or not canInteract:
 		return
 
