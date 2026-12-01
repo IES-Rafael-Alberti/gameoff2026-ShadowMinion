@@ -107,6 +107,10 @@ audio/channel_defaults={
 animations/join_default="Instant In"
 animations/leave_default="Instant Out"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")

@@ -10,6 +10,7 @@ const LIBRARY := "Libro.mp3"
 const PUSH_BOX := "PushThing.mp3"
 const GET_OBJECT := "GetObject.mp3"
 const TEXT_REEL := "Texto reel.mp3"
+const LIBRARY_VOLUME_DB := 6.0
 
 const SFX_DIR := "res://Assets/SFX/"
 
@@ -55,6 +56,10 @@ func play_menu() -> void:
 
 func play_push_box() -> void:
 	play(PUSH_BOX, PUSH_BOX_VOLUME_DB)
+
+
+func play_library() -> void:
+	play(LIBRARY, LIBRARY_VOLUME_DB)
 
 
 func _get_stream(sfx_name: String) -> AudioStreamMP3:

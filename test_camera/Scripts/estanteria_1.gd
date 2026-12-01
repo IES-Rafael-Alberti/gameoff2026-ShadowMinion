@@ -18,7 +18,8 @@ func _on_interact_estanteria()->void:
 	if puzzle_resuelto:
 		return
 		
-	SfxManager.play(SfxManager.LIBRARY)
+	print("ESTANTERIA_1 INTERACT")
+	SfxManager.play_library()
 	await Dialogic.start("acertijo1")
 
 func _on_dialogic_signal(arg: String)->void:
